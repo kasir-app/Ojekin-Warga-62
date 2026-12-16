@@ -7,14 +7,12 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Ojekin Warga 46" />
-  <title>Ojekin Warga 46 — Antar Jemput, Lebih Hemat, Lebih Cepat</title>
+  <meta name="apple-mobile-web-app-title" content="Ojekin Warga 62" />
+  <title>Ojekin Warga 62 — Antar Jemput, Lebih Hemat, Lebih Cepat</title>
 
-  <!-- Web App Manifest & Apple Touch Icon (diperbarui otomatis saat logo/identitas berubah) -->
-  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Ojekin%20Warga%2046%22%2C%22short_name%22%3A%22Ojekin%20Warga%2046%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%230D8A4E%22%2C%22background_color%22%3A%22%230D8A4E%22%2C%22icons%3A%5B%5D%7D" />
+  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Ojekin%20Warga%2062%22%2C%22short_name%22%3A%22Ojekin%20Warga%2062%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%230D8A4E%22%2C%22background_color%22%3A%22%230D8A4E%22%2C%22icons%3A%5B%5D%7D" />
   <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="192x192" href="" />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -100,7 +98,6 @@
       }
     }
 
-    /* Emerald Header */
     .app-header {
       background: linear-gradient(180deg, #0D8A4E 0%, #109655 100%);
       color: #FFFFFF;
@@ -124,7 +121,7 @@
       min-width: 0;
     }
 
-    .logo-box-46 {
+    .logo-box-62 {
       width: 44px;
       height: 44px;
       border-radius: 16px;
@@ -285,7 +282,6 @@
       gap: 8px;
     }
 
-    /* Wallet Card */
     .wallet-card {
       margin-top: 10px;
       background: var(--card-mint);
@@ -367,7 +363,6 @@
       transform: scale(0.96);
     }
 
-    /* Scrollable White Body Sheet */
     .main-sheet {
       flex: 1;
       background: #FFFFFF;
@@ -427,7 +422,6 @@
       padding: 12px 16px 0 16px;
     }
 
-    /* 8 Services Grid */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -484,7 +478,6 @@
       line-height: 1.2;
     }
 
-    /* Promo Banner */
     .promo-wrap {
       margin-top: 18px;
     }
@@ -543,7 +536,6 @@
       transition: all 0.2s ease;
     }
 
-    /* Mini Map Box */
     .map-box {
       margin-top: 14px;
       border: 1px solid var(--line-200);
@@ -628,7 +620,6 @@
       text-align: left;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       background: #FFFFFF;
       border-top: 1px solid var(--line-200);
@@ -675,7 +666,6 @@
       background: var(--emerald-main);
     }
 
-    /* Modal Sheet */
     .modal-backdrop {
       position: absolute;
       inset: 0;
@@ -721,7 +711,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Toast Notification */
     .toast-banner {
       position: absolute;
       top: 14px;
@@ -744,7 +733,6 @@
       display: flex;
     }
 
-    /* Form & UI Helper Classes */
     .modal-header {
       display: flex;
       align-items: center;
@@ -947,13 +935,12 @@
 </head>
 <body>
   <div id="app-shell">
-    <!-- Emerald Header -->
     <header class="app-header">
       <div class="app-bar">
         <div class="brand-group">
-          <div id="header-logo-46" class="logo-box-46">46</div>
+          <div id="header-logo-62" class="logo-box-62">62</div>
           <div style="min-width:0;">
-            <h1 id="header-app-name" class="brand-title">Ojekin Warga 46</h1>
+            <h1 id="header-app-name" class="brand-title">Ojekin Warga 62</h1>
             <p id="header-app-tagline" class="brand-sub">Antar Jemput, Lebih Hemat, Lebih Cepat</p>
           </div>
         </div>
@@ -981,7 +968,7 @@
           <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20" style="flex-shrink:0;color:#A7F3D0;">
             <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
           </svg>
-          <span id="header-area-label">Lokasi: <strong>RT 04 / RW 06, Bekasi (Warga 46)</strong></span>
+          <span id="header-area-label">Lokasi: <strong>RT 04 / RW 06, Bekasi (Warga 62)</strong></span>
         </button>
       </div>
 
@@ -990,7 +977,6 @@
         <span style="font-size:9.5px;font-weight:800;color:#A7F3D0;flex-shrink:0;" id="header-policy-ver">v1</span>
       </div>
 
-      <!-- Saldo Warga & Poin Card -->
       <div class="wallet-card">
         <div class="wallet-top">
           <div>
@@ -1025,7 +1011,6 @@
       </div>
     </header>
 
-    <!-- Main Scrollable Content -->
     <main id="main-scroll-sheet" class="main-sheet no-scrollbar">
       <div class="portal-bar-sticky">
         <div id="role-switcher-pills" class="portal-pills-row no-scrollbar drag-scroll-x"></div>
@@ -1033,7 +1018,6 @@
       <div id="dynamic-view-container" class="content-pad"></div>
     </main>
 
-    <!-- Bottom Navigation Bar -->
     <nav class="bottom-nav" aria-label="Navigasi Utama">
       <button type="button" onclick="switchBottomNav('beranda')" data-nav="beranda" class="nav-btn active">
         <span class="nav-top-bar"></span>
@@ -1077,12 +1061,10 @@
       </button>
     </nav>
 
-    <!-- Modal Overlay -->
     <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
       <div id="modal-card" class="modal-card"></div>
     </div>
 
-    <!-- Floating Toast -->
     <div id="toast-banner" class="toast-banner">
       <span style="width:8px;height:8px;border-radius:9999px;background:#34D399;flex-shrink:0;"></span>
       <span id="toast-text" style="flex:1;line-height:1.35;"></span>
@@ -1090,16 +1072,13 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. STATE, PIN HASHING, SINGLE DEVICE SESSION & CENTRAL POLICY CONFIG
-    // =========================================================================
-    const STORAGE_KEY = 'ojekin_warga_46_central_v5';
-    const DEVICE_STORAGE_KEY = 'ojekin_warga_46_device_id_v5';
-    const LOCAL_AUTH_KEY = 'ojekin_warga_46_local_auth_v5';
+    const STORAGE_KEY = 'ojekin_warga_62_central_v1';
+    const DEVICE_STORAGE_KEY = 'ojekin_warga_62_device_id_v1';
+    const LOCAL_AUTH_KEY = 'ojekin_warga_62_local_auth_v1';
     const MAX_LOGO_BYTES = 2 * 1024 * 1024;
     const ALLOWED_LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
     const SESSION_HEARTBEAT_MS = 15000;
-    const SESSION_STALE_MS = 120000; // Batas kedaluwarsa aman saat koneksi terputus (tanpa lepas 5 detik)
+    const SESSION_STALE_MS = 120000;
 
     function getOrCreateDeviceId() {
       try {
@@ -1127,9 +1106,8 @@
       return `slt_${rnd.slice(0, 16)}`;
     }
 
-    // Non-reversible salted mixing digest (does not store raw PIN)
     function computePinDigest(pin, salt) {
-      const input = `${String(salt)}::${String(pin)}::ow46`;
+      const input = `${String(salt)}::${String(pin)}::ow62`;
       let h1 = 0x811c9dc5;
       let h2 = 0x01000193;
       for (let i = 0; i < input.length; i++) {
@@ -1167,16 +1145,15 @@
       return {
         cloudVersion: 1,
         updatedAt: new Date().toISOString(),
-        currentRole: 'customer', // customer | driver | merchant | sales | admin
-        currentNav: 'beranda',   // beranda | aktivitas | chat | keuangan | akun
-        loggedInCustomerId: null, // null = Mode Tamu (Rp 0 & 0 pts)
+        currentRole: 'customer',
+        currentNav: 'beranda',
+        loggedInCustomerId: null,
         activePartnerSession: {
           driver: null,
           merchant: null,
           sales: null,
           admin: false
         },
-        // Master Admin credential hash (initialized on first setup if unset; no hardcoded secret PIN in code)
         adminAuth: {
           initialized: false,
           pinSalt: '',
@@ -1189,7 +1166,6 @@
         driverEarnings: 84000,
         merchantEarnings: 145000,
 
-        // Admin panel tabs: accounts | sessions | policy | settings | tests
         adminTab: 'accounts',
         adminSearch: '',
         adminRoleFilter: 'ALL',
@@ -1199,13 +1175,12 @@
         revealedAccountIds: {},
         lastTestReport: [],
 
-        // Kebijakan Pusat Admin Master (tersinkronisasi ke seluruh portal)
         policyConfig: {
           configVersion: 1,
           updatedAt: new Date().toISOString(),
-          appName: 'Ojekin Warga 46',
+          appName: 'Ojekin Warga 62',
           tagline: 'Antar Jemput, Lebih Hemat, Lebih Cepat',
-          areaLabel: 'RT 04 / RW 06, Bekasi (Warga 46)',
+          areaLabel: 'RT 04 / RW 06, Bekasi (Warga 62)',
           appFeePercent: 10,
           rideBaseFare: 5000,
           ridePerKm: 2000,
@@ -1213,19 +1188,19 @@
           carPerKm: 4000,
           courierBaseFare: 7000,
           courierPerKm: 2500,
-          voucherCode: 'WARGA46',
+          voucherCode: 'WARGA62',
           voucherDiscount: 3000,
           promoBannerTitle: 'Diskon Perjalanan Pertama!',
-          promoBannerDesc: 'Tarif Mulai Rp 5.000 khusus Warga 46',
-          paymentAccount: 'Bank Mandiri 156-00-4604-460 • a.n. Paguyuban Warga 46',
-          callCenter: '0812-4604-4600 (Posko RT 04/RW 06)',
+          promoBannerDesc: 'Tarif Mulai Rp 5.000 khusus Warga 62',
+          paymentAccount: 'Bank Mandiri 156-00-6204-620 • a.n. Paguyuban Warga 62',
+          callCenter: '0812-6204-6200 (Posko RT 04/RW 06)',
           announcement: 'Info RT 04/RW 06: Antar jemput warga Bekasi tarif hemat & aman.',
           operationalPolicy: 'Layanan beroperasi 05.00–23.00 WIB dengan verifikasi akun warga & mitra.',
           enabledServices: {
             'ojek-motor': true,
             'ojek-mobil': true,
             'kurir-warga': true,
-            'kuliner-46': true,
+            'kuliner-62': true,
             'toko-pasar': true,
             'jasa-warga': true,
             'bayar-tagihan': true,
@@ -1233,20 +1208,17 @@
           }
         },
 
-        // App Logo Configuration (Firebase Storage + Firestore + PWA)
+        // Spark-safe App Logo Config (Firestore only — URL / compact icon, no Firebase Storage & no large Base64)
         appLogoConfig: {
           mode: 'default',
           logoUrl: '',
           icon192Url: '',
           icon512Url: '',
-          storagePath192: '',
-          storagePath512: '',
-          fileName: 'Default Sistem (46)',
+          fileName: 'Default Sistem (62)',
           version: 1,
           updatedAt: null
         },
 
-        // Single Active Session map per userId: { [userId]: { sessionId, userId, userName, role, deviceId, deviceLabel, loginAt, lastHeartbeat, status, revokedReason } }
         activeSessions: {},
         auditLogs: [
           { id: 'LOG-01', time: 'Sistem Siap', actor: 'Sistem Pusat', action: 'Inisialisasi Database Pusat & Single Session', detail: `Perangkat ${CURRENT_DEVICE_ID}` }
@@ -1265,7 +1237,7 @@
             points: 150,
             activities: [
               { id: 'TRX-904', title: 'Ojek Motor — Stasiun Bekasi', date: 'Hari ini, 13:20', amount: -8000, status: 'Selesai' },
-              { id: 'TRX-903', title: 'Kuliner 46 — Mie Ayam Bakso', date: 'Kemarin, 19:05', amount: -20000, status: 'Selesai' },
+              { id: 'TRX-903', title: 'Kuliner 62 — Mie Ayam Bakso', date: 'Kemarin, 19:05', amount: -20000, status: 'Selesai' },
               { id: 'TRX-902', title: 'Top Up Saldo Warga (QRIS)', date: '14 Des 2026', amount: 50000, status: 'Berhasil' },
               { id: 'TRX-901', title: 'Bonus Poin Warga RT 04', date: '12 Des 2026', amount: 13000, status: 'Berhasil' }
             ]
@@ -1282,13 +1254,13 @@
             points: 200,
             activities: [
               { id: 'TRX-810', title: 'Top Up Saldo Warga (BCA)', date: 'Hari ini, 09:15', amount: 50000, status: 'Berhasil' },
-              { id: 'TRX-809', title: 'Poin Reward Warga 46', date: '13 Des 2026', amount: 0, status: 'Tercatat' }
+              { id: 'TRX-809', title: 'Poin Reward Warga 62', date: '13 Des 2026', amount: 0, status: 'Tercatat' }
             ]
           }),
           createAccountRecord({
             id: 'DRV-01',
-            name: 'Bang Jek (Driver 46)',
-            phone: '081346041122',
+            name: 'Bang Jek (Driver 62)',
+            phone: '081362041122',
             pin: '111111',
             role: 'Driver',
             status: 'Aktif',
@@ -1299,8 +1271,8 @@
           }),
           createAccountRecord({
             id: 'MRC-01',
-            name: 'Warung Bu Siti (Kuliner 46)',
-            phone: '085746042233',
+            name: 'Warung Bu Siti (Kuliner 62)',
+            phone: '085762042233',
             pin: '222222',
             role: 'Merchant',
             status: 'Aktif',
@@ -1312,7 +1284,7 @@
           createAccountRecord({
             id: 'SLS-01',
             name: 'Rina Marlina (Sales Mitra)',
-            phone: '087846043344',
+            phone: '087862043344',
             pin: '333333',
             role: 'Sales',
             status: 'Aktif',
@@ -1329,7 +1301,7 @@
         ],
 
         merchantProducts: [
-          { id: 'M-01', name: 'Mie Ayam Bakso Warga 46', price: 15000, stock: true, sold: 42 },
+          { id: 'M-01', name: 'Mie Ayam Bakso Warga 62', price: 15000, stock: true, sold: 42 },
           { id: 'M-02', name: 'Nasi Goreng Kampung Spesial', price: 18000, stock: true, sold: 35 },
           { id: 'M-03', name: 'Es Teh Manis Jumbo', price: 5000, stock: true, sold: 68 },
           { id: 'M-04', name: 'Paket Ayam Geprek Sambal Ijo', price: 20000, stock: false, sold: 29 }
@@ -1341,13 +1313,13 @@
         ],
 
         acquiredPartners: [
-          { id: 'MIT-101', name: 'Warung Seblak Teh Nia', type: 'Merchant (Kuliner 46)', area: 'RT 03 / RW 06', status: 'Aktif' },
+          { id: 'MIT-101', name: 'Warung Seblak Teh Nia', type: 'Merchant (Kuliner 62)', area: 'RT 03 / RW 06', status: 'Aktif' },
           { id: 'MIT-102', name: 'Ahmad Fauzi (Motor)', type: 'Driver Ojek', area: 'RT 04 / RW 06', status: 'Aktif' }
         ],
 
         chats: [
-          { sender: 'driver', name: 'Bang Jek (Driver 46)', text: 'Halo Warga 46, saya siaga di sekitar Jl. Bekasi Pepa Su & RT 04.', time: '15:35' },
-          { sender: 'admin', name: 'Admin Warga 46', text: 'Info: Tarif perjalanan mulai Rp 5.000 khusus Warga RT 04 / RW 06 Bekasi.', time: '10:00' }
+          { sender: 'driver', name: 'Bang Jek (Driver 62)', text: 'Halo Warga 62, saya siaga di sekitar Jl. Bekasi Pepa Su & RT 04.', time: '15:35' },
+          { sender: 'admin', name: 'Admin Warga 62', text: 'Info: Tarif perjalanan mulai Rp 5.000 khusus Warga RT 04 / RW 06 Bekasi.', time: '10:00' }
         ]
       };
     }
@@ -1362,12 +1334,10 @@
       adminSessionId: null
     };
 
-    // Connection Status: 'Online' | 'Sinkronisasi' | 'Offline'
     let syncConnectionState = {
       status: navigator.onLine ? 'Online' : 'Offline',
       lastSyncedAt: null,
-      lastError: null,
-      mode: 'Lokal + Antrean Pusat'
+      lastError: null
     };
 
     function setConnectionStatus(status, detailMsg = '') {
@@ -1400,7 +1370,7 @@
         <div class="modal-header">
           <div>
             <h3 class="modal-title">Status Database Pusat & Sinkronisasi</h3>
-            <p class="modal-sub">Sumber Data Tunggal Ojekin Warga 46</p>
+            <p class="modal-sub">Sumber Data Tunggal Ojekin Warga 62 (Spark Firestore)</p>
           </div>
           <button type="button" onclick="closeModal()" class="close-btn">✕</button>
         </div>
@@ -1458,7 +1428,6 @@
       }
     }
 
-    // Firebase Central Database + Atomic Session Transaction Bridge
     let firebaseCentralBridge = null;
     let isApplyingRemoteSnapshot = false;
 
@@ -1471,18 +1440,16 @@
       setConnectionStatus('Sinkronisasi');
       try {
         const cfg = JSON.parse(__firebase_config);
-        const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'ojekin-warga-46';
+        const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'ojekin-warga-62';
 
         const [
           { initializeApp },
           { getAuth, signInAnonymously, signInWithCustomToken },
-          { getFirestore, doc, setDoc, onSnapshot, runTransaction },
-          { getStorage, ref, uploadBytes, getDownloadURL, deleteObject }
+          { getFirestore, doc, setDoc, onSnapshot, runTransaction }
         ] = await Promise.all([
           import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
           import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
-          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
-          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js')
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
         ]);
 
         const fbApp = initializeApp(cfg);
@@ -1494,24 +1461,20 @@
         }
 
         const db = getFirestore(fbApp);
-        const storage = getStorage(fbApp);
-        const centralDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'central_database', 'warga46_hub');
+        const centralDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'central_database', 'warga62_hub');
         const brandingDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'branding_logo');
 
         firebaseCentralBridge = {
           db,
-          storage,
           centralDocRef,
           brandingDocRef,
 
-          // Atomic Firestore transaction for Single Active Session (no auto-unlock after 5s, no hijack)
           async atomicSessionOp(opFn) {
             setConnectionStatus('Sinkronisasi');
             const txResult = await runTransaction(db, async (tx) => {
               const snap = await tx.get(centralDocRef);
               const cloudData = snap.exists() ? (snap.data().payload || null) : null;
 
-              // Never overwrite newer cloud data with stale local cache
               const baseState = (cloudData && (cloudData.cloudVersion || 0) >= (appState.cloudVersion || 0))
                 ? mergeCloudStateSafely(cloudData)
                 : Object.assign({}, appState);
@@ -1562,53 +1525,14 @@
             return true;
           },
 
-          async saveCustomLogo(asset, nextVer) {
-            const path192 = `artifacts/${appId}/public/branding/logo_v${nextVer}_192.png`;
-            const path512 = `artifacts/${appId}/public/branding/logo_v${nextVer}_512.png`;
-            const ref192 = ref(storage, path192);
-            const ref512 = ref(storage, path512);
-            await uploadBytes(ref192, asset.blob192, { contentType: 'image/png' });
-            await uploadBytes(ref512, asset.blob512, { contentType: 'image/png' });
-            const url192 = await getDownloadURL(ref192);
-            const url512 = await getDownloadURL(ref512);
-            const payload = {
-              mode: 'custom',
-              logoUrl: url512,
-              icon192Url: url192,
-              icon512Url: url512,
-              storagePath192: path192,
-              storagePath512: path512,
-              fileName: asset.fileName,
-              version: nextVer,
-              updatedAt: new Date().toISOString()
-            };
-            await setDoc(brandingDocRef, payload, { merge: true });
-            return payload;
-          },
-
-          async resetDefaultLogo(prevCfg, nextVer) {
-            for (const p of [prevCfg.storagePath192, prevCfg.storagePath512]) {
-              if (p) {
-                try { await deleteObject(ref(storage, p)); } catch (_) {}
-              }
-            }
-            const payload = {
-              mode: 'default',
-              logoUrl: '',
-              icon192Url: '',
-              icon512Url: '',
-              storagePath192: '',
-              storagePath512: '',
-              fileName: 'Default Sistem (46)',
-              version: nextVer,
-              updatedAt: new Date().toISOString()
-            };
-            await setDoc(brandingDocRef, payload, { merge: true });
-            return payload;
+          async saveSparkLogoConfig(logoPayload) {
+            setConnectionStatus('Sinkronisasi');
+            await setDoc(brandingDocRef, logoPayload, { merge: true });
+            setConnectionStatus('Online');
+            return true;
           }
         };
 
-        // Realtime listener on central database (never overwrite newer cloud state with stale local cache)
         onSnapshot(centralDocRef, (snap) => {
           if (!snap.exists()) return;
           const docData = snap.data() || {};
@@ -1620,7 +1544,6 @@
           if (incomingVer >= localVer) {
             isApplyingRemoteSnapshot = true;
             const merged = mergeCloudStateSafely(incoming);
-            // Keep local device role/nav & active customer/partner login if still valid in cloud sessions
             merged.currentRole = appState.currentRole;
             merged.currentNav = appState.currentNav;
             merged.loggedInCustomerId = appState.loggedInCustomerId;
@@ -1640,19 +1563,16 @@
           setConnectionStatus('Offline', err && err.message ? err.message : 'Koneksi terputus');
         });
 
-        // Realtime listener on branding config
         onSnapshot(brandingDocRef, (snap) => {
           if (!snap.exists()) return;
           const bData = snap.data() || {};
-          if (bData.logoUrl && bData.logoUrl.startsWith('data:')) return; // Reject large base64 from Firestore
+          const safeUrl = (bData.logoUrl && bData.logoUrl.length <= 2500) ? bData.logoUrl : '';
           appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, {
             mode: bData.mode || 'default',
-            logoUrl: bData.logoUrl || '',
-            icon192Url: bData.icon192Url || bData.logoUrl || '',
-            icon512Url: bData.icon512Url || bData.logoUrl || '',
-            storagePath192: bData.storagePath192 || '',
-            storagePath512: bData.storagePath512 || '',
-            fileName: bData.fileName || (bData.mode === 'custom' ? 'Logo Kustom' : 'Default Sistem (46)'),
+            logoUrl: safeUrl,
+            icon192Url: safeUrl,
+            icon512Url: safeUrl,
+            fileName: bData.fileName || (bData.mode === 'custom' ? 'Logo URL / Ringkas' : 'Default Sistem (62)'),
             version: bData.version || appState.appLogoConfig.version || 1,
             updatedAt: bData.updatedAt || null
           });
@@ -1708,9 +1628,6 @@
       }
     }
 
-    // =========================================================================
-    // 2. SINGLE ACTIVE SESSION ENGINE (ATOMIC, HEARTBEAT, NO 5s AUTO-RELEASE)
-    // =========================================================================
     function isSessionExpiredByGrace(sess) {
       if (!sess || !sess.lastHeartbeat) return false;
       const hbTime = new Date(sess.lastHeartbeat).getTime();
@@ -1723,14 +1640,11 @@
       const existing = stateObj.activeSessions ? stateObj.activeSessions[uid] : null;
 
       if (existing && existing.status === 'ACTIVE' && existing.sessionId !== sessionId) {
-        // Same device re-auth is allowed; another device is blocked until logout or admin revocation
-        if (existing.deviceId !== CURRENT_DEVICE_ID) {
-          if (!isSessionExpiredByGrace(existing)) {
-            return {
-              allow: false,
-              reason: `Akun ${userAcc.name} sedang aktif di perangkat lain (${existing.deviceLabel || existing.deviceId}). Keluar dari perangkat lama atau minta Admin Master mencabut sesi.`
-            };
-          }
+        if (existing.deviceId !== CURRENT_DEVICE_ID && !isSessionExpiredByGrace(existing)) {
+          return {
+            allow: false,
+            reason: `Akun ${userAcc.name} sedang aktif di perangkat lain (${existing.deviceLabel || existing.deviceId}). Keluar dari perangkat lama atau minta Admin Master mencabut sesi.`
+          };
         }
       }
 
@@ -1775,7 +1689,7 @@
             return { ok: false, reason: res.reason };
           }
           return { ok: true, sessionId };
-        } catch (err) {
+        } catch (_) {
           return { ok: false, reason: 'Gagal membuat sesi atomik di database pusat.' };
         }
       }
@@ -1874,9 +1788,7 @@
         if (touched) {
           saveLocalCacheOnly();
           if (firebaseCentralBridge) {
-            try {
-              await firebaseCentralBridge.saveCentralSnapshot();
-            } catch (_) {}
+            try { await firebaseCentralBridge.saveCentralSnapshot(); } catch (_) {}
           }
         }
       }, SESSION_HEARTBEAT_MS);
@@ -1887,9 +1799,6 @@
       return appState.accounts.find(a => a.id === appState.loggedInCustomerId && a.role === 'Customer') || null;
     }
 
-    // =========================================================================
-    // 3. POLICY SYNC, LOGO RENDERING, PWA MANIFEST & SERVICE WORKER
-    // =========================================================================
     function applyPolicyAndBrandingToUI() {
       const pol = appState.policyConfig;
       const nameEl = document.getElementById('header-app-name');
@@ -1898,12 +1807,12 @@
       const annEl = document.getElementById('header-announcement-text');
       const verEl = document.getElementById('header-policy-ver');
 
-      if (nameEl) nameEl.textContent = pol.appName || 'Ojekin Warga 46';
+      if (nameEl) nameEl.textContent = pol.appName || 'Ojekin Warga 62';
       if (tagEl) tagEl.textContent = pol.tagline || 'Antar Jemput, Lebih Hemat, Lebih Cepat';
-      if (areaEl) areaEl.innerHTML = `Lokasi: <strong>${pol.areaLabel || 'RT 04 / RW 06, Bekasi (Warga 46)'}</strong>`;
+      if (areaEl) areaEl.innerHTML = `Lokasi: <strong>${pol.areaLabel || 'RT 04 / RW 06, Bekasi (Warga 62)'}</strong>`;
       if (annEl) annEl.textContent = pol.announcement || 'Info RT 04/RW 06: Antar jemput warga Bekasi tarif hemat & aman.';
       if (verEl) verEl.textContent = `v${pol.configVersion || 1}`;
-      document.title = `${pol.appName || 'Ojekin Warga 46'} — ${pol.tagline || 'Antar Jemput, Lebih Hemat, Lebih Cepat'}`;
+      document.title = `${pol.appName || 'Ojekin Warga 62'} — ${pol.tagline || 'Antar Jemput, Lebih Hemat, Lebih Cepat'}`;
 
       applyLogoToAllPortals();
     }
@@ -1930,7 +1839,7 @@
       ctx.font = `800 ${Math.round(size * 0.34)}px "Plus Jakarta Sans", "Inter", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('46', size / 2, size / 2 + Math.round(size * 0.02));
+      ctx.fillText('62', size / 2, size / 2 + Math.round(size * 0.02));
 
       return canvas.toDataURL('image/png');
     }
@@ -1948,7 +1857,7 @@
       if (activeUrl) {
         return `<img src="${activeUrl}" alt="Logo ${appState.policyConfig.appName}" class="brand-logo-img" />`;
       }
-      return '46';
+      return '62';
     }
 
     let manifestBlobUrl = null;
@@ -1959,15 +1868,15 @@
       const fallback192 = generateDefaultIconDataUrl(192);
       const fallback512 = generateDefaultIconDataUrl(512);
 
-      const icon192 = (cfg.mode === 'custom' && cfg.icon192Url) ? getVersionedUrl(cfg.icon192Url, ver) : fallback192;
-      const icon512 = (cfg.mode === 'custom' && cfg.icon512Url) ? getVersionedUrl(cfg.icon512Url, ver) : fallback512;
+      const icon192 = (cfg.mode === 'custom' && cfg.logoUrl) ? getVersionedUrl(cfg.logoUrl, ver) : fallback192;
+      const icon512 = (cfg.mode === 'custom' && cfg.logoUrl) ? getVersionedUrl(cfg.logoUrl, ver) : fallback512;
 
       const appleLink = document.getElementById('apple-touch-icon-link');
       if (appleLink && icon192) {
         appleLink.href = icon192;
       }
 
-      const appTitle = pol.appName || 'Ojekin Warga 46';
+      const appTitle = pol.appName || 'Ojekin Warga 62';
       const manifestObj = {
         name: appTitle,
         short_name: appTitle,
@@ -1985,13 +1894,11 @@
       const manifestLink = document.getElementById('pwa-manifest-link');
       if (manifestLink) {
         try {
-          if (manifestBlobUrl) {
-            URL.revokeObjectURL(manifestBlobUrl);
-          }
+          if (manifestBlobUrl) URL.revokeObjectURL(manifestBlobUrl);
           const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
           manifestBlobUrl = URL.createObjectURL(blob);
           manifestLink.href = manifestBlobUrl;
-        } catch (e) {
+        } catch (_) {
           manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
         }
       }
@@ -2011,7 +1918,7 @@
       window.__ojekinSwRegistered = true;
 
       const swCode = [
-        "const CACHE_NAME = 'ojekin-warga-46-icons-v1';",
+        "const CACHE_NAME = 'ojekin-warga-62-icons-v1';",
         "self.addEventListener('install', () => { self.skipWaiting(); });",
         "self.addEventListener('activate', (event) => {",
         "  event.waitUntil(",
@@ -2044,33 +1951,48 @@
     }
 
     function applyLogoToAllPortals() {
-      const headerLogo = document.getElementById('header-logo-46');
+      const headerLogo = document.getElementById('header-logo-62');
       if (headerLogo) {
         headerLogo.innerHTML = renderLogoContent();
       }
       syncPwaManifestAndIcons();
     }
 
-    function renderSquareIconOnCanvas(img, size) {
-      return new Promise((resolve) => {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#0D8A4E';
-        ctx.fillRect(0, 0, size, size);
+    // Spark-safe compact icon generator (max 96x96 px so Firestore document stays lightweight)
+    function renderCompactSparkIcon(img, size = 96) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0D8A4E';
+      ctx.fillRect(0, 0, size, size);
 
-        const sw = img.naturalWidth || img.width;
-        const sh = img.naturalHeight || img.height;
-        const side = Math.min(sw, sh);
-        const sx = Math.floor((sw - side) / 2);
-        const sy = Math.floor((sh - side) / 2);
-        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+      const sw = img.naturalWidth || img.width;
+      const sh = img.naturalHeight || img.height;
+      const side = Math.min(sw, sh);
+      const sx = Math.floor((sw - side) / 2);
+      const sy = Math.floor((sh - side) / 2);
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
 
-        canvas.toBlob((blob) => {
-          resolve({ blob, dataUrl: canvas.toDataURL('image/png') });
-        }, 'image/png', 0.92);
-      });
+      return canvas.toDataURL('image/png', 0.82);
+    }
+
+    function applyLogoUrlDraft() {
+      if (!appState.activePartnerSession.admin) {
+        return showToast('Akses ditolak: hanya Master Admin yang dapat mengatur logo.');
+      }
+      const input = document.getElementById('admin-logo-url-input');
+      const rawUrl = (input ? input.value : '').trim();
+      if (!/^https:\/\//i.test(rawUrl)) {
+        return showToast('Masukkan URL logo yang valid diawali https://');
+      }
+      draftLogoAsset = {
+        previewUrl: rawUrl,
+        compactUrl: rawUrl,
+        fileName: rawUrl.split('/').pop()?.split('?')[0] || 'Logo URL Eksternal'
+      };
+      renderMainView();
+      showToast('Preview URL logo siap. Klik Simpan Perubahan.');
     }
 
     function handleLogoFileSelected(inputEl) {
@@ -2091,16 +2013,15 @@
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
-        img.onload = async () => {
-          const r192 = await renderSquareIconOnCanvas(img, 192);
-          const r512 = await renderSquareIconOnCanvas(img, 512);
+        img.onload = () => {
+          const compactDataUrl = renderCompactSparkIcon(img, 96);
+          if (compactDataUrl.length > 2500) {
+            return showToast('Ukuran ikon ringkas melebihi batas aman Firestore Spark. Gunakan URL https:// atau gambar lebih sederhana.');
+          }
           draftLogoAsset = {
-            previewUrl: r512.dataUrl,
-            icon192DataUrl: r192.dataUrl,
-            icon512DataUrl: r512.dataUrl,
-            blob192: r192.blob,
-            blob512: r512.blob,
-            fileName: file.name
+            previewUrl: compactDataUrl,
+            compactUrl: compactDataUrl,
+            fileName: `${file.name} (Ringkas 96px)`
           };
           renderMainView();
           showToast(`Preview logo "${file.name}" siap. Klik Simpan Perubahan.`);
@@ -2121,42 +2042,39 @@
         return showToast('Hanya Master Admin yang dapat menyimpan logo aplikasi.');
       }
       if (!draftLogoAsset) {
-        return showToast('Pilih file logo terlebih dahulu untuk disimpan.');
+        return showToast('Pilih file logo atau masukkan URL https:// terlebih dahulu.');
       }
 
       const nextVer = (appState.appLogoConfig.version || 1) + 1;
-      if (firebaseCentralBridge && navigator.onLine) {
-        try {
-          const savedCloud = await firebaseCentralBridge.saveCustomLogo(draftLogoAsset, nextVer);
-          appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, savedCloud);
-          draftLogoAsset = null;
-          appendAuditLog('Master Admin', 'Update Logo Aplikasi', `Versi v${nextVer} (${appState.appLogoConfig.fileName})`);
-          await persistCentralState();
-          applyLogoToAllPortals();
-          renderMainView();
-          showToast('Logo tersimpan ke Storage, Firestore & Manifest PWA!');
-          return;
-        } catch (_) {
-          setConnectionStatus('Offline', 'Gagal mengunggah logo ke Firebase Storage');
-          return showToast('Gagal menyimpan logo ke Firebase. Coba lagi saat online.');
-        }
-      }
-
-      appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, {
+      const logoPayload = {
         mode: 'custom',
-        logoUrl: draftLogoAsset.icon512DataUrl,
-        icon192Url: draftLogoAsset.icon192DataUrl,
-        icon512Url: draftLogoAsset.icon512DataUrl,
+        logoUrl: draftLogoAsset.compactUrl,
+        icon192Url: draftLogoAsset.compactUrl,
+        icon512Url: draftLogoAsset.compactUrl,
         fileName: draftLogoAsset.fileName,
         version: nextVer,
         updatedAt: new Date().toISOString()
-      });
+      };
+
+      appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, logoPayload);
       draftLogoAsset = null;
-      appendAuditLog('Master Admin', 'Update Logo Lokal', `Versi v${nextVer}`);
-      saveLocalCacheOnly();
+      appendAuditLog('Master Admin', 'Update Logo Aplikasi (Spark)', `Versi v${nextVer}`);
+
+      if (firebaseCentralBridge && navigator.onLine) {
+        try {
+          await firebaseCentralBridge.saveSparkLogoConfig(logoPayload);
+          await persistCentralState();
+        } catch (_) {
+          setConnectionStatus('Offline', 'Gagal menyimpan konfigurasi logo ke Firestore');
+          return showToast('Gagal menyimpan logo ke Firestore.');
+        }
+      } else {
+        saveLocalCacheOnly();
+      }
+
       applyLogoToAllPortals();
       renderMainView();
-      showToast('Logo aplikasi diperbarui & sinkron ke seluruh portal.');
+      showToast('Logo tersimpan ke Firestore & disebarkan ke semua portal!');
     }
 
     async function resetAppLogoToDefault() {
@@ -2164,44 +2082,34 @@
         return showToast('Hanya Master Admin yang dapat mereset logo.');
       }
       const nextVer = (appState.appLogoConfig.version || 1) + 1;
-      const prevCfg = Object.assign({}, appState.appLogoConfig);
-
-      if (firebaseCentralBridge && navigator.onLine) {
-        try {
-          const resetCloud = await firebaseCentralBridge.resetDefaultLogo(prevCfg, nextVer);
-          appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, resetCloud);
-          draftLogoAsset = null;
-          appendAuditLog('Master Admin', 'Reset Logo Default', `Versi v${nextVer}`);
-          await persistCentralState();
-          applyLogoToAllPortals();
-          renderMainView();
-          showToast('Logo dikembalikan ke default "46".');
-          return;
-        } catch (_) {}
-      }
-
-      appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, {
+      const resetPayload = {
         mode: 'default',
         logoUrl: '',
         icon192Url: '',
         icon512Url: '',
-        storagePath192: '',
-        storagePath512: '',
-        fileName: 'Default Sistem (46)',
+        fileName: 'Default Sistem (62)',
         version: nextVer,
         updatedAt: new Date().toISOString()
-      });
+      };
+
+      appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, resetPayload);
       draftLogoAsset = null;
-      appendAuditLog('Master Admin', 'Reset Logo Default', `Versi v${nextVer}`);
-      saveLocalCacheOnly();
+      appendAuditLog('Master Admin', 'Reset Logo Default (62)', `Versi v${nextVer}`);
+
+      if (firebaseCentralBridge && navigator.onLine) {
+        try {
+          await firebaseCentralBridge.saveSparkLogoConfig(resetPayload);
+          await persistCentralState();
+        } catch (_) {}
+      } else {
+        saveLocalCacheOnly();
+      }
+
       applyLogoToAllPortals();
       renderMainView();
-      showToast('Logo dikembalikan ke default "46".');
+      showToast('Logo dikembalikan ke default "62".');
     }
 
-    // =========================================================================
-    // 4. FORMATTER, TOAST & MODAL
-    // =========================================================================
     function formatRupiah(num) {
       const val = Number(num) || 0;
       const absStr = Math.abs(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -2243,9 +2151,6 @@
       }
     });
 
-    // =========================================================================
-    // 5. WALLET UI SYNC (MODE TAMU VS SALDO PRIBADI CUSTOMER)
-    // =========================================================================
     function updateWalletUI() {
       const balEl = document.getElementById('wallet-balance-text');
       const ptsEl = document.getElementById('wallet-points-text');
@@ -2299,7 +2204,7 @@
             <div>
               <label class="field-label">Metode Pembayaran</label>
               <select id="topup-metode" class="input-control">
-                <option value="QRIS Warga 46">QRIS Warga 46 (Instan)</option>
+                <option value="QRIS Warga 62">QRIS Warga 62 (Instan)</option>
                 <option value="Tunai Pos RT 04">Tunai Pos RT 04</option>
                 <option value="Transfer Bank">Transfer Bank</option>
               </select>
@@ -2328,7 +2233,7 @@
         openModal(`
           <div class="modal-header">
             <div>
-              <h3 class="modal-title">Transfer Antar Warga 46</h3>
+              <h3 class="modal-title">Transfer Antar Warga 62</h3>
               <p class="modal-sub">Saldo Anda: ${formatRupiah(customer.balance)}</p>
             </div>
             <button type="button" onclick="closeModal()" class="close-btn">✕</button>
@@ -2346,7 +2251,7 @@
           </form>
         `);
       } else if (actionType === 'voucher') {
-        const vCode = appState.policyConfig.voucherCode || 'WARGA46';
+        const vCode = appState.policyConfig.voucherCode || 'WARGA62';
         const vDisc = Number(appState.policyConfig.voucherDiscount) || 3000;
         openModal(`
           <div class="modal-header">
@@ -2399,9 +2304,7 @@
       });
 
       const ok = await persistCentralState();
-      if (!ok) {
-        return showToast('Gagal menyimpan Top Up ke database pusat.');
-      }
+      if (!ok) return showToast('Gagal menyimpan Top Up ke database pusat.');
       updateWalletUI();
       closeModal();
       renderMainView();
@@ -2427,9 +2330,7 @@
       });
 
       const ok = await persistCentralState();
-      if (!ok) {
-        return showToast('Gagal menyimpan penarikan ke database pusat.');
-      }
+      if (!ok) return showToast('Gagal menyimpan penarikan ke database pusat.');
       updateWalletUI();
       closeModal();
       renderMainView();
@@ -2448,12 +2349,8 @@
       }
 
       const recipient = appState.accounts.find(a => normalizePhone(a.phone) === targetClean && a.role === 'Customer');
-      if (!recipient) {
-        return showToast('Nomor HP Customer tujuan belum terdaftar.');
-      }
-      if (recipient.id === customer.id) {
-        return showToast('Tidak dapat transfer ke nomor HP sendiri.');
-      }
+      if (!recipient) return showToast('Nomor HP Customer tujuan belum terdaftar.');
+      if (recipient.id === customer.id) return showToast('Tidak dapat transfer ke nomor HP sendiri.');
 
       customer.balance -= amt;
       recipient.balance += amt;
@@ -2475,9 +2372,7 @@
       });
 
       const ok = await persistCentralState();
-      if (!ok) {
-        return showToast('Gagal menyimpan transfer ke database pusat.');
-      }
+      if (!ok) return showToast('Gagal menyimpan transfer ke database pusat.');
       updateWalletUI();
       closeModal();
       renderMainView();
@@ -2496,9 +2391,7 @@
     async function convertPointsToSaldo() {
       const customer = getActiveCustomer();
       if (!customer) return;
-      if (customer.points < 100) {
-        return showToast('Minimal 100 poin untuk ditukar menjadi saldo.');
-      }
+      if (customer.points < 100) return showToast('Minimal 100 poin untuk ditukar menjadi saldo.');
       customer.points -= 100;
       customer.balance += 5000;
       customer.activities.unshift({
@@ -2515,9 +2408,6 @@
       showToast('100 Poin ditukar menjadi saldo Rp 5.000!');
     }
 
-    // =========================================================================
-    // 6. PORTAL SWITCHER, MOUSE DRAG/WHEEL SCROLL, LOGOUT & AUTH MODALS
-    // =========================================================================
     const PORTAL_LIST = [
       { id: 'customer', label: 'Customer', icon: '👤' },
       { id: 'driver',   label: 'Driver',   icon: '🛵' },
@@ -2607,18 +2497,14 @@
         if (!isDraggingPortalRow) return;
         isDraggingPortalRow = false;
         row.classList.remove('is-dragging');
-        setTimeout(() => {
-          portalDragMoved = false;
-        }, 60);
+        setTimeout(() => { portalDragMoved = false; }, 60);
       });
 
       row.addEventListener('mousemove', (e) => {
         if (!isDraggingPortalRow) return;
         const x = e.pageX - row.offsetLeft;
         const delta = x - portalStartX;
-        if (Math.abs(delta) > 5) {
-          portalDragMoved = true;
-        }
+        if (Math.abs(delta) > 5) portalDragMoved = true;
         row.scrollLeft = portalStartScrollLeft - delta * 1.25;
       });
 
@@ -2630,7 +2516,6 @@
       }, { passive: false });
     }
 
-    // Master Admin PIN Verification + Initial Setup if uninitialized (no hardcoded secret PIN in JS)
     function openMasterAdminPinModal() {
       if (!appState.adminAuth || !appState.adminAuth.initialized) {
         openModal(`
@@ -2756,7 +2641,6 @@
       showToast('Berhasil masuk ke Portal Master Admin');
     }
 
-    // Registration & Login Modal (No. HP + PIN 6-Digit) for Customer, Driver, Merchant, Sales
     function openAuthModal(portalRole = 'customer', mode = 'login') {
       const roleCap = portalRole.charAt(0).toUpperCase() + portalRole.slice(1);
       const sampleAccount = appState.accounts.find(a => a.role.toLowerCase() === portalRole && a.status === 'Aktif');
@@ -2764,7 +2648,7 @@
       openModal(`
         <div class="modal-header">
           <div>
-            <h3 class="modal-title">Portal ${roleCap} Warga 46</h3>
+            <h3 class="modal-title">Portal ${roleCap} Warga 62</h3>
             <p class="modal-sub">Masuk dengan Nomor HP & PIN 6-Digit atau Daftar Baru</p>
           </div>
           <button type="button" onclick="closeModal()" class="close-btn">✕</button>
@@ -2835,23 +2719,17 @@
         acc => normalizePhone(acc.phone) === phoneClean && acc.role.toLowerCase() === targetPortal
       );
 
-      if (!found) {
-        return showToast('Nomor HP tidak terdaftar pada portal ini.');
-      }
+      if (!found) return showToast('Nomor HP tidak terdaftar pada portal ini.');
 
       const computed = computePinDigest(pinVal, found.pinSalt || '');
-      if (!found.pinHash || computed !== found.pinHash) {
-        return showToast('PIN 6-digit tidak cocok.');
-      }
+      if (!found.pinHash || computed !== found.pinHash) return showToast('PIN 6-digit tidak cocok.');
 
       if (found.status !== 'Aktif') {
         return showToast(`Akun ${found.role} berstatus "${found.status}". Menunggu persetujuan Master Admin.`);
       }
 
       const sessionRes = await acquireSingleSessionForUser(found, found.role);
-      if (!sessionRes.ok) {
-        return showToast(sessionRes.reason);
-      }
+      if (!sessionRes.ok) return showToast(sessionRes.reason);
 
       if (targetPortal === 'customer') {
         appState.loggedInCustomerId = found.id;
@@ -2883,9 +2761,7 @@
       }
 
       const exists = appState.accounts.some(a => normalizePhone(a.phone) === phoneClean && a.role === role);
-      if (exists) {
-        return showToast(`Nomor HP sudah terdaftar untuk portal ${role}.`);
-      }
+      if (exists) return showToast(`Nomor HP sudah terdaftar untuk portal ${role}.`);
 
       const isCustomer = role === 'Customer';
       const newId = `${role.slice(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
@@ -2900,7 +2776,7 @@
         balance: 0,
         points: isCustomer ? 25 : 0,
         activities: isCustomer
-          ? [{ id: 'WLC-01', title: 'Bonus Selamat Datang Warga 46', date: 'Baru saja', amount: 0, status: 'Aktif' }]
+          ? [{ id: 'WLC-01', title: 'Bonus Selamat Datang Warga 62', date: 'Baru saja', amount: 0, status: 'Aktif' }]
           : []
       });
 
@@ -2928,13 +2804,12 @@
       }
     }
 
-    // Unified Logout Flow ("KELUAR AKUN") across Customer, Driver, Merchant, Sales & Master Admin
     function cleanupRealtimeProcessesForRole(roleId) {
       if (roleId === 'driver') {
         appState.driverOnline = false;
         appState.gpsTrackingActive = false;
       }
-      if (roleId === 'customer' || roleId === 'driver' || roleId === 'merchant' || roleId === 'sales') {
+      if (['customer', 'driver', 'merchant', 'sales'].includes(roleId)) {
         appState.voiceCallActive = false;
       }
     }
@@ -3019,25 +2894,18 @@
       showToast(`Anda telah keluar dari akun ${actorName}.`);
     }
 
-    function logoutPartner(roleId) {
-      promptLogoutPortal(roleId);
-    }
-
-    // =========================================================================
-    // 7. CUSTOMER VIEW (8 SERVICES, PROMO BANNER, BEKASI MINI MAP & ORDERING)
-    // =========================================================================
     function getPromoSlidesFromPolicy() {
       const pol = appState.policyConfig;
       return [
         {
           badge: 'PROMO WARGA',
           title: pol.promoBannerTitle || 'Diskon Perjalanan Pertama!',
-          desc: pol.promoBannerDesc || `Tarif Mulai ${formatRupiah(pol.rideBaseFare)} khusus Warga 46`,
+          desc: pol.promoBannerDesc || `Tarif Mulai ${formatRupiah(pol.rideBaseFare)} khusus Warga 62`,
           gradient: 'linear-gradient(110deg, #0B7A44 0%, #0D8A4E 55%, #18A55E 100%)'
         },
         {
           badge: 'KULINER LOKAL',
-          title: 'Jajan Kuliner 46 Lebih Hemat!',
+          title: 'Jajan Kuliner 62 Lebih Hemat!',
           desc: `Pesan makanan tetangga ${pol.areaLabel || 'RT 04 / RW 06 Bekasi'}`,
           gradient: 'linear-gradient(110deg, #065F46 0%, #047857 55%, #10B981 100%)'
         },
@@ -3054,119 +2922,44 @@
       const pol = appState.policyConfig;
       return [
         {
-          id: 'ojek-motor',
-          name: 'Ojek Motor',
-          sub: 'Ride',
-          bg: '#E3F5EB',
-          baseFare: Number(pol.rideBaseFare) || 5000,
-          perKm: Number(pol.ridePerKm) || 2000,
-          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <circle cx="13" cy="34" r="6" fill="#1E293B" stroke="#0D8A4E" stroke-width="2.5"/>
-            <circle cx="13" cy="34" r="2.2" fill="#E2E8F0"/>
-            <circle cx="36" cy="34" r="6" fill="#1E293B" stroke="#0D8A4E" stroke-width="2.5"/>
-            <circle cx="36" cy="34" r="2.2" fill="#E2E8F0"/>
-            <path d="M13 34L19 22H28L33 28H37" stroke="#0D8A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M27 14H32L34 22" stroke="#066C3C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="16" y="19" width="11" height="4" rx="2" fill="#109655"/>
-          </svg>`
+          id: 'ojek-motor', name: 'Ojek Motor', sub: 'Ride', bg: '#E3F5EB',
+          baseFare: Number(pol.rideBaseFare) || 5000, perKm: Number(pol.ridePerKm) || 2000,
+          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><circle cx="13" cy="34" r="6" fill="#1E293B" stroke="#0D8A4E" stroke-width="2.5"/><circle cx="13" cy="34" r="2.2" fill="#E2E8F0"/><circle cx="36" cy="34" r="6" fill="#1E293B" stroke="#0D8A4E" stroke-width="2.5"/><circle cx="36" cy="34" r="2.2" fill="#E2E8F0"/><path d="M13 34L19 22H28L33 28H37" stroke="#0D8A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14H32L34 22" stroke="#066C3C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="19" width="11" height="4" rx="2" fill="#109655"/></svg>`
         },
         {
-          id: 'ojek-mobil',
-          name: 'Ojek Mobil',
-          sub: 'Car',
-          bg: '#E0F2FE',
-          baseFare: Number(pol.carBaseFare) || 12000,
-          perKm: Number(pol.carPerKm) || 4000,
-          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <path d="M8 27L12 17C12.8 15.2 14.5 14 16.5 14H31.5C33.5 14 35.2 15.2 36 17L40 27V34H8V27Z" fill="#109655"/>
-            <path d="M14 18H34L36.5 24H11.5L14 18Z" fill="#BAE6FD"/>
-            <circle cx="15" cy="34" r="5" fill="#1E293B"/>
-            <circle cx="15" cy="34" r="2" fill="#CBD5E1"/>
-            <circle cx="33" cy="34" r="5" fill="#1E293B"/>
-            <circle cx="33" cy="34" r="2" fill="#CBD5E1"/>
-          </svg>`
+          id: 'ojek-mobil', name: 'Ojek Mobil', sub: 'Car', bg: '#E0F2FE',
+          baseFare: Number(pol.carBaseFare) || 12000, perKm: Number(pol.carPerKm) || 4000,
+          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M8 27L12 17C12.8 15.2 14.5 14 16.5 14H31.5C33.5 14 35.2 15.2 36 17L40 27V34H8V27Z" fill="#109655"/><path d="M14 18H34L36.5 24H11.5L14 18Z" fill="#BAE6FD"/><circle cx="15" cy="34" r="5" fill="#1E293B"/><circle cx="15" cy="34" r="2" fill="#CBD5E1"/><circle cx="33" cy="34" r="5" fill="#1E293B"/><circle cx="33" cy="34" r="2" fill="#CBD5E1"/></svg>`
         },
         {
-          id: 'kurir-warga',
-          name: 'Kurir Warga',
-          sub: 'Delivery',
-          bg: '#FEF3C7',
-          baseFare: Number(pol.courierBaseFare) || 7000,
-          perKm: Number(pol.courierPerKm) || 2500,
-          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <path d="M24 8L39 15.5V32.5L24 40L9 32.5V15.5L24 8Z" fill="#D97706"/>
-            <path d="M24 8L39 15.5L24 23L9 15.5L24 8Z" fill="#FBBF24"/>
-            <path d="M24 23V40L9 32.5V15.5L24 23Z" fill="#B45309"/>
-            <path d="M16.5 11.75L31.5 19.25" stroke="#FEF3C7" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>`
+          id: 'kurir-warga', name: 'Kurir Warga', sub: 'Delivery', bg: '#FEF3C7',
+          baseFare: Number(pol.courierBaseFare) || 7000, perKm: Number(pol.courierPerKm) || 2500,
+          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M24 8L39 15.5V32.5L24 40L9 32.5V15.5L24 8Z" fill="#D97706"/><path d="M24 8L39 15.5L24 23L9 15.5L24 8Z" fill="#FBBF24"/><path d="M24 23V40L9 32.5V15.5L24 23Z" fill="#B45309"/><path d="M16.5 11.75L31.5 19.25" stroke="#FEF3C7" stroke-width="2.5" stroke-linecap="round"/></svg>`
         },
         {
-          id: 'kuliner-46',
-          name: 'Kuliner 46',
-          sub: 'Food',
-          bg: '#FFEDD5',
-          baseFare: 15000,
-          perKm: 0,
-          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <path d="M10 24H38C38 31.732 31.732 38 24 38C16.268 38 10 31.732 10 24Z" fill="#F97316"/>
-            <path d="M13 24C13 20 18 18 24 18C30 18 35 20 35 24H13Z" fill="#FDE68A"/>
-            <path d="M16 12L34 15" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="22" cy="21" r="2.5" fill="#16A34A"/>
-          </svg>`
+          id: 'kuliner-62', name: 'Kuliner 62', sub: 'Food', bg: '#FFEDD5',
+          baseFare: 15000, perKm: 0,
+          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M10 24H38C38 31.732 31.732 38 24 38C16.268 38 10 31.732 10 24Z" fill="#F97316"/><path d="M13 24C13 20 18 18 24 18C30 18 35 20 35 24H13Z" fill="#FDE68A"/><path d="M16 12L34 15" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="21" r="2.5" fill="#16A34A"/></svg>`
         },
         {
-          id: 'toko-pasar',
-          name: 'Toko & Pasar',
-          sub: 'Mart',
-          bg: '#FCE7F3',
-          baseFare: 20000,
-          perKm: 0,
-          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <path d="M10 13H14L17.5 29H34.5L38 17H15" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M16 18H36.5L33.5 28H18L16 18Z" fill="#FDBA74"/>
-            <circle cx="19" cy="35" r="3" fill="#1E293B"/>
-            <circle cx="33" cy="35" r="3" fill="#1E293B"/>
-          </svg>`
+          id: 'toko-pasar', name: 'Toko & Pasar', sub: 'Mart', bg: '#FCE7F3',
+          baseFare: 20000, perKm: 0,
+          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M10 13H14L17.5 29H34.5L38 17H15" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 18H36.5L33.5 28H18L16 18Z" fill="#FDBA74"/><circle cx="19" cy="35" r="3" fill="#1E293B"/><circle cx="33" cy="35" r="3" fill="#1E293B"/></svg>`
         },
         {
-          id: 'jasa-warga',
-          name: 'Jasa Warga',
-          sub: 'Services',
-          bg: '#E0E7FF',
-          baseFare: 25000,
-          perKm: 0,
-          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <path d="M15 15L33 33" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
-            <path d="M33 15L15 33" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="14" cy="14" r="4" fill="#6366F1"/>
-            <circle cx="34" cy="34" r="4" fill="#6366F1"/>
-          </svg>`
+          id: 'jasa-warga', name: 'Jasa Warga', sub: 'Services', bg: '#E0E7FF',
+          baseFare: 25000, perKm: 0,
+          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M15 15L33 33" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/><path d="M33 15L15 33" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="14" r="4" fill="#6366F1"/><circle cx="34" cy="34" r="4" fill="#6366F1"/></svg>`
         },
         {
-          id: 'bayar-tagihan',
-          name: 'Bayar & Tagihan',
-          sub: 'Bills',
-          bg: '#DCFCE7',
-          baseFare: 10000,
-          perKm: 0,
-          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <rect x="11" y="15" width="26" height="18" rx="3" fill="#16A34A"/>
-            <rect x="14" y="18" width="20" height="12" rx="1.5" fill="#86EFAC"/>
-            <circle cx="24" cy="24" r="3.5" fill="#15803D"/>
-          </svg>`
+          id: 'bayar-tagihan', name: 'Bayar & Tagihan', sub: 'Bills', bg: '#DCFCE7',
+          baseFare: 10000, perKm: 0,
+          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><rect x="11" y="15" width="26" height="18" rx="3" fill="#16A34A"/><rect x="14" y="18" width="20" height="12" rx="1.5" fill="#86EFAC"/><circle cx="24" cy="24" r="3.5" fill="#15803D"/></svg>`
         },
         {
-          id: 'akuisisi-mitra',
-          name: 'Akuisisi Mitra',
-          sub: 'Sales',
-          bg: '#FEF9C3',
-          baseFare: 0,
-          perKm: 0,
-          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <path d="M12 24L20 17L26 22L36 16L40 22L28 32L20 32L12 24Z" fill="#F59E0B"/>
-            <path d="M8 21L13 17L19 25L14 29L8 21Z" fill="#0D8A4E"/>
-            <path d="M40 21L35 17L29 25L34 29L40 21Z" fill="#1E293B"/>
-          </svg>`
+          id: 'akuisisi-mitra', name: 'Akuisisi Mitra', sub: 'Sales', bg: '#FEF9C3',
+          baseFare: 0, perKm: 0,
+          svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M12 24L20 17L26 22L36 16L40 22L28 32L20 32L12 24Z" fill="#F59E0B"/><path d="M8 21L13 17L19 25L14 29L8 21Z" fill="#0D8A4E"/><path d="M40 21L35 17L29 25L34 29L40 21Z" fill="#1E293B"/></svg>`
         }
       ];
     }
@@ -3189,7 +2982,6 @@
           `).join('')}
         </div>
 
-        <!-- Promo Banner -->
         <div class="promo-wrap">
           <div id="promo-banner-card" onclick="handlePromoClick()" class="promo-card" style="background:${slide.gradient};">
             <span class="promo-badge">${slide.badge}</span>
@@ -3203,7 +2995,7 @@
                 <path d="M54 115V78C54 68 64 62 76 62C88 62 98 68 98 78V115H54Z" fill="#1E293B"/>
                 <path d="M62 63L76 80L90 63" fill="#10B981"/>
                 <circle cx="84" cy="86" r="8" fill="#0D8A4E" stroke="white" stroke-width="1.5"/>
-                <text x="84" y="89" text-anchor="middle" fill="white" font-size="7" font-weight="bold">46</text>
+                <text x="84" y="89" text-anchor="middle" fill="white" font-size="7" font-weight="bold">62</text>
                 <circle cx="76" cy="43" r="14" fill="#FDBA74"/>
                 <path d="M61 42C61 32 68 25 77 25C86 25 92 32 92 42H61Z" fill="#0D8A4E"/>
                 <path d="M63 39H90V44H63V39Z" fill="#064E3B"/>
@@ -3220,7 +3012,6 @@
           </div>
         </div>
 
-        <!-- Mini Map Bekasi -->
         <div class="map-box">
           <svg width="100%" height="100%" viewBox="0 0 400 176" preserveAspectRatio="xMidYMid slice">
             <rect width="400" height="176" fill="#F1F5F9"/>
@@ -3299,14 +3090,14 @@
         return;
       }
 
-      if (serviceId === 'kuliner-46' || serviceId === 'toko-pasar') {
-        const title = serviceId === 'kuliner-46' ? 'Kuliner 46 — Warung Warga' : 'Toko & Pasar Warga 46';
+      if (serviceId === 'kuliner-62' || serviceId === 'toko-pasar') {
+        const title = serviceId === 'kuliner-62' ? 'Kuliner 62 — Warung Warga' : 'Toko & Pasar Warga 62';
         openShopModal(title);
         return;
       }
 
       if (serviceId === 'jasa-warga') {
-        openQuickPayModal('Jasa Warga 46', [
+        openQuickPayModal('Jasa Warga 62', [
           { name: 'Servis AC & Kipas Warga', price: 55000 },
           { name: 'Tambal Ban & Oli Panggilan', price: 25000 },
           { name: 'Tukang Listrik & Ledeng RT 04', price: 45000 }
@@ -3348,7 +3139,7 @@
       openModal(`
         <div class="modal-header">
           <div>
-            <h3 class="modal-title">Pesan Perjalanan Warga 46</h3>
+            <h3 class="modal-title">Pesan Perjalanan Warga 62</h3>
             <p class="modal-sub">Jemput: ${pol.areaLabel} • Saldo: ${formatRupiah(customer.balance)}</p>
           </div>
           <button type="button" onclick="closeModal()" class="close-btn">✕</button>
@@ -3456,9 +3247,7 @@
       });
 
       const ok = await persistCentralState();
-      if (!ok) {
-        return showToast('Gagal menyimpan pesanan ke database pusat.');
-      }
+      if (!ok) return showToast('Gagal menyimpan pesanan ke database pusat.');
       updateWalletUI();
       closeModal();
       renderMainView();
@@ -3525,9 +3314,7 @@
     async function payCustomerItem(itemName, price) {
       const customer = getActiveCustomer();
       if (!customer) return;
-      if (customer.balance < price) {
-        return showToast('Saldo pribadi tidak cukup.');
-      }
+      if (customer.balance < price) return showToast('Saldo pribadi tidak cukup.');
 
       customer.balance -= price;
       customer.points += 10;
@@ -3540,9 +3327,7 @@
       });
 
       const ok = await persistCentralState();
-      if (!ok) {
-        return showToast('Gagal menyimpan pembayaran ke database pusat.');
-      }
+      if (!ok) return showToast('Gagal menyimpan pembayaran ke database pusat.');
       updateWalletUI();
       closeModal();
       renderMainView();
@@ -3553,7 +3338,7 @@
       const pol = appState.policyConfig;
       openModal(`
         <div class="modal-header">
-          <h3 class="modal-title">Notifikasi & Kebijakan Warga 46</h3>
+          <h3 class="modal-title">Notifikasi & Kebijakan Warga 62</h3>
           <button type="button" onclick="closeModal()" class="close-btn">✕</button>
         </div>
         <div class="stack-gap">
@@ -3572,9 +3357,6 @@
       if (dot) dot.style.display = 'none';
     }
 
-    // =========================================================================
-    // 8. DRIVER, MERCHANT, SALES & MASTER ADMIN PORTALS (WITH LOGOUT BUTTONS)
-    // =========================================================================
     function renderDriverView() {
       const driverAcc = appState.accounts.find(a => a.id === appState.activePartnerSession.driver);
       return `
@@ -3582,7 +3364,7 @@
           <div class="info-card" style="background:#F4FBF7;border-color:#BBF7D0;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <div>
-                <span class="badge-pill badge-active">PORTAL DRIVER 46</span>
+                <span class="badge-pill badge-active">PORTAL DRIVER 62</span>
                 <h3 style="margin:4px 0 0 0;font-size:13.5px;font-weight:800;">${driverAcc ? driverAcc.name : 'Mitra Driver'}</h3>
                 <p style="margin:2px 0 0 0;font-size:11.5px;color:#475569;">Pendapatan: <strong style="color:#0D8A4E;">${formatRupiah(appState.driverEarnings)}</strong></p>
               </div>
@@ -3650,12 +3432,10 @@
       return `
         <div class="stack-gap">
           <div class="info-card" style="background:#FFF7ED;border-color:#FED7AA;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <div>
-                <span class="badge-pill badge-pending">PORTAL MERCHANT 46</span>
-                <h3 style="margin:4px 0 0 0;font-size:13.5px;font-weight:800;">${mAcc ? mAcc.name : 'Mitra Merchant'}</h3>
-                <p style="margin:2px 0 0 0;font-size:11.5px;color:#475569;">Omzet: <strong style="color:#C2410C;">${formatRupiah(appState.merchantEarnings)}</strong></p>
-              </div>
+            <div>
+              <span class="badge-pill badge-pending">PORTAL MERCHANT 62</span>
+              <h3 style="margin:4px 0 0 0;font-size:13.5px;font-weight:800;">${mAcc ? mAcc.name : 'Mitra Merchant'}</h3>
+              <p style="margin:2px 0 0 0;font-size:11.5px;color:#475569;">Omzet: <strong style="color:#C2410C;">${formatRupiah(appState.merchantEarnings)}</strong></p>
             </div>
             <div style="margin-top:10px;">
               <button type="button" onclick="promptLogoutPortal('merchant')" class="btn-logout-portal">KELUAR AKUN</button>
@@ -3713,7 +3493,7 @@
           <div class="info-card" style="background:#FFFBEB;border-color:#FDE68A;">
             <div>
               <span class="badge-pill badge-pending">PORTAL SALES MITRA</span>
-              <h3 style="margin:4px 0 0 0;font-size:13.5px;font-weight:800;">${sAcc ? sAcc.name : 'Sales Warga 46'}</h3>
+              <h3 style="margin:4px 0 0 0;font-size:13.5px;font-weight:800;">${sAcc ? sAcc.name : 'Sales Warga 62'}</h3>
               <p style="margin:2px 0 0 0;font-size:11.5px;color:#475569;">Mitra Terdaftar: <strong>${appState.acquiredPartners.length}</strong></p>
             </div>
             <div style="margin-top:10px;">
@@ -3726,7 +3506,7 @@
             <input id="sales-partner-name" type="text" required placeholder="Nama Mitra / Warung" class="input-control" />
             <select id="sales-partner-type" class="input-control">
               <option value="Driver Ojek">Driver Ojek</option>
-              <option value="Merchant (Kuliner 46)">Merchant (Kuliner 46)</option>
+              <option value="Merchant (Kuliner 62)">Merchant (Kuliner 62)</option>
               <option value="Toko & Jasa Warga">Toko & Jasa Warga</option>
             </select>
             <button type="submit" class="btn-primary">Simpan Mitra</button>
@@ -3761,7 +3541,6 @@
       showToast(`Mitra "${name}" ditambahkan.`);
     }
 
-    // Master Admin Portal: Kelola Akun | Sesi Perangkat | Kebijakan | Logo | Uji Skenario
     function renderAdminView() {
       if (!appState.activePartnerSession.admin) {
         return `
@@ -3796,7 +3575,7 @@
             </div>
             <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
               <div style="font-size:10px;color:#CBD5E1;">Logo v${appState.appLogoConfig.version || 1}</div>
-              <div style="font-size:12px;font-weight:800;color:#34D399;margin-top:2px;">${appState.appLogoConfig.mode === 'custom' ? 'Kustom' : 'Default 46'}</div>
+              <div style="font-size:12px;font-weight:800;color:#34D399;margin-top:2px;">${appState.appLogoConfig.mode === 'custom' ? 'Kustom' : 'Default 62'}</div>
             </div>
           </div>
         </div>
@@ -3811,18 +3590,10 @@
         </div>
       `;
 
-      if (tab === 'sessions') {
-        return `<div class="stack-gap">${headerBlock}${renderAdminSessionsSection()}</div>`;
-      }
-      if (tab === 'policy') {
-        return `<div class="stack-gap">${headerBlock}${renderAdminPolicySection()}</div>`;
-      }
-      if (tab === 'settings') {
-        return `<div class="stack-gap">${headerBlock}${renderAdminAppSettingsSection()}</div>`;
-      }
-      if (tab === 'tests') {
-        return `<div class="stack-gap">${headerBlock}${renderAdminTestsSection()}</div>`;
-      }
+      if (tab === 'sessions') return `<div class="stack-gap">${headerBlock}${renderAdminSessionsSection()}</div>`;
+      if (tab === 'policy') return `<div class="stack-gap">${headerBlock}${renderAdminPolicySection()}</div>`;
+      if (tab === 'settings') return `<div class="stack-gap">${headerBlock}${renderAdminAppSettingsSection()}</div>`;
+      if (tab === 'tests') return `<div class="stack-gap">${headerBlock}${renderAdminTestsSection()}</div>`;
 
       const filtered = appState.accounts.filter(acc => {
         const q = appState.adminSearch.trim().toLowerCase();
@@ -3930,7 +3701,6 @@
       `;
     }
 
-    // Admin Feature F: Manajemen Sesi Perangkat
     function renderAdminSessionsSection() {
       const sessions = Object.values(appState.activeSessions || {});
       return `
@@ -4028,7 +3798,6 @@
       showToast(`Sesi ${userId} berhasil dicabut.`);
     }
 
-    // Admin Feature D: Kebijakan Pusat (tarif, biaya aplikasi, identitas, layanan, voucher, promo, rekening, call center, pengumuman)
     function renderAdminPolicySection() {
       const pol = appState.policyConfig;
       return `
@@ -4130,15 +3899,12 @@
 
       appendAuditLog('Master Admin', 'Update Kebijakan Pusat', `configVersion v${nextVer}`);
       const ok = await persistCentralState();
-      if (!ok) {
-        return showToast('Gagal menyimpan kebijakan ke database pusat.');
-      }
+      if (!ok) return showToast('Gagal menyimpan kebijakan ke database pusat.');
       applyPolicyAndBrandingToUI();
       renderMainView();
       showToast(`Kebijakan Pusat v${nextVer} tersimpan & disebarkan!`);
     }
 
-    // Admin Feature G: Pengujian Sistem Wajib (Single Session, PIN Hash, Policy Sync, Session Revocation, Connection)
     function renderAdminTestsSection() {
       const results = appState.lastTestReport || [];
       return `
@@ -4165,7 +3931,6 @@
     function runSystemVerificationTests() {
       const checks = [];
 
-      // 1. Check PIN salt & hash security (no plain PIN field stored)
       const allHashed = appState.accounts.every(a => !!a.pinSalt && !!a.pinHash && !('pin' in a));
       checks.push({
         name: '1. Keamanan Hash PIN Pengguna',
@@ -4173,7 +3938,6 @@
         passed: allHashed
       });
 
-      // 2. Check Master Admin PIN hash (no hardcoded secret PIN)
       const adminHashed = !!(appState.adminAuth && appState.adminAuth.initialized && appState.adminAuth.pinHash && appState.adminAuth.pinSalt);
       checks.push({
         name: '2. Keamanan PIN Master Admin',
@@ -4181,7 +3945,6 @@
         passed: adminHashed
       });
 
-      // 3. Check Single Active Session atomic logic on conflicting device
       const sampleUser = appState.accounts.find(a => a.role === 'Customer') || appState.accounts[0];
       const tempState = JSON.parse(JSON.stringify(appState));
       tempState.activeSessions[sampleUser.userId || sampleUser.id] = {
@@ -4202,7 +3965,6 @@
         passed: !conflictRes.allow
       });
 
-      // 4. Check Policy metadata (configVersion & updatedAt)
       const policyOk = !!(appState.policyConfig && Number(appState.policyConfig.configVersion) >= 1 && appState.policyConfig.updatedAt);
       checks.push({
         name: '4. Sinkronisasi Kebijakan Pusat',
@@ -4210,12 +3972,11 @@
         passed: policyOk
       });
 
-      // 5. Check PWA Manifest & Logo config integrity (no large base64 in Firestore logoUrl)
-      const logoOk = !(appState.appLogoConfig && appState.appLogoConfig.logoUrl && appState.appLogoConfig.logoUrl.startsWith('data:'));
+      const logoSparkSafe = !(appState.appLogoConfig && appState.appLogoConfig.logoUrl && appState.appLogoConfig.logoUrl.length > 2500);
       checks.push({
-        name: '5. Integritas PWA & Penyimpanan Logo',
-        detail: logoOk ? 'Manifest 192x192 & 512x512 siap tanpa Base64 besar.' : 'Logo berformat data URL terdeteksi.',
-        passed: logoOk
+        name: '5. Integritas PWA & Logo Spark Firestore',
+        detail: logoSparkSafe ? 'Manifest 192x192 & 512x512 siap tanpa Base64 besar atau Storage.' : 'Ukuran URL/ikon melebihi batas aman Spark.',
+        passed: logoSparkSafe
       });
 
       appState.lastTestReport = checks;
@@ -4230,65 +3991,69 @@
       const previewUrl = hasDraft
         ? draftLogoAsset.previewUrl
         : (cfg.mode === 'custom' && cfg.logoUrl ? getVersionedUrl(cfg.logoUrl, cfg.version) : '');
-      const preview192 = hasDraft
-        ? draftLogoAsset.icon192DataUrl
-        : ((cfg.mode === 'custom' && cfg.icon192Url) ? getVersionedUrl(cfg.icon192Url, cfg.version) : '');
-      const preview512 = hasDraft
-        ? draftLogoAsset.icon512DataUrl
-        : ((cfg.mode === 'custom' && cfg.icon512Url) ? getVersionedUrl(cfg.icon512Url, cfg.version) : '');
 
       const renderSquareBox = (url, px) => {
         if (url) {
           return `<div style="width:${px}px;height:${px}px;border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;background:#0D8A4E;display:flex;align-items:center;justify-content:center;"><img src="${url}" alt="Preview" style="width:100%;height:100%;object-fit:cover;" /></div>`;
         }
-        return `<div style="width:${px}px;height:${px}px;border-radius:12px;background:#0D8A4E;color:#FFFFFF;font-weight:800;font-size:${px > 42 ? '16px' : '14px'};display:flex;align-items:center;justify-content:center;">46</div>`;
+        return `<div style="width:${px}px;height:${px}px;border-radius:12px;background:#0D8A4E;color:#FFFFFF;font-weight:800;font-size:${px > 42 ? '16px' : '14px'};display:flex;align-items:center;justify-content:center;">62</div>`;
       };
 
       return `
         <div class="info-card stack-gap">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <h4 style="margin:0;font-size:13px;font-weight:800;">Logo Aplikasi & PWA Home Screen</h4>
-              <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">PNG, JPG/JPEG, WebP • Maks 2 MB • Ikon 192x192 & 512x512</p>
+              <h4 style="margin:0;font-size:13px;font-weight:800;">Logo Aplikasi & PWA (Firestore Spark)</h4>
+              <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">URL https:// atau file PNG/JPG/WebP (maks 2 MB • ikon ringkas 96px)</p>
             </div>
             <span class="badge-pill ${cfg.mode === 'custom' ? 'badge-active' : 'badge-pending'}">
-              ${cfg.mode === 'custom' ? 'Kustom' : 'Default 46'}
+              ${cfg.mode === 'custom' ? 'Kustom' : 'Default 62'}
             </span>
           </div>
 
           <p style="margin:0;font-size:11px;color:#475569;">
-            File aktif: <strong>${hasDraft ? draftLogoAsset.fileName + ' (Draft)' : cfg.fileName}</strong>
+            Logo aktif: <strong>${hasDraft ? draftLogoAsset.fileName + ' (Draft)' : cfg.fileName}</strong>
           </p>
+
+          <div>
+            <label class="field-label">URL Logo Eksternal (https://)</label>
+            <div style="display:flex;gap:6px;">
+              <input id="admin-logo-url-input" type="url" placeholder="https://contoh.com/logo-62.png"
+                value="${hasDraft && /^https:\/\//i.test(draftLogoAsset.compactUrl) ? draftLogoAsset.compactUrl : (/^https:\/\//i.test(cfg.logoUrl) ? cfg.logoUrl : '')}"
+                class="input-control" style="flex:1;" />
+              <button type="button" onclick="applyLogoUrlDraft()" class="btn-secondary" style="width:auto;padding:8px 12px;">Preview URL</button>
+            </div>
+          </div>
 
           <input id="admin-logo-file-input" type="file" accept="image/png,image/jpeg,image/webp"
             onchange="handleLogoFileSelected(this)" style="display:none;" />
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <button type="button" onclick="document.getElementById('admin-logo-file-input').click()" class="btn-secondary">
-              ${cfg.mode === 'custom' ? 'Ganti Logo' : 'Upload Logo'}
+              ${cfg.mode === 'custom' ? 'Ganti File Logo' : 'Upload File Logo'}
             </button>
             <button type="button" onclick="resetAppLogoToDefault()" style="border:1px solid #FECDD3;background:#FFF1F2;color:#BE123C;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;">
-              Hapus / Default 46
+              Hapus / Default 62
             </button>
           </div>
 
           <div class="logo-preview-grid">
             <div class="logo-preview-slot">
               ${renderSquareBox(previewUrl, 40)}
-              <span style="font-size:10px;font-weight:700;color:#334155;">Header 46</span>
+              <span style="font-size:10px;font-weight:700;color:#334155;">Header 62</span>
             </div>
             <div class="logo-preview-slot">
-              ${renderSquareBox(preview192, 40)}
+              ${renderSquareBox(previewUrl, 40)}
               <span style="font-size:10px;font-weight:700;color:#334155;">192×192 px</span>
             </div>
             <div class="logo-preview-slot">
-              ${renderSquareBox(preview512, 44)}
+              ${renderSquareBox(previewUrl, 44)}
               <span style="font-size:10px;font-weight:700;color:#334155;">512×512 px</span>
             </div>
           </div>
 
           <div class="info-card" style="background:#F4FBF7;border-color:#BBF7D0;display:flex;align-items:center;gap:10px;padding:10px;">
-            ${renderSquareBox(preview192, 44)}
+            ${renderSquareBox(previewUrl, 44)}
             <div style="min-width:0;">
               <div style="font-size:10px;font-weight:800;color:#0D8A4E;">PRATINJAU LAYAR UTAMA HP</div>
               <div style="font-size:12px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${appState.policyConfig.appName}</div>
@@ -4306,13 +4071,13 @@
               </button>
             </div>
           ` : `
-            <button type="button" onclick="showToast('Pilih file logo terlebih dahulu untuk menyimpan perubahan.')" class="btn-primary" style="opacity:0.65;">
+            <button type="button" onclick="showToast('Pilih file logo atau masukkan URL https:// terlebih dahulu.')" class="btn-primary" style="opacity:0.65;">
               Simpan Perubahan
             </button>
           `}
 
           <p style="margin:0;font-size:10.5px;color:#64748B;line-height:1.45;">
-            Catatan HP: Chrome Android mendukung <em>Install App / Tambahkan ke Layar Utama</em> langsung. Di iPhone (Safari), <code>apple-touch-icon</code> dipakai saat menambahkan ke Home Screen; shortcut iOS yang sudah terpasang memiliki keterbatasan pembaruan ikon otomatis oleh sistem.
+            Mode Spark (Firestore saja): menyimpan URL logo atau ikon ringkas ke Firestore tanpa Firebase Storage maupun Base64 besar. Chrome Android mendukung <em>Install App / Tambahkan ke Layar Utama</em>; di iPhone (Safari), <code>apple-touch-icon</code> dipakai saat menambahkan ke Home Screen dengan keterbatasan refresh ikon otomatis pada shortcut lama iOS.
           </p>
         </div>
       `;
@@ -4368,9 +4133,8 @@
       const phone = normalizePhone(document.getElementById('adm-new-phone').value);
       const role = document.getElementById('adm-new-role').value;
       const pin = document.getElementById('adm-new-pin').value.trim();
-      if (!name || phone.length < 9 || !/^\d{6}$/.test(pin)) {
-        return showToast('Data akun belum valid.');
-      }
+      if (!name || phone.length < 9 || !/^\d{6}$/.test(pin)) return showToast('Data akun belum valid.');
+
       const newId = `${role.slice(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
       appState.accounts.unshift(createAccountRecord({
         id: newId,
@@ -4424,9 +4188,8 @@
       const name = document.getElementById('adm-edit-name').value.trim();
       const phone = normalizePhone(document.getElementById('adm-edit-phone').value);
       const pinInput = document.getElementById('adm-edit-pin').value.trim();
-      if (!name || phone.length < 9) {
-        return showToast('Input edit akun tidak valid.');
-      }
+      if (!name || phone.length < 9) return showToast('Input edit akun tidak valid.');
+
       acc.name = name;
       acc.phone = phone;
       if (pinInput) {
@@ -4435,9 +4198,8 @@
         acc.pinSalt = newSalt;
         acc.pinHash = computePinDigest(pinInput, newSalt);
       }
-      if (appState.loggedInCustomerId === acc.id) {
-        updateWalletUI();
-      }
+      if (appState.loggedInCustomerId === acc.id) updateWalletUI();
+
       appendAuditLog('Master Admin', 'Edit Akun', `${acc.name} (${acc.id})`);
       await persistCentralState();
       closeModal();
@@ -4582,9 +4344,7 @@
       acc.balance = isNaN(newBal) ? acc.balance : newBal;
       acc.points = isNaN(newPts) ? acc.points : newPts;
 
-      if (appState.loggedInCustomerId === acc.id) {
-        updateWalletUI();
-      }
+      if (appState.loggedInCustomerId === acc.id) updateWalletUI();
       appendAuditLog('Master Admin', 'Atur Saldo/Poin', `${acc.name} • ${formatRupiah(acc.balance)}`);
       await persistCentralState();
       closeModal();
@@ -4592,9 +4352,6 @@
       showToast(`Saldo & poin ${acc.name} diperbarui.`);
     }
 
-    // =========================================================================
-    // 9. BOTTOM NAVIGATION TABS (AKTIVITAS, CHAT, KEUANGAN, AKUN)
-    // =========================================================================
     function handleProfileIconClick() {
       switchBottomNav('akun');
     }
@@ -4649,7 +4406,7 @@
       return `
         <div style="display:flex;flex-direction:column;height:390px;">
           <div style="padding-bottom:8px;border-bottom:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;">
-            <h3 style="margin:0;font-size:13.5px;font-weight:800;">Chat Driver & Pos Warga 46</h3>
+            <h3 style="margin:0;font-size:13.5px;font-weight:800;">Chat Driver & Pos Warga 62</h3>
             <span class="badge-pill badge-active">Aktif</span>
           </div>
           <div style="flex:1;overflow-y:auto;padding:10px 0;display:flex;flex-direction:column;gap:8px;">
@@ -4730,7 +4487,7 @@
           <div class="stack-gap">
             <div class="info-card">
               <div style="display:flex;align-items:center;gap:12px;">
-                <div class="logo-box-46" style="background:#0D8A4E;border-color:#0D8A4E;">${renderLogoContent()}</div>
+                <div class="logo-box-62" style="background:#0D8A4E;border-color:#0D8A4E;">${renderLogoContent()}</div>
                 <div>
                   <h3 style="margin:0;font-size:14px;font-weight:800;">Mode Tamu ${appState.policyConfig.appName}</h3>
                   <p style="margin:2px 0 0 0;font-size:11.5px;color:#64748B;">${appState.policyConfig.areaLabel}</p>
@@ -4749,7 +4506,7 @@
         <div class="stack-gap">
           <div class="info-card">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div class="logo-box-46" style="background:#0D8A4E;border-color:#0D8A4E;">${renderLogoContent()}</div>
+              <div class="logo-box-62" style="background:#0D8A4E;border-color:#0D8A4E;">${renderLogoContent()}</div>
               <div>
                 <h3 style="margin:0;font-size:14px;font-weight:800;">${customer.name}</h3>
                 <p style="margin:2px 0 0 0;font-size:11.5px;color:#64748B;">${customer.phone} • ${customer.area}</p>
@@ -4776,9 +4533,6 @@
       `;
     }
 
-    // =========================================================================
-    // 10. MAIN RENDER ORCHESTRATOR & INITIALIZATION
-    // =========================================================================
     function renderMainView() {
       const container = document.getElementById('dynamic-view-container');
       if (!container) return;
@@ -4824,7 +4578,7 @@
       showToast('Koneksi terputus (Mode Offline). Sesi aktif tetap aman.');
     });
 
-    function initOjekinWarga46() {
+    function initOjekinWarga62() {
       loadLocalCacheOnly();
       applyPolicyAndBrandingToUI();
       registerSingleServiceWorker();
@@ -4839,9 +4593,9 @@
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initOjekinWarga46);
+      document.addEventListener('DOMContentLoaded', initOjekinWarga62);
     } else {
-      initOjekinWarga46();
+      initOjekinWarga62();
     }
   </script>
 </body>
