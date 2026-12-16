@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ojekin Warga 46 — Antar Jemput, Lebih Hemat, Lebih Cepat</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-main: #0D8A4E;
+      --emerald-mid: #109655;
+      --emerald-dark: #066C3C;
+      --emerald-soft: #E8F7EF;
+      --card-mint: #F4FBF7;
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-500: #64748B;
+      --ink-400: #94A3B8;
+      --line-200: #E2E8F0;
+      --line-100: #F1F5F9;
+      --bg-canvas: #E5E7EB;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-900);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 16px;
+      }
+    }
+
+    /* Hide scrollbar cleanly */
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Desktop & Touch horizontal drag scroll helper */
+    .drag-scroll-x {
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .drag-scroll-x.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* Phone Frame Shell */
+    #app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      #app-shell {
+        min-height: 820px;
+        height: 844px;
+        border-radius: 38px;
+        border: 6px solid #0F172A;
+        box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      }
+    }
+
+    /* Emerald Header */
+    .app-header {
+      background: linear-gradient(180deg, #0D8A4E 0%, #109655 100%);
+      color: #FFFFFF;
+      padding: 16px 16px 20px 16px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .app-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-box-46 {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(236, 253, 245, 0.92);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .icon-circle-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .notif-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #FBBF24;
+      box-shadow: 0 0 0 2px #0D8A4E;
+      position: absolute;
+      top: 7px;
+      right: 8px;
+    }
+
+    .location-pill-wrap {
+      margin-top: 12px;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    .location-pill span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Wallet Card */
+    .wallet-card {
+      margin-top: 12px;
+      background: var(--card-mint);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 18px;
+      padding: 13px 14px;
+      color: var(--ink-900);
+      box-shadow: 0 8px 18px -6px rgba(6, 78, 59, 0.22);
+    }
+
+    .wallet-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wallet-label {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-500);
+    }
+
+    .wallet-balance {
+      margin: 2px 0 0 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink-900);
+    }
+
+    .wallet-points {
+      margin: 2px 0 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--emerald-main);
+      text-align: right;
+    }
+
+    .wallet-account-hint {
+      margin: 4px 0 0 0;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-500);
+    }
+
+    .wallet-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .wallet-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--line-200);
+      border-radius: 12px;
+      padding: 6px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-700);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .wallet-btn:hover {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+    }
+
+    .wallet-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Scrollable White Body Sheet */
+    .main-sheet {
+      flex: 1;
+      background: #FFFFFF;
+      margin-top: -10px;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      position: relative;
+      z-index: 20;
+      overflow-y: auto;
+      padding-bottom: 84px;
+    }
+
+    .portal-bar-sticky {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+      padding: 12px 16px 10px 16px;
+      border-bottom: 1px solid var(--line-100);
+    }
+
+    .portal-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .portal-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line-200);
+      background: #FFFFFF;
+      color: var(--ink-700);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .portal-pill:hover {
+      background: #F8FAFC;
+    }
+
+    .portal-pill.active {
+      background: var(--emerald-soft);
+      color: var(--emerald-main);
+      border-color: var(--emerald-main);
+    }
+
+    .content-pad {
+      padding: 12px 16px 0 16px;
+    }
+
+    /* 8 Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 8px;
+      row-gap: 14px;
+      padding-top: 4px;
+    }
+
+    .service-item {
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .service-item:active {
+      transform: scale(0.95);
+    }
+
+    .service-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      transition: box-shadow 0.15s ease;
+    }
+
+    .service-item:hover .service-icon-box {
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.14);
+    }
+
+    .service-name {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-900);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .service-sub {
+      margin-top: 1px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--ink-400);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Promo Banner */
+    .promo-wrap {
+      margin-top: 18px;
+    }
+
+    .promo-card {
+      border-radius: 18px;
+      padding: 16px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -8px rgba(13, 138, 78, 0.45);
+    }
+
+    .promo-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      margin-bottom: 6px;
+    }
+
+    .promo-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      max-width: 66%;
+    }
+
+    .promo-desc {
+      margin: 4px 0 0 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: rgba(236, 253, 245, 0.95);
+      max-width: 66%;
+    }
+
+    .promo-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .promo-dot {
+      height: 6px;
+      border-radius: 9999px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    /* Mini Map Box */
+    .map-box {
+      margin-top: 14px;
+      border: 1px solid var(--line-200);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #EEF2F6;
+      position: relative;
+      height: 176px;
+    }
+
+    .map-badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line-200);
+      border-radius: 9999px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-900);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .map-center-pin {
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      transform: translate(-50%, -50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: var(--emerald-main);
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(13, 138, 78, 0.45);
+      animation: pulseRadar 2s infinite;
+    }
+
+    @keyframes pulseRadar {
+      0% { box-shadow: 0 0 0 0 rgba(13, 138, 78, 0.55); }
+      70% { box-shadow: 0 0 0 11px rgba(13, 138, 78, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 138, 78, 0); }
+    }
+
+    .driver-pin-btn {
+      position: absolute;
+      background: #FFFFFF;
+      border: 1px solid #A7F3D0;
+      border-radius: 9999px;
+      padding: 4px 6px;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease;
+    }
+
+    .driver-pin-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .map-search-bar {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      width: calc(100% - 20px);
+      background: #FFFFFF;
+      border: 1px solid var(--line-200);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+      text-align: left;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      background: #FFFFFF;
+      border-top: 1px solid var(--line-200);
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: center;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--ink-400);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--emerald-main);
+      font-weight: 700;
+    }
+
+    .nav-top-bar {
+      position: absolute;
+      top: -6px;
+      width: 30px;
+      height: 3px;
+      border-radius: 9999px;
+      background: transparent;
+    }
+
+    .nav-btn.active .nav-top-bar {
+      background: var(--emerald-main);
+    }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(2px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop.open {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-height: 88%;
+      overflow-y: auto;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.35);
+      animation: modalSlideUp 0.22s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .modal-card {
+        border-radius: 24px;
+      }
+    }
+
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.95);
+      color: #FFFFFF;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.4);
+    }
+
+    .toast-banner.show {
+      display: flex;
+    }
+
+    /* Form & UI Helper Classes */
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-900);
+    }
+
+    .modal-sub {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      color: var(--ink-500);
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--line-100);
+      color: var(--ink-700);
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-700);
+      margin-bottom: 5px;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      font-size: 12.5px;
+      font-family: inherit;
+      color: var(--ink-900);
+      background: #FFFFFF;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--emerald-main);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--emerald-main);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #A7F3D0;
+      background: var(--emerald-soft);
+      color: var(--emerald-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .info-card {
+      border: 1px solid var(--line-200);
+      border-radius: 16px;
+      padding: 12px;
+      background: #FFFFFF;
+    }
+
+    .stack-gap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--line-100);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .seg-tab-btn {
+      padding: 8px;
+      border-radius: 10px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink-500);
+    }
+
+    .seg-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--emerald-main);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    .badge-active {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .badge-pending {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .badge-inactive {
+      background: #FFE4E6;
+      color: #BE123C;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Emerald Header -->
+    <header class="app-header">
+      <div class="app-bar">
+        <div class="brand-group">
+          <div class="logo-box-46">46</div>
+          <div style="min-width:0;">
+            <h1 class="brand-title">Ojekin Warga 46</h1>
+            <p class="brand-sub">Antar Jemput, Lebih Hemat, Lebih Cepat</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" onclick="handleProfileIconClick()" title="Akun Warga" class="icon-circle-btn" aria-label="Akun Warga">
+            <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </button>
+          <button type="button" onclick="openNotificationsModal()" title="Notifikasi" class="icon-circle-btn" aria-label="Notifikasi">
+            <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span id="notif-dot" class="notif-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="location-pill-wrap">
+        <button type="button" onclick="showToast('Lokasi aktif: RT 04 / RW 06, Bekasi (Warga 46)')" class="location-pill">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20" style="flex-shrink:0;color:#A7F3D0;">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+          </svg>
+          <span>Lokasi: <strong>RT 04 / RW 06, Bekasi (Warga 46)</strong></span>
+        </button>
+      </div>
+
+      <!-- Saldo Warga & Poin Card -->
+      <div class="wallet-card">
+        <div class="wallet-top">
+          <div>
+            <p class="wallet-label">Saldo Warga:</p>
+            <p id="wallet-balance-text" class="wallet-balance">Rp 0</p>
+            <p id="wallet-owner-text" class="wallet-account-hint">Mode Tamu • Login untuk akses saldo pribadi</p>
+          </div>
+          <div>
+            <p class="wallet-label" style="text-align:right;">Poin:</p>
+            <p id="wallet-points-text" class="wallet-points">0 pts</p>
+          </div>
+        </div>
+
+        <div class="wallet-actions">
+          <button type="button" onclick="handleWalletAction('topup')" class="wallet-btn">
+            <span style="color:#0D8A4E;font-weight:800;">+</span>
+            <span>Top Up</span>
+          </button>
+          <button type="button" onclick="handleWalletAction('tarik')" class="wallet-btn">
+            <span style="color:#E11D48;font-weight:800;">-</span>
+            <span>Tarik</span>
+          </button>
+          <button type="button" onclick="handleWalletAction('transfer')" class="wallet-btn">
+            <span>⚡</span>
+            <span>Transfer</span>
+          </button>
+          <button type="button" onclick="handleWalletAction('voucher')" class="wallet-btn">
+            <span>🎟️</span>
+            <span>Voucher</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="main-scroll-sheet" class="main-sheet no-scrollbar">
+      <div class="portal-bar-sticky">
+        <div id="role-switcher-pills" class="portal-pills-row no-scrollbar drag-scroll-x"></div>
+      </div>
+      <div id="dynamic-view-container" class="content-pad"></div>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button type="button" onclick="switchBottomNav('beranda')" data-nav="beranda" class="nav-btn active">
+        <span class="nav-top-bar"></span>
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+          <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+        </svg>
+        <span>Beranda</span>
+      </button>
+
+      <button type="button" onclick="switchBottomNav('aktivitas')" data-nav="aktivitas" class="nav-btn">
+        <span class="nav-top-bar"></span>
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Aktivitas</span>
+      </button>
+
+      <button type="button" onclick="switchBottomNav('chat')" data-nav="chat" class="nav-btn">
+        <span class="nav-top-bar"></span>
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+        </svg>
+        <span>Chat</span>
+      </button>
+
+      <button type="button" onclick="switchBottomNav('keuangan')" data-nav="keuangan" class="nav-btn">
+        <span class="nav-top-bar"></span>
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3" />
+        </svg>
+        <span>Keuangan</span>
+      </button>
+
+      <button type="button" onclick="switchBottomNav('akun')" data-nav="akun" class="nav-btn">
+        <span class="nav-top-bar"></span>
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        <span>Akun</span>
+      </button>
+    </nav>
+
+    <!-- Modal Overlay -->
+    <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div id="modal-card" class="modal-card"></div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toast-banner" class="toast-banner">
+      <span style="width:8px;height:8px;border-radius:9999px;background:#34D399;flex-shrink:0;"></span>
+      <span id="toast-text" style="flex:1;line-height:1.35;"></span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & DATA AKUN PRIBADI
+    // =========================================================================
+    const STORAGE_KEY = 'ojekin_warga_46_state_v3';
+
+    function createDefaultState() {
+      return {
+        currentRole: 'customer', // customer | driver | merchant | sales | admin
+        currentNav: 'beranda',   // beranda | aktivitas | chat | keuangan | akun
+        loggedInCustomerId: null, // null = Mode Tamu (Rp 0 & 0 pts)
+        activePartnerSession: {
+          driver: null,
+          merchant: null,
+          sales: null,
+          admin: false
+        },
+        adminPin: '464646',
+        promoSlide: 0,
+        driverOnline: true,
+        driverEarnings: 84000,
+        merchantEarnings: 145000,
+
+        // Admin table controls
+        adminSearch: '',
+        adminRoleFilter: 'ALL',
+        adminStatusFilter: 'ALL',
+        adminPage: 1,
+        adminPerPage: 5,
+
+        // Akun terdaftar (Customer memiliki saldo & poin pribadi)
+        accounts: [
+          {
+            id: 'CUS-01',
+            name: 'Budi Santoso',
+            phone: '081234567890',
+            pin: '123456',
+            role: 'Customer',
+            status: 'Aktif',
+            area: 'RT 04 / RW 06, Bekasi',
+            balance: 35000,
+            points: 150,
+            activeVoucher: null,
+            activities: [
+              { id: 'TRX-904', title: 'Ojek Motor — Stasiun Bekasi', date: 'Hari ini, 13:20', amount: -8000, status: 'Selesai' },
+              { id: 'TRX-903', title: 'Kuliner 46 — Mie Ayam Bakso', date: 'Kemarin, 19:05', amount: -20000, status: 'Selesai' },
+              { id: 'TRX-902', title: 'Top Up Saldo Warga (QRIS)', date: '14 Des 2026', amount: 50000, status: 'Berhasil' },
+              { id: 'TRX-901', title: 'Bonus Poin Warga RT 04', date: '12 Des 2026', amount: 13000, status: 'Berhasil' }
+            ]
+          },
+          {
+            id: 'CUS-02',
+            name: 'Siti Aminah',
+            phone: '081298765432',
+            pin: '112233',
+            role: 'Customer',
+            status: 'Aktif',
+            area: 'RT 05 / RW 06, Bekasi',
+            balance: 50000,
+            points: 200,
+            activeVoucher: null,
+            activities: [
+              { id: 'TRX-810', title: 'Top Up Saldo Warga (BCA)', date: 'Hari ini, 09:15', amount: 50000, status: 'Berhasil' },
+              { id: 'TRX-809', title: 'Poin Reward Warga 46', date: '13 Des 2026', amount: 0, status: 'Tercatat' }
+            ]
+          },
+          {
+            id: 'DRV-01',
+            name: 'Bang Jek (Driver 46)',
+            phone: '081346041122',
+            pin: '111111',
+            role: 'Driver',
+            status: 'Aktif',
+            area: 'RT 04 / RW 06, Bekasi',
+            balance: 84000,
+            points: 120,
+            activeVoucher: null,
+            activities: []
+          },
+          {
+            id: 'MRC-01',
+            name: 'Warung Bu Siti (Kuliner 46)',
+            phone: '085746042233',
+            pin: '222222',
+            role: 'Merchant',
+            status: 'Aktif',
+            area: 'RT 04 / RW 06, Bekasi',
+            balance: 145000,
+            points: 180,
+            activeVoucher: null,
+            activities: []
+          },
+          {
+            id: 'SLS-01',
+            name: 'Rina Marlina (Sales Mitra)',
+            phone: '087846043344',
+            pin: '333333',
+            role: 'Sales',
+            status: 'Aktif',
+            area: 'RT 04 / RW 06, Bekasi',
+            balance: 75000,
+            points: 95,
+            activeVoucher: null,
+            activities: []
+          }
+        ],
+
+        driverOrders: [
+          { id: 'ORD-881', service: 'Ojek Motor', customer: 'Budi Santoso (RT 04)', pickup: 'RT 04 / RW 06, Bekasi', dest: 'Stasiun Bekasi', distance: '3.2 km', fare: 8000, status: 'Menunggu' },
+          { id: 'ORD-882', service: 'Kurir Warga', customer: 'Siti Aminah (RT 05)', pickup: 'RT 05 / RW 06, Bekasi', dest: 'Summarecon Mall Bekasi', distance: '4.5 km', fare: 13000, status: 'Menunggu' }
+        ],
+
+        merchantProducts: [
+          { id: 'M-01', name: 'Mie Ayam Bakso Warga 46', price: 15000, stock: true, sold: 42 },
+          { id: 'M-02', name: 'Nasi Goreng Kampung Spesial', price: 18000, stock: true, sold: 35 },
+          { id: 'M-03', name: 'Es Teh Manis Jumbo', price: 5000, stock: true, sold: 68 },
+          { id: 'M-04', name: 'Paket Ayam Geprek Sambal Ijo', price: 20000, stock: false, sold: 29 }
+        ],
+
+        merchantOrders: [
+          { id: 'FOD-301', buyer: 'Budi Santoso (RT 04)', items: '2x Mie Ayam Bakso, 2x Es Teh', total: 40000, status: 'Diproses' },
+          { id: 'FOD-302', buyer: 'Siti Aminah (RT 05)', items: '1x Nasi Goreng Kampung', total: 18000, status: 'Baru Masuk' }
+        ],
+
+        acquiredPartners: [
+          { id: 'MIT-101', name: 'Warung Seblak Teh Nia', type: 'Merchant (Kuliner 46)', area: 'RT 03 / RW 06', status: 'Aktif' },
+          { id: 'MIT-102', name: 'Ahmad Fauzi (Motor)', type: 'Driver Ojek', area: 'RT 04 / RW 06', status: 'Aktif' }
+        ],
+
+        chats: [
+          { sender: 'driver', name: 'Bang Jek (Driver 46)', text: 'Halo Warga 46, saya siaga di sekitar Jl. Bekasi Pepa Su & RT 04.', time: '15:35' },
+          { sender: 'admin', name: 'Admin Warga 46', text: 'Info: Tarif perjalanan mulai Rp 5.000 khusus Warga RT 04 / RW 06 Bekasi.', time: '10:00' }
+        ]
+      };
+    }
+
+    let appState = createDefaultState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage quota or restricted context error safely
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.accounts)) {
+          appState = Object.assign(createDefaultState(), parsed);
+        }
+      } catch (err) {
+        appState = createDefaultState();
+      }
+    }
+
+    function getActiveCustomer() {
+      if (!appState.loggedInCustomerId) return null;
+      return appState.accounts.find(a => a.id === appState.loggedInCustomerId && a.role === 'Customer') || null;
+    }
+
+    // =========================================================================
+    // 2. FORMATTER, TOAST & MODAL
+    // =========================================================================
+    function formatRupiah(num) {
+      const val = Number(num) || 0;
+      const absStr = Math.abs(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return (val < 0 ? '-Rp ' : 'Rp ') + absStr;
+    }
+
+    function normalizePhone(raw) {
+      return String(raw || '').replace(/\D/g, '');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-text');
+      if (!banner || !textEl) return;
+      textEl.textContent = message;
+      banner.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('show');
+      }, 3200);
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const card = document.getElementById('modal-card');
+      card.innerHTML = html;
+      backdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.remove('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'modal-backdrop') {
+        closeModal();
+      }
+    });
+
+    // =========================================================================
+    // 3. WALLET UI SYNC (MODE TAMU VS SALDO PRIBADI CUSTOMER)
+    // =========================================================================
+    function updateWalletUI() {
+      const balEl = document.getElementById('wallet-balance-text');
+      const ptsEl = document.getElementById('wallet-points-text');
+      const ownerEl = document.getElementById('wallet-owner-text');
+      const customer = getActiveCustomer();
+
+      if (!customer) {
+        balEl.textContent = 'Rp 0';
+        ptsEl.textContent = '0 pts';
+        ownerEl.textContent = 'Mode Tamu • Login untuk akses saldo pribadi';
+      } else {
+        balEl.textContent = formatRupiah(customer.balance);
+        ptsEl.textContent = `${customer.points} pts`;
+        ownerEl.textContent = `${customer.name} (${customer.phone})`;
+      }
+    }
+
+    function handleWalletAction(actionType) {
+      const customer = getActiveCustomer();
+      if (!customer) {
+        openAuthModal('customer', 'login');
+        showToast('Silakan Login atau Daftar Customer terlebih dahulu.');
+        return;
+      }
+
+      if (actionType === 'topup') {
+        openModal(`
+          <div class="modal-header">
+            <div>
+              <h3 class="modal-title">Top Up Saldo Pribadi</h3>
+              <p class="modal-sub">${customer.name} • ${customer.phone}</p>
+            </div>
+            <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+            ${[20000, 50000, 100000, 150000, 200000, 500000].map(n => `
+              <button type="button" onclick="document.getElementById('topup-nominal').value=${n}" class="wallet-btn">${formatRupiah(n)}</button>
+            `).join('')}
+          </div>
+          <form onsubmit="submitWalletTopup(event)" class="stack-gap">
+            <div>
+              <label class="field-label">Nominal Top Up (Rp)</label>
+              <input id="topup-nominal" type="number" min="5000" step="1000" value="50000" required class="input-control" />
+            </div>
+            <div>
+              <label class="field-label">Metode Pembayaran</label>
+              <select id="topup-metode" class="input-control">
+                <option value="QRIS Warga 46">QRIS Warga 46 (Instan)</option>
+                <option value="Tunai Pos RT 04">Tunai Pos RT 04</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">Konfirmasi Top Up</button>
+          </form>
+        `);
+      } else if (actionType === 'tarik') {
+        openModal(`
+          <div class="modal-header">
+            <div>
+              <h3 class="modal-title">Tarik Tunai Saldo Pribadi</h3>
+              <p class="modal-sub">Saldo Anda: ${formatRupiah(customer.balance)}</p>
+            </div>
+            <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+          </div>
+          <form onsubmit="submitWalletTarik(event)" class="stack-gap">
+            <div>
+              <label class="field-label">Nominal Penarikan (Rp)</label>
+              <input id="tarik-nominal" type="number" min="10000" max="${customer.balance}" value="${Math.min(15000, customer.balance)}" required class="input-control" />
+            </div>
+            <button type="submit" class="btn-primary" style="background:#E11D48;">Ajukan Penarikan</button>
+          </form>
+        `);
+      } else if (actionType === 'transfer') {
+        openModal(`
+          <div class="modal-header">
+            <div>
+              <h3 class="modal-title">Transfer Antar Warga 46</h3>
+              <p class="modal-sub">Saldo Anda: ${formatRupiah(customer.balance)}</p>
+            </div>
+            <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+          </div>
+          <form onsubmit="submitWalletTransfer(event)" class="stack-gap">
+            <div>
+              <label class="field-label">Nomor HP Warga Tujuan</label>
+              <input id="tf-phone" type="tel" required placeholder="Contoh: 081298765432" class="input-control" />
+            </div>
+            <div>
+              <label class="field-label">Nominal Transfer (Rp)</label>
+              <input id="tf-nominal" type="number" min="1000" max="${customer.balance}" value="10000" required class="input-control" />
+            </div>
+            <button type="submit" class="btn-primary">Kirim Saldo Sekarang</button>
+          </form>
+        `);
+      } else if (actionType === 'voucher') {
+        openModal(`
+          <div class="modal-header">
+            <div>
+              <h3 class="modal-title">Voucher & Tukar Poin</h3>
+              <p class="modal-sub">Poin Pribadi Anda: ${customer.points} pts</p>
+            </div>
+            <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+          </div>
+          <div class="stack-gap">
+            <div class="info-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F0FDF4;border-color:#BBF7D0;">
+              <div>
+                <span class="badge-pill badge-active">WARGA46</span>
+                <p style="margin:4px 0 0 0;font-size:12px;font-weight:700;">Diskon Perjalanan Rp 3.000</p>
+              </div>
+              <button type="button" onclick="activateVoucher('WARGA46', 3000)" class="btn-primary" style="width:auto;padding:8px 12px;">
+                ${customer.activeVoucher?.code === 'WARGA46' ? 'Aktif ✓' : 'Pakai'}
+              </button>
+            </div>
+            <div class="info-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFFBEB;border-color:#FDE68A;">
+              <div>
+                <span class="badge-pill badge-pending">TUKAR 100 PTS</span>
+                <p style="margin:4px 0 0 0;font-size:12px;font-weight:700;">100 Poin = Saldo Rp 5.000</p>
+              </div>
+              <button type="button" onclick="convertPointsToSaldo()" class="btn-primary" style="width:auto;padding:8px 12px;background:#D97706;">
+                Tukar
+              </button>
+            </div>
+          </div>
+        `);
+      }
+    }
+
+    function submitWalletTopup(e) {
+      e.preventDefault();
+      const customer = getActiveCustomer();
+      if (!customer) return;
+      const amt = parseInt(document.getElementById('topup-nominal').value, 10);
+      const method = document.getElementById('topup-metode').value;
+      if (!amt || amt < 1000) return showToast('Nominal Top Up tidak valid.');
+
+      customer.balance += amt;
+      customer.points += 10;
+      customer.activities.unshift({
+        id: 'TRX-' + Math.floor(100 + Math.random() * 900),
+        title: `Top Up (${method})`,
+        date: 'Baru saja',
+        amount: amt,
+        status: 'Berhasil'
+      });
+
+      saveState();
+      updateWalletUI();
+      closeModal();
+      renderMainView();
+      showToast(`Top Up ${formatRupiah(amt)} masuk ke saldo ${customer.name}!`);
+    }
+
+    function submitWalletTarik(e) {
+      e.preventDefault();
+      const customer = getActiveCustomer();
+      if (!customer) return;
+      const amt = parseInt(document.getElementById('tarik-nominal').value, 10);
+      if (!amt || amt <= 0 || amt > customer.balance) {
+        return showToast('Nominal penarikan melebihi saldo Anda.');
+      }
+
+      customer.balance -= amt;
+      customer.activities.unshift({
+        id: 'TRX-' + Math.floor(100 + Math.random() * 900),
+        title: 'Tarik Tunai Saldo Warga',
+        date: 'Baru saja',
+        amount: -amt,
+        status: 'Diproses'
+      });
+
+      saveState();
+      updateWalletUI();
+      closeModal();
+      renderMainView();
+      showToast(`Penarikan ${formatRupiah(amt)} diproses.`);
+    }
+
+    function submitWalletTransfer(e) {
+      e.preventDefault();
+      const customer = getActiveCustomer();
+      if (!customer) return;
+      const targetClean = normalizePhone(document.getElementById('tf-phone').value);
+      const amt = parseInt(document.getElementById('tf-nominal').value, 10);
+
+      if (!amt || amt <= 0 || amt > customer.balance) {
+        return showToast('Saldo tidak mencukupi untuk transfer.');
+      }
+
+      const recipient = appState.accounts.find(a => normalizePhone(a.phone) === targetClean && a.role === 'Customer');
+      if (!recipient) {
+        return showToast('Nomor HP Customer tujuan belum terdaftar.');
+      }
+      if (recipient.id === customer.id) {
+        return showToast('Tidak dapat transfer ke nomor HP sendiri.');
+      }
+
+      customer.balance -= amt;
+      recipient.balance += amt;
+
+      customer.activities.unshift({
+        id: 'TF-' + Math.floor(100 + Math.random() * 900),
+        title: `Transfer ke ${recipient.name}`,
+        date: 'Baru saja',
+        amount: -amt,
+        status: 'Berhasil'
+      });
+
+      recipient.activities.unshift({
+        id: 'TF-' + Math.floor(100 + Math.random() * 900),
+        title: `Terima Transfer dari ${customer.name}`,
+        date: 'Baru saja',
+        amount: amt,
+        status: 'Berhasil'
+      });
+
+      saveState();
+      updateWalletUI();
+      closeModal();
+      renderMainView();
+      showToast(`Transfer ${formatRupiah(amt)} ke ${recipient.name} berhasil!`);
+    }
+
+    function activateVoucher(code, discount) {
+      const customer = getActiveCustomer();
+      if (!customer) return;
+      customer.activeVoucher = { code, discount };
+      saveState();
+      closeModal();
+      showToast(`Voucher ${code} aktif (potongan ${formatRupiah(discount)}).`);
+    }
+
+    function convertPointsToSaldo() {
+      const customer = getActiveCustomer();
+      if (!customer) return;
+      if (customer.points < 100) {
+        return showToast('Minimal 100 poin untuk ditukar menjadi saldo.');
+      }
+      customer.points -= 100;
+      customer.balance += 5000;
+      customer.activities.unshift({
+        id: 'PTS-' + Math.floor(100 + Math.random() * 900),
+        title: 'Tukar 100 Poin ke Saldo Warga',
+        date: 'Baru saja',
+        amount: 5000,
+        status: 'Berhasil'
+      });
+      saveState();
+      updateWalletUI();
+      closeModal();
+      renderMainView();
+      showToast('100 Poin ditukar menjadi saldo Rp 5.000!');
+    }
+
+    // =========================================================================
+    // 4. PORTAL SWITCHER, MOUSE DRAG/WHEEL SCROLL & AUTH MODALS
+    // =========================================================================
+    const PORTAL_LIST = [
+      { id: 'customer', label: 'Customer', icon: '👤' },
+      { id: 'driver',   label: 'Driver',   icon: '🛵' },
+      { id: 'merchant', label: 'Merchant', icon: '🛍️' },
+      { id: 'sales',    label: 'Sales',    icon: '🤝' },
+      { id: 'admin',    label: 'Admin',    icon: '⚙️' }
+    ];
+
+    let isDraggingPortalRow = false;
+    let portalDragMoved = false;
+    let portalStartX = 0;
+    let portalStartScrollLeft = 0;
+
+    function renderRoleSwitcher() {
+      const container = document.getElementById('role-switcher-pills');
+      if (!container) return;
+
+      container.innerHTML = PORTAL_LIST.map(p => {
+        const isActive = appState.currentRole === p.id && appState.currentNav === 'beranda';
+        return `
+          <button type="button" data-portal-id="${p.id}" onclick="onPortalPillClick('${p.id}')"
+            class="portal-pill ${isActive ? 'active' : ''}">
+            <span>${p.icon}</span>
+            <span>${p.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function onPortalPillClick(portalId) {
+      if (portalDragMoved) {
+        portalDragMoved = false;
+        return;
+      }
+      selectPortal(portalId);
+    }
+
+    function selectPortal(portalId) {
+      if (appState.currentNav !== 'beranda') {
+        appState.currentNav = 'beranda';
+        updateBottomNavUI();
+      }
+
+      if (portalId === 'customer') {
+        appState.currentRole = 'customer';
+        saveState();
+        renderRoleSwitcher();
+        renderMainView();
+        return;
+      }
+
+      if (portalId === 'admin') {
+        if (appState.activePartnerSession.admin) {
+          appState.currentRole = 'admin';
+          renderRoleSwitcher();
+          renderMainView();
+        } else {
+          openMasterAdminPinModal();
+        }
+        return;
+      }
+
+      // Driver, Merchant, Sales: check active session or open No. HP + PIN 6-digit login/register modal
+      if (appState.activePartnerSession[portalId]) {
+        appState.currentRole = portalId;
+        renderRoleSwitcher();
+        renderMainView();
+      } else {
+        openAuthModal(portalId, 'login');
+      }
+    }
+
+    function setupDesktopHorizontalScroll() {
+      const row = document.getElementById('role-switcher-pills');
+      if (!row || row.dataset.scrollBound === 'true') return;
+      row.dataset.scrollBound = 'true';
+
+      row.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isDraggingPortalRow = true;
+        portalDragMoved = false;
+        portalStartX = e.pageX - row.offsetLeft;
+        portalStartScrollLeft = row.scrollLeft;
+        row.classList.add('is-dragging');
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDraggingPortalRow) return;
+        isDraggingPortalRow = false;
+        row.classList.remove('is-dragging');
+        setTimeout(() => {
+          portalDragMoved = false;
+        }, 60);
+      });
+
+      row.addEventListener('mousemove', (e) => {
+        if (!isDraggingPortalRow) return;
+        const x = e.pageX - row.offsetLeft;
+        const delta = x - portalStartX;
+        if (Math.abs(delta) > 5) {
+          portalDragMoved = true;
+        }
+        row.scrollLeft = portalStartScrollLeft - delta * 1.25;
+      });
+
+      row.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          row.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    }
+
+    // Direct PIN 6-digit modal exclusively for Master Admin (no registration/phone form)
+    function openMasterAdminPinModal() {
+      openModal(`
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Akses Master Admin</h3>
+            <p class="modal-sub">Masukkan PIN 6-digit khusus Master Admin</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+
+        <div class="info-card" style="background:#F8FAFC;margin-bottom:12px;">
+          <p style="margin:0;font-size:11px;color:#475569;">PIN Master Admin Default: <strong style="font-family:monospace;color:#0D8A4E;">${appState.adminPin}</strong></p>
+        </div>
+
+        <form onsubmit="submitMasterAdminPin(event)" class="stack-gap">
+          <div>
+            <label class="field-label">PIN Master Admin (6 Digit)</label>
+            <input id="master-admin-pin-input" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required
+              placeholder="••••••" class="input-control" style="text-align:center;font-size:18px;font-weight:800;letter-spacing:0.45em;" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" onclick="document.getElementById('master-admin-pin-input').value='${appState.adminPin}'" class="btn-secondary">
+              Isi PIN (${appState.adminPin})
+            </button>
+            <button type="submit" class="btn-primary">Masuk Admin</button>
+          </div>
+        </form>
+      `);
+      setTimeout(() => document.getElementById('master-admin-pin-input')?.focus(), 80);
+    }
+
+    function submitMasterAdminPin(e) {
+      e.preventDefault();
+      const pinVal = document.getElementById('master-admin-pin-input').value.trim();
+      if (pinVal === appState.adminPin) {
+        appState.activePartnerSession.admin = true;
+        appState.currentRole = 'admin';
+        saveState();
+        closeModal();
+        renderRoleSwitcher();
+        renderMainView();
+        showToast('Berhasil masuk ke Portal Master Admin');
+      } else {
+        showToast('PIN Master Admin salah!');
+      }
+    }
+
+    // Registration & Login Modal (No. HP + PIN 6-Digit) for Customer, Driver, Merchant, Sales
+    function openAuthModal(portalRole = 'customer', mode = 'login') {
+      const roleCap = portalRole.charAt(0).toUpperCase() + portalRole.slice(1);
+      const sampleAccount = appState.accounts.find(a => a.role.toLowerCase() === portalRole && a.status === 'Aktif');
+
+      openModal(`
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Portal ${roleCap} Warga 46</h3>
+            <p class="modal-sub">Masuk dengan Nomor HP & PIN 6-Digit atau Daftar Baru</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+
+        <div class="seg-tabs">
+          <button type="button" onclick="openAuthModal('${portalRole}', 'login')" class="seg-tab-btn ${mode === 'login' ? 'active' : ''}">
+            Masuk (Login)
+          </button>
+          <button type="button" onclick="openAuthModal('${portalRole}', 'register')" class="seg-tab-btn ${mode === 'register' ? 'active' : ''}">
+            Daftar Baru
+          </button>
+        </div>
+
+        ${mode === 'login' ? `
+          <form onsubmit="submitPhonePinLogin(event, '${portalRole}')" class="stack-gap">
+            <div>
+              <label class="field-label">Nomor HP Terdaftar</label>
+              <input id="auth-login-phone" type="tel" required placeholder="Contoh: 081234567890"
+                value="${sampleAccount ? sampleAccount.phone : ''}" class="input-control" />
+            </div>
+            <div>
+              <label class="field-label">PIN Keamanan (6 Digit)</label>
+              <input id="auth-login-pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required
+                placeholder="••••••" value="${sampleAccount ? sampleAccount.pin : ''}"
+                class="input-control" style="letter-spacing:0.35em;font-weight:800;" />
+            </div>
+            <p style="margin:0;font-size:11px;color:#64748B;">
+              ${portalRole === 'customer'
+                ? 'Akun contoh Customer: <strong>081234567890</strong> / PIN <strong>123456</strong>'
+                : `Akun contoh ${roleCap}: <strong>${sampleAccount ? sampleAccount.phone : '-'}</strong> / PIN <strong>${sampleAccount ? sampleAccount.pin : '-'}</strong>`}
+            </p>
+            <button type="submit" class="btn-primary">Masuk ke Portal ${roleCap}</button>
+          </form>
+        ` : `
+          <form onsubmit="submitAccountRegistration(event)" class="stack-gap">
+            <div>
+              <label class="field-label">Nama Lengkap</label>
+              <input id="reg-name" type="text" required placeholder="Nama sesuai KTP / Warga" class="input-control" />
+            </div>
+            <div>
+              <label class="field-label">Nomor HP Aktif</label>
+              <input id="reg-phone" type="tel" required placeholder="Contoh: 081255556666" class="input-control" />
+            </div>
+            <div>
+              <label class="field-label">Pilih Portal Pendaftaran</label>
+              <select id="reg-role" class="input-control">
+                <option value="Customer" ${portalRole === 'customer' ? 'selected' : ''}>Customer (Langsung Aktif)</option>
+                <option value="Driver" ${portalRole === 'driver' ? 'selected' : ''}>Driver (Menunggu Persetujuan Admin)</option>
+                <option value="Merchant" ${portalRole === 'merchant' ? 'selected' : ''}>Merchant (Menunggu Persetujuan Admin)</option>
+                <option value="Sales" ${portalRole === 'sales' ? 'selected' : ''}>Sales (Menunggu Persetujuan Admin)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Buat PIN 6-Digit</label>
+              <input id="reg-pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required
+                placeholder="6 digit angka" class="input-control" style="letter-spacing:0.35em;font-weight:800;" />
+            </div>
+            <button type="submit" class="btn-primary">Daftar Akun Sekarang</button>
+          </form>
+        `}
+      `);
+    }
+
+    function submitPhonePinLogin(e, targetPortal) {
+      e.preventDefault();
+      const phoneClean = normalizePhone(document.getElementById('auth-login-phone').value);
+      const pinVal = document.getElementById('auth-login-pin').value.trim();
+
+      const found = appState.accounts.find(
+        acc => normalizePhone(acc.phone) === phoneClean && acc.pin === pinVal && acc.role.toLowerCase() === targetPortal
+      );
+
+      if (!found) {
+        return showToast('Nomor HP atau PIN 6-digit tidak cocok.');
+      }
+
+      if (found.status !== 'Aktif') {
+        return showToast(`Akun ${found.role} berstatus "${found.status}". Menunggu persetujuan Master Admin.`);
+      }
+
+      if (targetPortal === 'customer') {
+        appState.loggedInCustomerId = found.id;
+        appState.currentRole = 'customer';
+        updateWalletUI();
+      } else {
+        appState.activePartnerSession[targetPortal] = found.id;
+        appState.currentRole = targetPortal;
+      }
+
+      saveState();
+      closeModal();
+      renderRoleSwitcher();
+      renderMainView();
+      showToast(`Selamat datang, ${found.name}!`);
+    }
+
+    function submitAccountRegistration(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const phoneClean = normalizePhone(document.getElementById('reg-phone').value);
+      const role = document.getElementById('reg-role').value;
+      const pin = document.getElementById('reg-pin').value.trim();
+
+      if (!name || phoneClean.length < 9 || !/^\d{6}$/.test(pin)) {
+        return showToast('Lengkapi nama, nomor HP valid, dan PIN 6 angka.');
+      }
+
+      const exists = appState.accounts.some(a => normalizePhone(a.phone) === phoneClean && a.role === role);
+      if (exists) {
+        return showToast(`Nomor HP sudah terdaftar untuk portal ${role}.`);
+      }
+
+      const isCustomer = role === 'Customer';
+      const newAcc = {
+        id: `${role.slice(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
+        name,
+        phone: phoneClean,
+        pin,
+        role,
+        status: isCustomer ? 'Aktif' : 'Pending',
+        area: 'RT 04 / RW 06, Bekasi',
+        balance: 0,
+        points: isCustomer ? 25 : 0,
+        activeVoucher: null,
+        activities: isCustomer
+          ? [{ id: 'WLC-01', title: 'Bonus Selamat Datang Warga 46', date: 'Baru saja', amount: 0, status: 'Aktif' }]
+          : []
+      };
+
+      appState.accounts.unshift(newAcc);
+
+      if (isCustomer) {
+        appState.loggedInCustomerId = newAcc.id;
+        appState.currentRole = 'customer';
+        updateWalletUI();
+        saveState();
+        closeModal();
+        renderRoleSwitcher();
+        renderMainView();
+        showToast(`Registrasi Customer berhasil & langsung aktif! (+25 pts)`);
+      } else {
+        saveState();
+        closeModal();
+        renderMainView();
+        showToast(`Pendaftaran ${role} tersimpan (Status: Pending). Menunggu aktivasi Master Admin.`);
+      }
+    }
+
+    // =========================================================================
+    // 5. CUSTOMER VIEW (8 SERVICES, PROMO BANNER, BEKASI MINI MAP & ORDERING)
+    // =========================================================================
+    const PROMO_SLIDES = [
+      {
+        badge: 'PROMO WARGA',
+        title: 'Diskon Perjalanan Pertama!',
+        desc: 'Tarif Mulai Rp 5.000 khusus Warga 46',
+        gradient: 'linear-gradient(110deg, #0B7A44 0%, #0D8A4E 55%, #18A55E 100%)'
+      },
+      {
+        badge: 'KULINER LOKAL',
+        title: 'Jajan Kuliner 46 Lebih Hemat!',
+        desc: 'Pesan makanan tetangga RT 04 / RW 06 Bekasi',
+        gradient: 'linear-gradient(110deg, #065F46 0%, #047857 55%, #10B981 100%)'
+      },
+      {
+        badge: 'POIN WARGA',
+        title: 'Tukar 100 Poin Jadi Saldo!',
+        desc: 'Kumpulkan poin tiap transaksi antar jemput & belanja',
+        gradient: 'linear-gradient(110deg, #0F766E 0%, #0D9488 55%, #14B8A6 100%)'
+      }
+    ];
+
+    const SERVICES_8 = [
+      {
+        id: 'ojek-motor',
+        name: 'Ojek Motor',
+        sub: 'Ride',
+        bg: '#E3F5EB',
+        baseFare: 5000,
+        perKm: 2000,
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <circle cx="13" cy="34" r="6" fill="#1E293B" stroke="#0D8A4E" stroke-width="2.5"/>
+          <circle cx="13" cy="34" r="2.2" fill="#E2E8F0"/>
+          <circle cx="36" cy="34" r="6" fill="#1E293B" stroke="#0D8A4E" stroke-width="2.5"/>
+          <circle cx="36" cy="34" r="2.2" fill="#E2E8F0"/>
+          <path d="M13 34L19 22H28L33 28H37" stroke="#0D8A4E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27 14H32L34 22" stroke="#066C3C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="16" y="19" width="11" height="4" rx="2" fill="#109655"/>
+        </svg>`
+      },
+      {
+        id: 'ojek-mobil',
+        name: 'Ojek Mobil',
+        sub: 'Car',
+        bg: '#E0F2FE',
+        baseFare: 12000,
+        perKm: 4000,
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <path d="M8 27L12 17C12.8 15.2 14.5 14 16.5 14H31.5C33.5 14 35.2 15.2 36 17L40 27V34H8V27Z" fill="#109655"/>
+          <path d="M14 18H34L36.5 24H11.5L14 18Z" fill="#BAE6FD"/>
+          <circle cx="15" cy="34" r="5" fill="#1E293B"/>
+          <circle cx="15" cy="34" r="2" fill="#CBD5E1"/>
+          <circle cx="33" cy="34" r="5" fill="#1E293B"/>
+          <circle cx="33" cy="34" r="2" fill="#CBD5E1"/>
+        </svg>`
+      },
+      {
+        id: 'kurir-warga',
+        name: 'Kurir Warga',
+        sub: 'Delivery',
+        bg: '#FEF3C7',
+        baseFare: 7000,
+        perKm: 2500,
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <path d="M24 8L39 15.5V32.5L24 40L9 32.5V15.5L24 8Z" fill="#D97706"/>
+          <path d="M24 8L39 15.5L24 23L9 15.5L24 8Z" fill="#FBBF24"/>
+          <path d="M24 23V40L9 32.5V15.5L24 23Z" fill="#B45309"/>
+          <path d="M16.5 11.75L31.5 19.25" stroke="#FEF3C7" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'kuliner-46',
+        name: 'Kuliner 46',
+        sub: 'Food',
+        bg: '#FFEDD5',
+        baseFare: 15000,
+        perKm: 0,
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <path d="M10 24H38C38 31.732 31.732 38 24 38C16.268 38 10 31.732 10 24Z" fill="#F97316"/>
+          <path d="M13 24C13 20 18 18 24 18C30 18 35 20 35 24H13Z" fill="#FDE68A"/>
+          <path d="M16 12L34 15" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="21" r="2.5" fill="#16A34A"/>
+        </svg>`
+      },
+      {
+        id: 'toko-pasar',
+        name: 'Toko & Pasar',
+        sub: 'Mart',
+        bg: '#FCE7F3',
+        baseFare: 20000,
+        perKm: 0,
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <path d="M10 13H14L17.5 29H34.5L38 17H15" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 18H36.5L33.5 28H18L16 18Z" fill="#FDBA74"/>
+          <circle cx="19" cy="35" r="3" fill="#1E293B"/>
+          <circle cx="33" cy="35" r="3" fill="#1E293B"/>
+        </svg>`
+      },
+      {
+        id: 'jasa-warga',
+        name: 'Jasa Warga',
+        sub: 'Services',
+        bg: '#E0E7FF',
+        baseFare: 25000,
+        perKm: 0,
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <path d="M15 15L33 33" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+          <path d="M33 15L15 33" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="4" fill="#6366F1"/>
+          <circle cx="34" cy="34" r="4" fill="#6366F1"/>
+        </svg>`
+      },
+      {
+        id: 'bayar-tagihan',
+        name: 'Bayar & Tagihan',
+        sub: 'Bills',
+        bg: '#DCFCE7',
+        baseFare: 10000,
+        perKm: 0,
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <rect x="11" y="15" width="26" height="18" rx="3" fill="#16A34A"/>
+          <rect x="14" y="18" width="20" height="12" rx="1.5" fill="#86EFAC"/>
+          <circle cx="24" cy="24" r="3.5" fill="#15803D"/>
+        </svg>`
+      },
+      {
+        id: 'akuisisi-mitra',
+        name: 'Akuisisi Mitra',
+        sub: 'Sales',
+        bg: '#FEF9C3',
+        baseFare: 0,
+        perKm: 0,
+        svg: `<svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <path d="M12 24L20 17L26 22L36 16L40 22L28 32L20 32L12 24Z" fill="#F59E0B"/>
+          <path d="M8 21L13 17L19 25L14 29L8 21Z" fill="#0D8A4E"/>
+          <path d="M40 21L35 17L29 25L34 29L40 21Z" fill="#1E293B"/>
+        </svg>`
+      }
+    ];
+
+    function renderCustomerView() {
+      const slide = PROMO_SLIDES[appState.promoSlide % PROMO_SLIDES.length];
+      return `
+        <div class="services-grid">
+          ${SERVICES_8.map(srv => `
+            <button type="button" onclick="handleServiceClick('${srv.id}')" class="service-item">
+              <div class="service-icon-box" style="background:${srv.bg};">
+                ${srv.svg}
+              </div>
+              <span class="service-name">${srv.name}</span>
+              <span class="service-sub">${srv.sub}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-wrap">
+          <div id="promo-banner-card" onclick="handlePromoClick()" class="promo-card" style="background:${slide.gradient};">
+            <span class="promo-badge">${slide.badge}</span>
+            <h2 class="promo-title">${slide.title}</h2>
+            <p class="promo-desc">${slide.desc}</p>
+            <div style="position:absolute;right:8px;bottom:0;width:104px;height:104px;pointer-events:none;">
+              <svg viewBox="0 0 120 120" width="104" height="104">
+                <circle cx="75" cy="70" r="44" fill="white" fill-opacity="0.14"/>
+                <path d="M22 92C22 76 34 68 48 68H60L54 105H26L22 92Z" fill="#064E3B"/>
+                <circle cx="38" cy="82" r="6" fill="#FDE047"/>
+                <path d="M54 115V78C54 68 64 62 76 62C88 62 98 68 98 78V115H54Z" fill="#1E293B"/>
+                <path d="M62 63L76 80L90 63" fill="#10B981"/>
+                <circle cx="84" cy="86" r="8" fill="#0D8A4E" stroke="white" stroke-width="1.5"/>
+                <text x="84" y="89" text-anchor="middle" fill="white" font-size="7" font-weight="bold">46</text>
+                <circle cx="76" cy="43" r="14" fill="#FDBA74"/>
+                <path d="M61 42C61 32 68 25 77 25C86 25 92 32 92 42H61Z" fill="#0D8A4E"/>
+                <path d="M63 39H90V44H63V39Z" fill="#064E3B"/>
+                <path d="M72 48Q76 52 80 48" stroke="#7C2D12" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="promo-dots">
+            ${PROMO_SLIDES.map((_, idx) => `
+              <button type="button" onclick="setPromoIndex(${idx})" class="promo-dot"
+                style="width:${idx === appState.promoSlide ? '20px' : '6px'};background:${idx === appState.promoSlide ? '#0D8A4E' : '#CBD5E1'};"></button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Mini Map Bekasi -->
+        <div class="map-box">
+          <svg width="100%" height="100%" viewBox="0 0 400 176" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="176" fill="#F1F5F9"/>
+            <path d="M0 18 L112 18 L132 78 L0 92 Z" fill="#E2E8F0"/>
+            <path d="M270 0 L400 0 L400 72 L250 62 Z" fill="#DCFCE7" opacity="0.7"/>
+            <path d="M148 108 L290 98 L310 176 L138 176 Z" fill="#E2E8F0"/>
+            <path d="M312 0 Q292 88 342 176" stroke="#BAE6FD" stroke-width="10" fill="none"/>
+            <path d="M0 92 Q180 72 400 112" stroke="#FFFFFF" stroke-width="9" fill="none"/>
+            <path d="M0 92 Q180 72 400 112" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>
+            <path d="M185 0 L205 176" stroke="#FFFFFF" stroke-width="8" fill="none"/>
+            <text x="278" y="99" fill="#64748B" font-size="8.5" font-weight="600" transform="rotate(7 278 99)">Jl. Bekasi Pepa Su</text>
+            <text x="200" y="62" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="800">Bekasi</text>
+          </svg>
+
+          <div class="map-badge-top">
+            <span style="width:8px;height:8px;border-radius:9999px;background:#0D8A4E;"></span>
+            <span>Driver Terdekat</span>
+          </div>
+
+          <div class="map-center-pin" title="Lokasi Anda: RT 04 / RW 06, Bekasi">
+            <span style="width:10px;height:10px;border-radius:9999px;background:#FFFFFF;"></span>
+          </div>
+
+          <button type="button" onclick="handleDestinationClick('Ojek Motor')" class="driver-pin-btn" style="left:23%;top:50%;" title="Driver 1">🛵</button>
+          <button type="button" onclick="handleDestinationClick('Ojek Motor')" class="driver-pin-btn" style="right:21%;top:32%;" title="Driver 2">🛵</button>
+          <button type="button" onclick="handleDestinationClick('Ojek Motor')" class="driver-pin-btn" style="right:29%;top:56%;" title="Driver 3">🛵</button>
+
+          <button type="button" onclick="handleDestinationClick('Ojek Motor')" class="map-search-bar">
+            <svg width="16" height="16" fill="none" stroke="#94A3B8" stroke-width="2.2" viewBox="0 0 24 24" style="flex-shrink:0;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <span style="font-size:12px;font-weight:500;color:#64748B;flex:1;">Mau pergi ke mana hari ini?</span>
+            <span style="font-size:10px;font-weight:800;color:#0D8A4E;background:#ECFDF5;padding:3px 8px;border-radius:8px;">Pesan</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function setPromoIndex(idx) {
+      appState.promoSlide = idx % PROMO_SLIDES.length;
+      saveState();
+      renderMainView();
+    }
+
+    function handlePromoClick() {
+      appState.promoSlide = (appState.promoSlide + 1) % PROMO_SLIDES.length;
+      saveState();
+      renderMainView();
+    }
+
+    function handleServiceClick(serviceId) {
+      if (serviceId === 'akuisisi-mitra') {
+        selectPortal('sales');
+        return;
+      }
+
+      const customer = getActiveCustomer();
+      if (!customer) {
+        openAuthModal('customer', 'login');
+        showToast('Masuk atau daftar akun Customer untuk memesan layanan.');
+        return;
+      }
+
+      if (['ojek-motor', 'ojek-mobil', 'kurir-warga'].includes(serviceId)) {
+        const srv = SERVICES_8.find(s => s.id === serviceId);
+        openRideOrderModal(srv ? srv.name : 'Ojek Motor');
+        return;
+      }
+
+      if (serviceId === 'kuliner-46' || serviceId === 'toko-pasar') {
+        const title = serviceId === 'kuliner-46' ? 'Kuliner 46 — Warung Warga' : 'Toko & Pasar Warga 46';
+        openShopModal(title);
+        return;
+      }
+
+      if (serviceId === 'jasa-warga') {
+        openQuickPayModal('Jasa Warga 46', [
+          { name: 'Servis AC & Kipas Warga', price: 55000 },
+          { name: 'Tambal Ban & Oli Panggilan', price: 25000 },
+          { name: 'Tukang Listrik & Ledeng RT 04', price: 45000 }
+        ]);
+        return;
+      }
+
+      if (serviceId === 'bayar-tagihan') {
+        openQuickPayModal('Bayar & Tagihan Warga', [
+          { name: 'Iuran Keamanan & Kebersihan RW 06', price: 35000 },
+          { name: 'Token Listrik PLN', price: 21500 },
+          { name: 'Tagihan Air Bersih Warga', price: 48000 }
+        ]);
+      }
+    }
+
+    function handleDestinationClick(defaultService) {
+      const customer = getActiveCustomer();
+      if (!customer) {
+        openAuthModal('customer', 'login');
+        showToast('Silakan Login atau Daftar Customer untuk memesan perjalanan.');
+        return;
+      }
+      openRideOrderModal(defaultService);
+    }
+
+    function openRideOrderModal(defaultService) {
+      const customer = getActiveCustomer();
+      if (!customer) return;
+
+      const destinations = [
+        { label: 'Stasiun Bekasi (3.2 km)', km: 3.2 },
+        { label: 'Summarecon Mall Bekasi (4.5 km)', km: 4.5 },
+        { label: 'Pasar Baru Bekasi (2.8 km)', km: 2.8 },
+        { label: 'Jl. Bekasi Pepa Su / Area Kota (4.0 km)', km: 4.0 }
+      ];
+
+      openModal(`
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Pesan Perjalanan Warga 46</h3>
+            <p class="modal-sub">Jemput: RT 04 / RW 06, Bekasi • Saldo: ${formatRupiah(customer.balance)}</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+
+        <form onsubmit="submitRideOrder(event)" class="stack-gap">
+          <div>
+            <label class="field-label">Jenis Layanan</label>
+            <select id="order-service" onchange="recalculateOrderFare()" class="input-control">
+              <option value="Ojek Motor" ${defaultService === 'Ojek Motor' ? 'selected' : ''}>Ojek Motor (Mulai Rp 5.000)</option>
+              <option value="Ojek Mobil" ${defaultService === 'Ojek Mobil' ? 'selected' : ''}>Ojek Mobil (Mulai Rp 12.000)</option>
+              <option value="Kurir Warga" ${defaultService === 'Kurir Warga' ? 'selected' : ''}>Kurir Warga (Kirim Paket)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label">Tujuan di Bekasi</label>
+            <select id="order-dest" onchange="recalculateOrderFare()" class="input-control">
+              ${destinations.map(d => `<option value="${d.km}" data-name="${d.label}">${d.label}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="info-card" style="background:#F4FBF7;border-color:#BBF7D0;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:#475569;">Jarak Estimasi:</span>
+              <strong id="fare-km-text">3.2 km</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:#475569;">Potongan Promo Warga:</span>
+              <strong id="fare-disc-text" style="color:#0D8A4E;">-Rp 3.000</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding-top:6px;border-top:1px solid #BBF7D0;">
+              <strong>Total Tarif:</strong>
+              <strong id="fare-total-text" data-fare="8000" style="color:#0D8A4E;">Rp 8.000</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Konfirmasi Pesanan</button>
+        </form>
+      `);
+      recalculateOrderFare();
+    }
+
+    function recalculateOrderFare() {
+      const customer = getActiveCustomer();
+      const srvName = document.getElementById('order-service').value;
+      const km = parseFloat(document.getElementById('order-dest').value);
+      const srv = SERVICES_8.find(s => s.name === srvName) || SERVICES_8[0];
+
+      const raw = Math.round((srv.baseFare + km * srv.perKm) / 500) * 500;
+      const disc = customer && customer.activeVoucher ? customer.activeVoucher.discount : 3000;
+      const finalFare = Math.max(5000, raw - disc);
+
+      document.getElementById('fare-km-text').textContent = `${km} km`;
+      document.getElementById('fare-disc-text').textContent = `-${formatRupiah(disc)}`;
+      const totalEl = document.getElementById('fare-total-text');
+      totalEl.textContent = formatRupiah(finalFare);
+      totalEl.dataset.fare = String(finalFare);
+    }
+
+    function submitRideOrder(e) {
+      e.preventDefault();
+      const customer = getActiveCustomer();
+      if (!customer) return;
+
+      const srvName = document.getElementById('order-service').value;
+      const destSel = document.getElementById('order-dest');
+      const destName = destSel.options[destSel.selectedIndex].dataset.name.split('(')[0].trim();
+      const fare = parseInt(document.getElementById('fare-total-text').dataset.fare, 10);
+
+      if (customer.balance < fare) {
+        return showToast('Saldo pribadi tidak cukup. Silakan Top Up terlebih dahulu.');
+      }
+
+      customer.balance -= fare;
+      customer.points += 15;
+      customer.activeVoucher = null;
+      customer.activities.unshift({
+        id: 'ORD-' + Math.floor(100 + Math.random() * 900),
+        title: `${srvName} — ${destName}`,
+        date: 'Baru saja',
+        amount: -fare,
+        status: 'Driver Menjemput'
+      });
+
+      appState.driverOrders.unshift({
+        id: 'ORD-' + Math.floor(100 + Math.random() * 900),
+        service: srvName,
+        customer: `${customer.name} (RT 04)`,
+        pickup: customer.area,
+        dest: destName,
+        distance: `${destSel.value} km`,
+        fare,
+        status: 'Menunggu'
+      });
+
+      saveState();
+      updateWalletUI();
+      closeModal();
+      renderMainView();
+      showToast(`Pesanan ${srvName} ke ${destName} dibuat! (+15 pts)`);
+    }
+
+    function openShopModal(title) {
+      const customer = getActiveCustomer();
+      if (!customer) return;
+      const available = appState.merchantProducts.filter(p => p.stock);
+
+      openModal(`
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">${title}</h3>
+            <p class="modal-sub">Saldo Anda: ${formatRupiah(customer.balance)}</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+        <div class="stack-gap">
+          ${available.map(item => `
+            <div class="info-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <p style="margin:0;font-size:12.5px;font-weight:700;">${item.name}</p>
+                <p style="margin:2px 0 0 0;font-size:12px;font-weight:800;color:#0D8A4E;">${formatRupiah(item.price)}</p>
+              </div>
+              <button type="button" onclick="payCustomerItem('${item.name.replace(/'/g, "\\'")}', ${item.price})" class="btn-primary" style="width:auto;padding:8px 14px;">
+                Pesan
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    function openQuickPayModal(title, list) {
+      const customer = getActiveCustomer();
+      if (!customer) return;
+
+      openModal(`
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">${title}</h3>
+            <p class="modal-sub">Saldo Anda: ${formatRupiah(customer.balance)}</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+        <div class="stack-gap">
+          ${list.map(it => `
+            <div class="info-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <p style="margin:0;font-size:12.5px;font-weight:700;">${it.name}</p>
+                <p style="margin:2px 0 0 0;font-size:12px;font-weight:800;color:#0D8A4E;">${formatRupiah(it.price)}</p>
+              </div>
+              <button type="button" onclick="payCustomerItem('${it.name.replace(/'/g, "\\'")}', ${it.price})" class="btn-primary" style="width:auto;padding:8px 14px;">
+                Bayar
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    function payCustomerItem(itemName, price) {
+      const customer = getActiveCustomer();
+      if (!customer) return;
+      if (customer.balance < price) {
+        return showToast('Saldo pribadi tidak cukup.');
+      }
+
+      customer.balance -= price;
+      customer.points += 10;
+      customer.activities.unshift({
+        id: 'TRX-' + Math.floor(100 + Math.random() * 900),
+        title: itemName,
+        date: 'Baru saja',
+        amount: -price,
+        status: 'Selesai'
+      });
+
+      saveState();
+      updateWalletUI();
+      closeModal();
+      renderMainView();
+      showToast(`Pembayaran "${itemName}" berhasil! (+10 pts)`);
+    }
+
+    function openNotificationsModal() {
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Notifikasi Warga 46</h3>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+        <div class="stack-gap">
+          <div class="info-card" style="background:#F4FBF7;border-color:#BBF7D0;">
+            <p style="margin:0;font-size:12px;font-weight:800;color:#0D8A4E;">Tarif Spesial Warga RT 04 / RW 06</p>
+            <p style="margin:4px 0 0 0;font-size:11.5px;color:#475569;">Perjalanan lokal area Bekasi mulai Rp 5.000.</p>
+          </div>
+          <div class="info-card">
+            <p style="margin:0;font-size:12px;font-weight:800;">Saldo Pribadi per Akun</p>
+            <p style="margin:4px 0 0 0;font-size:11.5px;color:#475569;">Masuk dengan Nomor HP & PIN 6-digit untuk melihat saldo & poin pribadi Anda.</p>
+          </div>
+        </div>
+      `);
+      const dot = document.getElementById('notif-dot');
+      if (dot) dot.style.display = 'none';
+    }
+
+    // =========================================================================
+    // 6. DRIVER, MERCHANT, SALES & MASTER ADMIN PORTALS
+    // =========================================================================
+    function renderDriverView() {
+      const driverAcc = appState.accounts.find(a => a.id === appState.activePartnerSession.driver);
+      return `
+        <div class="stack-gap">
+          <div class="info-card" style="background:#F4FBF7;border-color:#BBF7D0;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span class="badge-pill badge-active">PORTAL DRIVER 46</span>
+              <h3 style="margin:4px 0 0 0;font-size:13.5px;font-weight:800;">${driverAcc ? driverAcc.name : 'Mitra Driver'}</h3>
+              <p style="margin:2px 0 0 0;font-size:11.5px;color:#475569;">Pendapatan: <strong style="color:#0D8A4E;">${formatRupiah(appState.driverEarnings)}</strong></p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <button type="button" onclick="toggleDriverOnline()" class="btn-primary" style="width:auto;padding:7px 12px;">
+                ${appState.driverOnline ? '● ON BID' : '○ OFF'}
+              </button>
+              <button type="button" onclick="logoutPartner('driver')" style="border:none;background:transparent;color:#E11D48;font-size:11px;font-weight:700;cursor:pointer;">
+                Keluar
+              </button>
+            </div>
+          </div>
+
+          <h4 style="margin:2px 0 0 0;font-size:12px;font-weight:800;text-transform:uppercase;">Order Masuk (${appState.driverOrders.length})</h4>
+          ${!appState.driverOnline ? `
+            <div class="info-card" style="text-align:center;color:#64748B;font-size:12px;">Status Driver sedang OFFLINE.</div>
+          ` : appState.driverOrders.length === 0 ? `
+            <div class="info-card" style="text-align:center;color:#64748B;font-size:12px;">Belum ada order baru saat ini.</div>
+          ` : appState.driverOrders.map((ord, idx) => `
+            <div class="info-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="badge-pill badge-active">${ord.service} • ${ord.distance}</span>
+                <strong style="font-size:13px;">${formatRupiah(ord.fare)}</strong>
+              </div>
+              <p style="margin:0;font-size:12px;font-weight:700;">${ord.customer}</p>
+              <p style="margin:3px 0 0 0;font-size:11.5px;color:#475569;">Jemput: ${ord.pickup} → Tujuan: ${ord.dest}</p>
+              <div style="margin-top:8px;">
+                ${ord.status === 'Menunggu'
+                  ? `<button type="button" onclick="acceptOrder(${idx})" class="btn-primary">Terima Order</button>`
+                  : `<button type="button" onclick="finishOrder(${idx})" class="btn-primary" style="background:#D97706;">Selesaikan Order</button>`}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleDriverOnline() {
+      appState.driverOnline = !appState.driverOnline;
+      saveState();
+      renderMainView();
+      showToast(appState.driverOnline ? 'Driver Online (ON BID)' : 'Driver Offline');
+    }
+
+    function acceptOrder(idx) {
+      appState.driverOrders[idx].status = 'Sedang Diantar';
+      saveState();
+      renderMainView();
+      showToast('Order diterima.');
+    }
+
+    function finishOrder(idx) {
+      const done = appState.driverOrders.splice(idx, 1)[0];
+      appState.driverEarnings += done.fare;
+      saveState();
+      renderMainView();
+      showToast(`Order selesai! Pendapatan +${formatRupiah(done.fare)}`);
+    }
+
+    function renderMerchantView() {
+      const mAcc = appState.accounts.find(a => a.id === appState.activePartnerSession.merchant);
+      return `
+        <div class="stack-gap">
+          <div class="info-card" style="background:#FFF7ED;border-color:#FED7AA;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span class="badge-pill badge-pending">PORTAL MERCHANT 46</span>
+              <h3 style="margin:4px 0 0 0;font-size:13.5px;font-weight:800;">${mAcc ? mAcc.name : 'Mitra Merchant'}</h3>
+              <p style="margin:2px 0 0 0;font-size:11.5px;color:#475569;">Omzet: <strong style="color:#C2410C;">${formatRupiah(appState.merchantEarnings)}</strong></p>
+            </div>
+            <button type="button" onclick="logoutPartner('merchant')" style="border:none;background:transparent;color:#E11D48;font-size:11px;font-weight:700;cursor:pointer;">
+              Keluar
+            </button>
+          </div>
+
+          <h4 style="margin:0;font-size:12px;font-weight:800;text-transform:uppercase;">Pesanan Kuliner (${appState.merchantOrders.length})</h4>
+          ${appState.merchantOrders.map((mo, i) => `
+            <div class="info-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <p style="margin:0;font-size:12px;font-weight:700;">${mo.buyer} • <span style="color:#D97706;">${mo.status}</span></p>
+                <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">${mo.items}</p>
+                <p style="margin:3px 0 0 0;font-size:12px;font-weight:800;color:#0D8A4E;">${formatRupiah(mo.total)}</p>
+              </div>
+              <button type="button" onclick="completeMerchantOrder(${i})" class="btn-primary" style="width:auto;padding:8px 12px;">
+                Siap
+              </button>
+            </div>
+          `).join('') || '<div class="info-card" style="font-size:12px;color:#64748B;">Tidak ada pesanan aktif.</div>'}
+
+          <h4 style="margin:2px 0 0 0;font-size:12px;font-weight:800;text-transform:uppercase;">Stok Menu</h4>
+          ${appState.merchantProducts.map((p, idx) => `
+            <div class="info-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <p style="margin:0;font-size:12px;font-weight:700;">${p.name}</p>
+                <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">${formatRupiah(p.price)}</p>
+              </div>
+              <button type="button" onclick="toggleMerchantStock(${idx})" class="badge-pill ${p.stock ? 'badge-active' : 'badge-inactive'}" style="border:none;cursor:pointer;">
+                ${p.stock ? 'Tersedia' : 'Habis'}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function completeMerchantOrder(i) {
+      const done = appState.merchantOrders.splice(i, 1)[0];
+      appState.merchantEarnings += done.total;
+      saveState();
+      renderMainView();
+      showToast(`Pesanan ${done.buyer} selesai disiapkan.`);
+    }
+
+    function toggleMerchantStock(idx) {
+      appState.merchantProducts[idx].stock = !appState.merchantProducts[idx].stock;
+      saveState();
+      renderMainView();
+    }
+
+    function renderSalesView() {
+      const sAcc = appState.accounts.find(a => a.id === appState.activePartnerSession.sales);
+      return `
+        <div class="stack-gap">
+          <div class="info-card" style="background:#FFFBEB;border-color:#FDE68A;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <span class="badge-pill badge-pending">PORTAL SALES MITRA</span>
+              <h3 style="margin:4px 0 0 0;font-size:13.5px;font-weight:800;">${sAcc ? sAcc.name : 'Sales Warga 46'}</h3>
+              <p style="margin:2px 0 0 0;font-size:11.5px;color:#475569;">Mitra Terdaftar: <strong>${appState.acquiredPartners.length}</strong></p>
+            </div>
+            <button type="button" onclick="logoutPartner('sales')" style="border:none;background:transparent;color:#E11D48;font-size:11px;font-weight:700;cursor:pointer;">
+              Keluar
+            </button>
+          </div>
+
+          <form onsubmit="addSalesPartner(event)" class="info-card stack-gap">
+            <h4 style="margin:0;font-size:12.5px;font-weight:800;">Input Akuisisi Mitra Baru</h4>
+            <input id="sales-partner-name" type="text" required placeholder="Nama Mitra / Warung" class="input-control" />
+            <select id="sales-partner-type" class="input-control">
+              <option value="Driver Ojek">Driver Ojek</option>
+              <option value="Merchant (Kuliner 46)">Merchant (Kuliner 46)</option>
+              <option value="Toko & Jasa Warga">Toko & Jasa Warga</option>
+            </select>
+            <button type="submit" class="btn-primary">Simpan Mitra</button>
+          </form>
+
+          ${appState.acquiredPartners.map(p => `
+            <div class="info-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <p style="margin:0;font-size:12px;font-weight:700;">${p.name}</p>
+                <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">${p.type} • ${p.area}</p>
+              </div>
+              <span class="badge-pill badge-active">${p.status}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function addSalesPartner(e) {
+      e.preventDefault();
+      const name = document.getElementById('sales-partner-name').value.trim();
+      const type = document.getElementById('sales-partner-type').value;
+      appState.acquiredPartners.unshift({
+        id: 'MIT-' + Math.floor(100 + Math.random() * 900),
+        name,
+        type,
+        area: 'RT 04 / RW 06, Bekasi',
+        status: 'Aktif'
+      });
+      saveState();
+      renderMainView();
+      showToast(`Mitra "${name}" ditambahkan.`);
+    }
+
+    // Master Admin Portal: Manage Accounts, Approve Pending Partners, Adjust Balance & Points
+    function renderAdminView() {
+      const pendingCount = appState.accounts.filter(a => a.status === 'Pending').length;
+      const filtered = appState.accounts.filter(acc => {
+        const q = appState.adminSearch.trim().toLowerCase();
+        const matchQ = !q || acc.name.toLowerCase().includes(q) || acc.phone.includes(q);
+        const matchRole = appState.adminRoleFilter === 'ALL' || acc.role.toUpperCase() === appState.adminRoleFilter;
+        const matchStatus = appState.adminStatusFilter === 'ALL' || acc.status === appState.adminStatusFilter;
+        return matchQ && matchRole && matchStatus;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / appState.adminPerPage));
+      if (appState.adminPage > totalPages) appState.adminPage = totalPages;
+      const start = (appState.adminPage - 1) * appState.adminPerPage;
+      const pageItems = filtered.slice(start, start + appState.adminPerPage);
+
+      return `
+        <div class="stack-gap">
+          <div class="info-card" style="background:#0F172A;color:#FFFFFF;border-color:#1E293B;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:10px;font-weight:800;color:#34D399;letter-spacing:0.05em;">MASTER ADMIN RW 06 BEKASI</span>
+              <button type="button" onclick="logoutPartner('admin')" style="border:none;background:rgba(255,255,255,0.14);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:9999px;cursor:pointer;">
+                Kunci Admin
+              </button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center;">
+              <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
+                <div style="font-size:10px;color:#CBD5E1;">Total Akun</div>
+                <div style="font-size:13px;font-weight:800;margin-top:2px;">${appState.accounts.length}</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
+                <div style="font-size:10px;color:#CBD5E1;">Pending</div>
+                <div style="font-size:13px;font-weight:800;color:#FBBF24;margin-top:2px;">${pendingCount}</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
+                <div style="font-size:10px;color:#CBD5E1;">PIN Admin</div>
+                <div style="font-size:13px;font-weight:800;color:#34D399;margin-top:2px;font-family:monospace;">${appState.adminPin}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div style="display:flex;gap:6px;">
+            <input type="text" value="${appState.adminSearch}" oninput="onAdminSearch(this.value)"
+              placeholder="Cari nama / No. HP..." class="input-control" style="flex:1;" />
+            <select onchange="onAdminRoleFilter(this.value)" class="input-control" style="width:auto;">
+              <option value="ALL" ${appState.adminRoleFilter === 'ALL' ? 'selected' : ''}>Semua</option>
+              <option value="CUSTOMER" ${appState.adminRoleFilter === 'CUSTOMER' ? 'selected' : ''}>Customer</option>
+              <option value="DRIVER" ${appState.adminRoleFilter === 'DRIVER' ? 'selected' : ''}>Driver</option>
+              <option value="MERCHANT" ${appState.adminRoleFilter === 'MERCHANT' ? 'selected' : ''}>Merchant</option>
+              <option value="SALES" ${appState.adminRoleFilter === 'SALES' ? 'selected' : ''}>Sales</option>
+            </select>
+            <select onchange="onAdminStatusFilter(this.value)" class="input-control" style="width:auto;">
+              <option value="ALL" ${appState.adminStatusFilter === 'ALL' ? 'selected' : ''}>Status</option>
+              <option value="Aktif" ${appState.adminStatusFilter === 'Aktif' ? 'selected' : ''}>Aktif</option>
+              <option value="Pending" ${appState.adminStatusFilter === 'Pending' ? 'selected' : ''}>Pending</option>
+            </select>
+          </div>
+
+          <!-- Account List -->
+          ${pageItems.map(acc => {
+            const badgeClass = acc.status === 'Aktif' ? 'badge-active' : (acc.status === 'Pending' ? 'badge-pending' : 'badge-inactive');
+            return `
+              <div class="info-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div>
+                    <p style="margin:0;font-size:12.5px;font-weight:800;">${acc.name}</p>
+                    <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">${acc.role} • ${acc.phone}</p>
+                  </div>
+                  <span class="badge-pill ${badgeClass}">${acc.status}</span>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #F1F5F9;font-size:11.5px;">
+                  <div>
+                    <span>Saldo: <strong>${formatRupiah(acc.balance)}</strong></span>
+                    <span style="margin-left:8px;color:#0D8A4E;"><strong>${acc.points} pts</strong></span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    ${acc.status === 'Pending'
+                      ? `<button type="button" onclick="approveAccountStatus('${acc.id}')" class="btn-primary" style="width:auto;padding:5px 10px;font-size:11px;">Aktifkan</button>`
+                      : `<button type="button" onclick="toggleAccountActive('${acc.id}')" class="btn-secondary" style="width:auto;padding:5px 9px;font-size:11px;">
+                          ${acc.status === 'Aktif' ? 'Nonaktif' : 'Aktifkan'}
+                        </button>`}
+                    <button type="button" onclick="openAdjustBalanceModal('${acc.id}')" style="border:1px solid #CBD5E1;background:#FFFFFF;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;">
+                      Saldo/Poin
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('') || '<div class="info-card" style="text-align:center;font-size:12px;color:#64748B;">Tidak ada akun yang cocok.</div>'}
+
+          <!-- Pagination -->
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#64748B;">
+            <span>Halaman ${appState.adminPage} / ${totalPages}</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" onclick="changeAdminPage(-1)" ${appState.adminPage <= 1 ? 'disabled' : ''} class="wallet-btn" style="padding:5px 10px;">Prev</button>
+              <button type="button" onclick="changeAdminPage(1)" ${appState.adminPage >= totalPages ? 'disabled' : ''} class="wallet-btn" style="padding:5px 10px;">Next</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function onAdminSearch(val) {
+      appState.adminSearch = val;
+      appState.adminPage = 1;
+      renderMainView();
+    }
+
+    function onAdminRoleFilter(val) {
+      appState.adminRoleFilter = val;
+      appState.adminPage = 1;
+      renderMainView();
+    }
+
+    function onAdminStatusFilter(val) {
+      appState.adminStatusFilter = val;
+      appState.adminPage = 1;
+      renderMainView();
+    }
+
+    function changeAdminPage(step) {
+      appState.adminPage = Math.max(1, appState.adminPage + step);
+      renderMainView();
+    }
+
+    function approveAccountStatus(accId) {
+      const acc = appState.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      acc.status = 'Aktif';
+      saveState();
+      renderMainView();
+      showToast(`Akun ${acc.name} (${acc.role}) telah diaktifkan!`);
+    }
+
+    function toggleAccountActive(accId) {
+      const acc = appState.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      acc.status = acc.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
+      saveState();
+      renderMainView();
+      showToast(`Status ${acc.name} diubah menjadi ${acc.status}.`);
+    }
+
+    function openAdjustBalanceModal(accId) {
+      const acc = appState.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      openModal(`
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title">Atur Saldo & Poin</h3>
+            <p class="modal-sub">${acc.name} (${acc.phone})</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+        <form onsubmit="submitAdjustBalance(event, '${acc.id}')" class="stack-gap">
+          <div>
+            <label class="field-label">Saldo (Rp)</label>
+            <input id="adj-balance" type="number" step="1000" value="${acc.balance}" required class="input-control" />
+          </div>
+          <div>
+            <label class="field-label">Poin (pts)</label>
+            <input id="adj-points" type="number" value="${acc.points}" required class="input-control" />
+          </div>
+          <button type="submit" class="btn-primary">Simpan Perubahan</button>
+        </form>
+      `);
+    }
+
+    function submitAdjustBalance(e, accId) {
+      e.preventDefault();
+      const acc = appState.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      const newBal = parseInt(document.getElementById('adj-balance').value, 10);
+      const newPts = parseInt(document.getElementById('adj-points').value, 10);
+      acc.balance = isNaN(newBal) ? acc.balance : newBal;
+      acc.points = isNaN(newPts) ? acc.points : newPts;
+
+      if (appState.loggedInCustomerId === acc.id) {
+        updateWalletUI();
+      }
+      saveState();
+      closeModal();
+      renderMainView();
+      showToast(`Saldo & poin ${acc.name} diperbarui.`);
+    }
+
+    function logoutPartner(roleId) {
+      if (roleId === 'admin') {
+        appState.activePartnerSession.admin = false;
+      } else {
+        appState.activePartnerSession[roleId] = null;
+      }
+      appState.currentRole = 'customer';
+      saveState();
+      renderRoleSwitcher();
+      renderMainView();
+      showToast(`Sesi ${roleId} ditutup.`);
+    }
+
+    // =========================================================================
+    // 7. BOTTOM NAVIGATION TABS (AKTIVITAS, CHAT, KEUANGAN, AKUN)
+    // =========================================================================
+    function handleProfileIconClick() {
+      switchBottomNav('akun');
+    }
+
+    function switchBottomNav(navId) {
+      appState.currentNav = navId;
+      updateBottomNavUI();
+      renderRoleSwitcher();
+      renderMainView();
+    }
+
+    function updateBottomNavUI() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === appState.currentNav);
+      });
+    }
+
+    function renderAktivitasTab() {
+      const customer = getActiveCustomer();
+      if (!customer) {
+        return `
+          <div class="info-card" style="text-align:center;padding:20px;">
+            <p style="margin:0;font-size:13px;font-weight:800;">Riwayat Aktivitas Pribadi</p>
+            <p style="margin:4px 0 12px 0;font-size:11.5px;color:#64748B;">Masuk atau daftar akun Customer untuk melihat riwayat transaksi pribadi Anda.</p>
+            <button type="button" onclick="openAuthModal('customer', 'login')" class="btn-primary">Masuk / Daftar Customer</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="stack-gap">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;font-size:13.5px;font-weight:800;">Aktivitas ${customer.name}</h3>
+            <span style="font-size:11px;font-weight:700;color:#0D8A4E;">${customer.activities.length} Catatan</span>
+          </div>
+          ${customer.activities.map(act => `
+            <div class="info-card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <p style="margin:0;font-size:12px;font-weight:700;">${act.title}</p>
+                <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">${act.date} • <span style="color:#0D8A4E;font-weight:700;">${act.status}</span></p>
+              </div>
+              <strong style="font-size:12px;color:${act.amount >= 0 ? '#0D8A4E' : '#0F172A'};">
+                ${act.amount > 0 ? '+' + formatRupiah(act.amount) : formatRupiah(act.amount)}
+              </strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderChatTab() {
+      return `
+        <div style="display:flex;flex-direction:column;height:390px;">
+          <div style="padding-bottom:8px;border-bottom:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;font-size:13.5px;font-weight:800;">Chat Driver & Pos Warga 46</h3>
+            <span class="badge-pill badge-active">Aktif</span>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:10px 0;display:flex;flex-direction:column;gap:8px;">
+            ${appState.chats.map(c => `
+              <div style="align-self:${c.sender === 'me' ? 'flex-end' : 'flex-start'};max-width:82%;">
+                <div style="font-size:10px;color:#94A3B8;margin-bottom:2px;text-align:${c.sender === 'me' ? 'right' : 'left'};">${c.name} • ${c.time}</div>
+                <div style="padding:8px 12px;border-radius:14px;font-size:12px;line-height:1.4;background:${c.sender === 'me' ? '#0D8A4E' : '#F1F5F9'};color:${c.sender === 'me' ? '#FFFFFF' : '#0F172A'};">
+                  ${c.text}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <form onsubmit="sendChatMsg(event)" style="display:flex;gap:8px;padding-top:8px;">
+            <input id="chat-msg-input" type="text" required placeholder="Ketik pesan ke Driver / Admin..." class="input-control" style="flex:1;" />
+            <button type="submit" class="btn-primary" style="width:auto;padding:0 16px;">Kirim</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function sendChatMsg(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-msg-input');
+      const txt = input.value.trim();
+      if (!txt) return;
+      const customer = getActiveCustomer();
+      appState.chats.push({
+        sender: 'me',
+        name: customer ? customer.name : 'Warga',
+        text: txt,
+        time: 'Baru saja'
+      });
+      saveState();
+      renderMainView();
+    }
+
+    function renderKeuanganTab() {
+      const customer = getActiveCustomer();
+      if (!customer) {
+        return `
+          <div class="info-card" style="text-align:center;padding:20px;">
+            <p style="margin:0;font-size:13px;font-weight:800;">Dompet & Mutasi Pribadi</p>
+            <p style="margin:4px 0 12px 0;font-size:11.5px;color:#64748B;">Saldo saat ini Rp 0 (Mode Tamu). Masuk akun Customer untuk mengelola saldo pribadi.</p>
+            <button type="button" onclick="openAuthModal('customer', 'login')" class="btn-primary">Masuk Akun Customer</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="stack-gap">
+          <div class="info-card" style="background:#F4FBF7;border-color:#BBF7D0;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <p style="margin:0;font-size:11px;color:#64748B;">Saldo Pribadi (${customer.phone})</p>
+              <p style="margin:2px 0 0 0;font-size:17px;font-weight:800;">${formatRupiah(customer.balance)}</p>
+            </div>
+            <button type="button" onclick="handleWalletAction('topup')" class="btn-primary" style="width:auto;padding:8px 12px;">+ Top Up</button>
+          </div>
+
+          ${customer.activities.map(act => `
+            <div class="info-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <p style="margin:0;font-size:12px;font-weight:700;">${act.title}</p>
+                <p style="margin:2px 0 0 0;font-size:10.5px;color:#94A3B8;">${act.date}</p>
+              </div>
+              <strong style="font-size:12px;color:${act.amount >= 0 ? '#0D8A4E' : '#E11D48'};">
+                ${act.amount > 0 ? '+' + formatRupiah(act.amount) : formatRupiah(act.amount)}
+              </strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAkunTab() {
+      const customer = getActiveCustomer();
+      if (!customer) {
+        return `
+          <div class="stack-gap">
+            <div class="info-card">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="logo-box-46" style="background:#0D8A4E;border-color:#0D8A4E;">46</div>
+                <div>
+                  <h3 style="margin:0;font-size:14px;font-weight:800;">Mode Tamu Warga 46</h3>
+                  <p style="margin:2px 0 0 0;font-size:11.5px;color:#64748B;">RT 04 / RW 06, Bekasi</p>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+                <button type="button" onclick="openAuthModal('customer', 'login')" class="btn-primary">Masuk (No. HP + PIN)</button>
+                <button type="button" onclick="openAuthModal('customer', 'register')" class="btn-secondary">Daftar Baru</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="stack-gap">
+          <div class="info-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="logo-box-46" style="background:#0D8A4E;border-color:#0D8A4E;">46</div>
+              <div>
+                <h3 style="margin:0;font-size:14px;font-weight:800;">${customer.name}</h3>
+                <p style="margin:2px 0 0 0;font-size:11.5px;color:#64748B;">${customer.phone} • ${customer.area}</p>
+                <span class="badge-pill badge-active" style="margin-top:4px;">${customer.status}</span>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;background:#F8FAFC;padding:10px;border-radius:12px;">
+              <div>
+                <div style="font-size:10.5px;color:#64748B;">Saldo Pribadi</div>
+                <div style="font-size:14px;font-weight:800;">${formatRupiah(customer.balance)}</div>
+              </div>
+              <div>
+                <div style="font-size:10.5px;color:#64748B;">Poin Pribadi</div>
+                <div style="font-size:14px;font-weight:800;color:#0D8A4E;">${customer.points} pts</div>
+              </div>
+            </div>
+
+            <button type="button" onclick="logoutCustomer()" class="btn-secondary" style="margin-top:12px;background:#FFE4E6;border-color:#FECDD3;color:#BE123C;">
+              Keluar Akun Customer
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function logoutCustomer() {
+      appState.loggedInCustomerId = null;
+      saveState();
+      updateWalletUI();
+      renderMainView();
+      showToast('Anda keluar dari akun Customer (Mode Tamu: Rp 0).');
+    }
+
+    // =========================================================================
+    // 8. MAIN RENDER ORCHESTRATOR & INITIALIZATION
+    // =========================================================================
+    function renderMainView() {
+      const container = document.getElementById('dynamic-view-container');
+      if (!container) return;
+
+      if (appState.currentNav === 'aktivitas') {
+        container.innerHTML = renderAktivitasTab();
+        return;
+      }
+      if (appState.currentNav === 'chat') {
+        container.innerHTML = renderChatTab();
+        return;
+      }
+      if (appState.currentNav === 'keuangan') {
+        container.innerHTML = renderKeuanganTab();
+        return;
+      }
+      if (appState.currentNav === 'akun') {
+        container.innerHTML = renderAkunTab();
+        return;
+      }
+
+      if (appState.currentRole === 'driver') {
+        container.innerHTML = renderDriverView();
+      } else if (appState.currentRole === 'merchant') {
+        container.innerHTML = renderMerchantView();
+      } else if (appState.currentRole === 'sales') {
+        container.innerHTML = renderSalesView();
+      } else if (appState.currentRole === 'admin') {
+        container.innerHTML = renderAdminView();
+      } else {
+        container.innerHTML = renderCustomerView();
+      }
+    }
+
+    function initOjekinWarga46() {
+      loadState();
+      updateWalletUI();
+      updateBottomNavUI();
+      renderRoleSwitcher();
+      setupDesktopHorizontalScroll();
+      renderMainView();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initOjekinWarga46);
+    } else {
+      initOjekinWarga46();
+    }
+  </script>
+</body>
+</html>
