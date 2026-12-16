@@ -3,11 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0D8A4E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ojekin Warga 46" />
   <title>Ojekin Warga 46 — Antar Jemput, Lebih Hemat, Lebih Cepat</title>
+
+  <!-- PWA Manifest & Apple Touch Icon (diperbarui dinamis saat logo diganti) -->
+  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Ojekin%20Warga%2046%22%2C%22short_name%22%3A%22Ojekin%20Warga%2046%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%230D8A4E%22%2C%22background_color%22%3A%22%230D8A4E%22%2C%22icons%22%3A%5B%5D%7D" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="192x192" href="" />
+
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --emerald-main: #0D8A4E;
@@ -51,7 +62,6 @@
       }
     }
 
-    /* Hide scrollbar cleanly */
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
@@ -60,7 +70,6 @@
       display: none;
     }
 
-    /* Desktop & Touch horizontal drag scroll helper */
     .drag-scroll-x {
       cursor: grab;
       user-select: none;
@@ -70,7 +79,6 @@
       cursor: grabbing;
     }
 
-    /* Phone Frame Shell */
     #app-shell {
       width: 100%;
       max-width: 430px;
@@ -130,6 +138,14 @@
       letter-spacing: -0.03em;
       color: #FFFFFF;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-title {
@@ -824,6 +840,26 @@
       background: #FFE4E6;
       color: #BE123C;
     }
+
+    .logo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .logo-preview-slot {
+      border: 1px solid var(--line-200);
+      border-radius: 14px;
+      padding: 10px 8px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -832,7 +868,7 @@
     <header class="app-header">
       <div class="app-bar">
         <div class="brand-group">
-          <div class="logo-box-46">46</div>
+          <div id="header-logo-46" class="logo-box-46">46</div>
           <div style="min-width:0;">
             <h1 class="brand-title">Ojekin Warga 46</h1>
             <p class="brand-sub">Antar Jemput, Lebih Hemat, Lebih Cepat</p>
@@ -963,9 +999,11 @@
 
   <script>
     // =========================================================================
-    // 1. STATE & DATA AKUN PRIBADI
+    // 1. STATE, LOGO CONFIG & ACCOUNT DATA
     // =========================================================================
-    const STORAGE_KEY = 'ojekin_warga_46_state_v3';
+    const STORAGE_KEY = 'ojekin_warga_46_state_v4';
+    const MAX_LOGO_BYTES = 2 * 1024 * 1024;
+    const ALLOWED_LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
     function createDefaultState() {
       return {
@@ -984,14 +1022,29 @@
         driverEarnings: 84000,
         merchantEarnings: 145000,
 
-        // Admin table controls
+        // Admin panel controls
+        adminTab: 'accounts', // accounts | settings
         adminSearch: '',
         adminRoleFilter: 'ALL',
         adminStatusFilter: 'ALL',
         adminPage: 1,
         adminPerPage: 5,
+        revealedPins: {},
 
-        // Akun terdaftar (Customer memiliki saldo & poin pribadi)
+        // App Logo Configuration (synced via Firebase Storage + Firestore + PWA)
+        appLogoConfig: {
+          mode: 'default', // default | custom
+          logoUrl: '',
+          icon192Url: '',
+          icon512Url: '',
+          storagePath192: '',
+          storagePath512: '',
+          fileName: 'Default Sistem (46)',
+          version: 1,
+          updatedAt: null
+        },
+
+        // Akun terdaftar
         accounts: [
           {
             id: 'CUS-01',
@@ -1098,12 +1151,13 @@
     }
 
     let appState = createDefaultState();
+    let draftLogoAsset = null; // { previewUrl, blob192, blob512, fileName, mimeType }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (err) {
-        // Ignore storage quota or restricted context error safely
+        // Ignore storage errors safely
       }
     }
 
@@ -1114,6 +1168,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.accounts)) {
           appState = Object.assign(createDefaultState(), parsed);
+          appState.appLogoConfig = Object.assign(createDefaultState().appLogoConfig, parsed.appLogoConfig || {});
         }
       } catch (err) {
         appState = createDefaultState();
@@ -1126,7 +1181,394 @@
     }
 
     // =========================================================================
-    // 2. FORMATTER, TOAST & MODAL
+    // 2. LOGO RENDERING, PWA MANIFEST, SERVICE WORKER & FIREBASE SYNC
+    // =========================================================================
+    function generateDefaultIconDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      ctx.fillStyle = '#0D8A4E';
+      ctx.fillRect(0, 0, size, size);
+
+      const pad = Math.round(size * 0.14);
+      const radius = Math.round(size * 0.22);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.lineWidth = Math.max(3, Math.round(size * 0.03));
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, radius);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 ${Math.round(size * 0.34)}px "Plus Jakarta Sans", "Inter", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('46', size / 2, size / 2 + Math.round(size * 0.02));
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function getVersionedUrl(url, ver) {
+      if (!url) return '';
+      if (url.startsWith('data:') || url.startsWith('blob:')) return url;
+      const sep = url.includes('?') ? '&' : '?';
+      return `${url}${sep}v=${ver || 1}`;
+    }
+
+    function renderLogoContent(overrideUrl = null) {
+      const cfg = appState.appLogoConfig;
+      const activeUrl = overrideUrl || (cfg.mode === 'custom' && cfg.logoUrl ? getVersionedUrl(cfg.logoUrl, cfg.version) : '');
+      if (activeUrl) {
+        return `<img src="${activeUrl}" alt="Logo Ojekin Warga 46" class="brand-logo-img" />`;
+      }
+      return '46';
+    }
+
+    let manifestBlobUrl = null;
+    function syncPwaManifestAndIcons() {
+      const cfg = appState.appLogoConfig;
+      const ver = cfg.version || 1;
+      const fallback192 = generateDefaultIconDataUrl(192);
+      const fallback512 = generateDefaultIconDataUrl(512);
+
+      const icon192 = (cfg.mode === 'custom' && cfg.icon192Url) ? getVersionedUrl(cfg.icon192Url, ver) : fallback192;
+      const icon512 = (cfg.mode === 'custom' && cfg.icon512Url) ? getVersionedUrl(cfg.icon512Url, ver) : fallback512;
+
+      const appleLink = document.getElementById('apple-touch-icon-link');
+      if (appleLink && icon192) {
+        appleLink.href = icon192;
+      }
+
+      const manifestObj = {
+        name: 'Ojekin Warga 46',
+        short_name: 'Ojekin Warga 46',
+        description: 'Ojekin Warga 46 — Antar Jemput, Lebih Hemat, Lebih Cepat',
+        start_url: './',
+        display: 'standalone',
+        theme_color: '#0D8A4E',
+        background_color: '#0D8A4E',
+        icons: [
+          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+
+      const manifestLink = document.getElementById('pwa-manifest-link');
+      if (manifestLink) {
+        try {
+          if (manifestBlobUrl) {
+            URL.revokeObjectURL(manifestBlobUrl);
+          }
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          manifestBlobUrl = URL.createObjectURL(blob);
+          manifestLink.href = manifestBlobUrl;
+        } catch (e) {
+          manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        }
+      }
+
+      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({
+          type: 'REFRESH_LOGO_CACHE',
+          version: ver,
+          icons: [icon192, icon512]
+        });
+      }
+    }
+
+    function registerSingleServiceWorker() {
+      if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+      if (window.__ojekinSwRegistered) return;
+      window.__ojekinSwRegistered = true;
+
+      const swCode = `
+        const CACHE_NAME = 'ojekin-warga-46-icons-v1';
+        self.addEventListener('install', (event) => {
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', (event) => {
+          event.waitUntil(
+            caches.keys().then((keys) =>
+              Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+            ).then(() => self.clients.claim())
+          );
+        });
+        self.addEventListener('message', (event) => {
+          if (event.data && event.data.type === 'REFRESH_LOGO_CACHE' && Array.isArray(event.data.icons)) {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then(async (cache) => {
+                const existing = await cache.keys();
+                await Promise.all(existing.map((req) => cache.delete(req)));
+                for (const url of event.data.icons) {
+                  if (url && url.startsWith('http')) {
+                    try { await cache.add(new Request(url, { cache: 'reload' })); } catch (_) {}
+                  }
+                }
+              })
+            );
+          }
+        });
+      `;
+
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (_) {}
+    }
+
+    function applyLogoToAllPortals() {
+      const headerLogo = document.getElementById('header-logo-46');
+      if (headerLogo) {
+        headerLogo.innerHTML = renderLogoContent();
+      }
+      syncPwaManifestAndIcons();
+    }
+
+    // Firebase Storage + Firestore integration when host config is present
+    let firebaseLogoBridge = null;
+    async function initFirebaseLogoSync() {
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+      try {
+        const cfg = JSON.parse(__firebase_config);
+        const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'ojekin-warga-46';
+
+        const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, { getFirestore, doc, setDoc, onSnapshot }, { getStorage, ref, uploadBytes, getDownloadURL, deleteObject }] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js')
+        ]);
+
+        const fbApp = initializeApp(cfg);
+        const auth = getAuth(fbApp);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const db = getFirestore(fbApp);
+        const storage = getStorage(fbApp);
+        const brandingDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'app_settings', 'branding_logo');
+
+        onSnapshot(brandingDocRef, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data() || {};
+          if (data.logoUrl && data.logoUrl.startsWith('data:')) return; // Never accept huge base64 from firestore
+          appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, {
+            mode: data.mode || 'default',
+            logoUrl: data.logoUrl || '',
+            icon192Url: data.icon192Url || data.logoUrl || '',
+            icon512Url: data.icon512Url || data.logoUrl || '',
+            storagePath192: data.storagePath192 || '',
+            storagePath512: data.storagePath512 || '',
+            fileName: data.fileName || (data.mode === 'custom' ? 'Logo Kustom' : 'Default Sistem (46)'),
+            version: data.version || appState.appLogoConfig.version || 1,
+            updatedAt: data.updatedAt || null
+          });
+          saveState();
+          applyLogoToAllPortals();
+          if (appState.currentRole === 'admin' && appState.adminTab === 'settings') {
+            renderMainView();
+          }
+        }, () => {});
+
+        firebaseLogoBridge = {
+          async saveCustomLogo(asset, nextVer) {
+            const path192 = `artifacts/${appId}/public/branding/logo_v${nextVer}_192.png`;
+            const path512 = `artifacts/${appId}/public/branding/logo_v${nextVer}_512.png`;
+            const ref192 = ref(storage, path192);
+            const ref512 = ref(storage, path512);
+            await uploadBytes(ref192, asset.blob192, { contentType: 'image/png' });
+            await uploadBytes(ref512, asset.blob512, { contentType: 'image/png' });
+            const url192 = await getDownloadURL(ref192);
+            const url512 = await getDownloadURL(ref512);
+            const payload = {
+              mode: 'custom',
+              logoUrl: url512,
+              icon192Url: url192,
+              icon512Url: url512,
+              storagePath192: path192,
+              storagePath512: path512,
+              fileName: asset.fileName,
+              version: nextVer,
+              updatedAt: new Date().toISOString()
+            };
+            await setDoc(brandingDocRef, payload, { merge: true });
+            return payload;
+          },
+          async resetDefaultLogo(prevCfg, nextVer) {
+            for (const p of [prevCfg.storagePath192, prevCfg.storagePath512]) {
+              if (p) {
+                try { await deleteObject(ref(storage, p)); } catch (_) {}
+              }
+            }
+            const payload = {
+              mode: 'default',
+              logoUrl: '',
+              icon192Url: '',
+              icon512Url: '',
+              storagePath192: '',
+              storagePath512: '',
+              fileName: 'Default Sistem (46)',
+              version: nextVer,
+              updatedAt: new Date().toISOString()
+            };
+            await setDoc(brandingDocRef, payload, { merge: true });
+            return payload;
+          }
+        };
+      } catch (_) {
+        // Fallback to local state when Firebase environment is not configured
+      }
+    }
+
+    function renderSquareIconOnCanvas(img, size) {
+      return new Promise((resolve) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#0D8A4E';
+        ctx.fillRect(0, 0, size, size);
+
+        const sw = img.naturalWidth || img.width;
+        const sh = img.naturalHeight || img.height;
+        const side = Math.min(sw, sh);
+        const sx = Math.floor((sw - side) / 2);
+        const sy = Math.floor((sh - side) / 2);
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+
+        canvas.toBlob((blob) => {
+          resolve({ blob, dataUrl: canvas.toDataURL('image/png') });
+        }, 'image/png', 0.92);
+      });
+    }
+
+    function handleLogoFileSelected(inputEl) {
+      if (!appState.activePartnerSession.admin) {
+        return showToast('Akses ditolak: hanya Master Admin yang dapat mengunggah logo.');
+      }
+      const file = inputEl.files && inputEl.files[0];
+      inputEl.value = '';
+      if (!file) return;
+
+      if (!ALLOWED_LOGO_TYPES.includes(file.type)) {
+        return showToast('Format tidak didukung. Gunakan PNG, JPG/JPEG, atau WebP.');
+      }
+      if (file.size > MAX_LOGO_BYTES) {
+        return showToast('Ukuran file melebihi batas maksimal 2 MB.');
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = async () => {
+          const r192 = await renderSquareIconOnCanvas(img, 192);
+          const r512 = await renderSquareIconOnCanvas(img, 512);
+          draftLogoAsset = {
+            previewUrl: r512.dataUrl,
+            icon192DataUrl: r192.dataUrl,
+            icon512DataUrl: r512.dataUrl,
+            blob192: r192.blob,
+            blob512: r512.blob,
+            fileName: file.name
+          };
+          renderMainView();
+          showToast(`Preview logo "${file.name}" siap. Klik Simpan Perubahan.`);
+        };
+        img.src = String(ev.target.result || '');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function cancelDraftLogo() {
+      draftLogoAsset = null;
+      renderMainView();
+      showToast('Draft logo dibatalkan.');
+    }
+
+    async function saveAppLogoSettings() {
+      if (!appState.activePartnerSession.admin) {
+        return showToast('Hanya Master Admin yang dapat menyimpan logo aplikasi.');
+      }
+      if (!draftLogoAsset) {
+        return showToast('Pilih file logo terlebih dahulu untuk disimpan.');
+      }
+
+      const nextVer = (appState.appLogoConfig.version || 1) + 1;
+      if (firebaseLogoBridge) {
+        try {
+          const savedCloud = await firebaseLogoBridge.saveCustomLogo(draftLogoAsset, nextVer);
+          appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, savedCloud);
+          draftLogoAsset = null;
+          saveState();
+          applyLogoToAllPortals();
+          renderMainView();
+          showToast('Logo tersimpan ke Storage, Firestore & Manifest PWA!');
+          return;
+        } catch (_) {}
+      }
+
+      appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, {
+        mode: 'custom',
+        logoUrl: draftLogoAsset.icon512DataUrl,
+        icon192Url: draftLogoAsset.icon192DataUrl,
+        icon512Url: draftLogoAsset.icon512DataUrl,
+        fileName: draftLogoAsset.fileName,
+        version: nextVer,
+        updatedAt: new Date().toISOString()
+      });
+      draftLogoAsset = null;
+      saveState();
+      applyLogoToAllPortals();
+      renderMainView();
+      showToast('Logo aplikasi berhasil diperbarui & sinkron ke semua portal!');
+    }
+
+    async function resetAppLogoToDefault() {
+      if (!appState.activePartnerSession.admin) {
+        return showToast('Hanya Master Admin yang dapat mereset logo.');
+      }
+      const nextVer = (appState.appLogoConfig.version || 1) + 1;
+      const prevCfg = Object.assign({}, appState.appLogoConfig);
+
+      if (firebaseLogoBridge) {
+        try {
+          const resetCloud = await firebaseLogoBridge.resetDefaultLogo(prevCfg, nextVer);
+          appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, resetCloud);
+          draftLogoAsset = null;
+          saveState();
+          applyLogoToAllPortals();
+          renderMainView();
+          showToast('Logo dikembalikan ke default "46".');
+          return;
+        } catch (_) {}
+      }
+
+      appState.appLogoConfig = Object.assign({}, appState.appLogoConfig, {
+        mode: 'default',
+        logoUrl: '',
+        icon192Url: '',
+        icon512Url: '',
+        storagePath192: '',
+        storagePath512: '',
+        fileName: 'Default Sistem (46)',
+        version: nextVer,
+        updatedAt: new Date().toISOString()
+      });
+      draftLogoAsset = null;
+      saveState();
+      applyLogoToAllPortals();
+      renderMainView();
+      showToast('Logo dikembalikan ke default "46".');
+    }
+
+    // =========================================================================
+    // 3. FORMATTER, TOAST & MODAL
     // =========================================================================
     function formatRupiah(num) {
       const val = Number(num) || 0;
@@ -1170,7 +1612,7 @@
     });
 
     // =========================================================================
-    // 3. WALLET UI SYNC (MODE TAMU VS SALDO PRIBADI CUSTOMER)
+    // 4. WALLET UI SYNC (MODE TAMU VS SALDO PRIBADI CUSTOMER)
     // =========================================================================
     function updateWalletUI() {
       const balEl = document.getElementById('wallet-balance-text');
@@ -1425,7 +1867,7 @@
     }
 
     // =========================================================================
-    // 4. PORTAL SWITCHER, MOUSE DRAG/WHEEL SCROLL & AUTH MODALS
+    // 5. PORTAL SWITCHER, MOUSE DRAG/WHEEL SCROLL & AUTH MODALS
     // =========================================================================
     const PORTAL_LIST = [
       { id: 'customer', label: 'Customer', icon: '👤' },
@@ -1489,7 +1931,6 @@
         return;
       }
 
-      // Driver, Merchant, Sales: check active session or open No. HP + PIN 6-digit login/register modal
       if (appState.activePartnerSession[portalId]) {
         appState.currentRole = portalId;
         renderRoleSwitcher();
@@ -1540,7 +1981,7 @@
       }, { passive: false });
     }
 
-    // Direct PIN 6-digit modal exclusively for Master Admin (no registration/phone form)
+    // Direct PIN 6-digit modal exclusively for Master Admin
     function openMasterAdminPinModal() {
       openModal(`
         <div class="modal-header">
@@ -1737,7 +2178,7 @@
         closeModal();
         renderRoleSwitcher();
         renderMainView();
-        showToast(`Registrasi Customer berhasil & langsung aktif! (+25 pts)`);
+        showToast('Registrasi Customer berhasil & langsung aktif! (+25 pts)');
       } else {
         saveState();
         closeModal();
@@ -1747,7 +2188,7 @@
     }
 
     // =========================================================================
-    // 5. CUSTOMER VIEW (8 SERVICES, PROMO BANNER, BEKASI MINI MAP & ORDERING)
+    // 6. CUSTOMER VIEW (8 SERVICES, PROMO BANNER, BEKASI MINI MAP & ORDERING)
     // =========================================================================
     const PROMO_SLIDES = [
       {
@@ -2259,7 +2700,7 @@
     }
 
     // =========================================================================
-    // 6. DRIVER, MERCHANT, SALES & MASTER ADMIN PORTALS
+    // 7. DRIVER, MERCHANT, SALES & MASTER ADMIN PORTALS
     // =========================================================================
     function renderDriverView() {
       const driverAcc = appState.accounts.find(a => a.id === appState.activePartnerSession.driver);
@@ -2441,9 +2882,59 @@
       showToast(`Mitra "${name}" ditambahkan.`);
     }
 
-    // Master Admin Portal: Manage Accounts, Approve Pending Partners, Adjust Balance & Points
+    // Master Admin Portal: Kelola Akun + Pengaturan Aplikasi (Upload & Kelola Logo)
     function renderAdminView() {
+      if (!appState.activePartnerSession.admin) {
+        return `
+          <div class="info-card" style="text-align:center;padding:20px;">
+            <p style="margin:0;font-size:13px;font-weight:800;">Portal Master Admin Terkunci</p>
+            <p style="margin:4px 0 12px 0;font-size:11.5px;color:#64748B;">Masukkan PIN 6-digit Master Admin untuk mengakses Kelola Akun & Pengaturan Aplikasi.</p>
+            <button type="button" onclick="openMasterAdminPinModal()" class="btn-primary">Masukkan PIN Master Admin</button>
+          </div>
+        `;
+      }
+
       const pendingCount = appState.accounts.filter(a => a.status === 'Pending').length;
+      const isSettings = appState.adminTab === 'settings';
+
+      const summaryHeader = `
+        <div class="info-card" style="background:#0F172A;color:#FFFFFF;border-color:#1E293B;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:10px;font-weight:800;color:#34D399;letter-spacing:0.05em;">MASTER ADMIN RW 06 BEKASI</span>
+            <button type="button" onclick="logoutPartner('admin')" style="border:none;background:rgba(255,255,255,0.14);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:9999px;cursor:pointer;">
+              Kunci Admin
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center;">
+            <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
+              <div style="font-size:10px;color:#CBD5E1;">Total Akun</div>
+              <div style="font-size:13px;font-weight:800;margin-top:2px;">${appState.accounts.length}</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
+              <div style="font-size:10px;color:#CBD5E1;">Pending</div>
+              <div style="font-size:13px;font-weight:800;color:#FBBF24;margin-top:2px;">${pendingCount}</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
+              <div style="font-size:10px;color:#CBD5E1;">Logo v${appState.appLogoConfig.version || 1}</div>
+              <div style="font-size:12px;font-weight:800;color:#34D399;margin-top:2px;">${appState.appLogoConfig.mode === 'custom' ? 'Kustom' : 'Default 46'}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seg-tabs" style="margin-bottom:4px;">
+          <button type="button" onclick="switchAdminTab('accounts')" class="seg-tab-btn ${!isSettings ? 'active' : ''}">
+            Kelola Akun (${appState.accounts.length})
+          </button>
+          <button type="button" onclick="switchAdminTab('settings')" class="seg-tab-btn ${isSettings ? 'active' : ''}">
+            Pengaturan Aplikasi
+          </button>
+        </div>
+      `;
+
+      if (isSettings) {
+        return `<div class="stack-gap">${summaryHeader}${renderAdminAppSettingsSection()}</div>`;
+      }
+
       const filtered = appState.accounts.filter(acc => {
         const q = appState.adminSearch.trim().toLowerCase();
         const matchQ = !q || acc.name.toLowerCase().includes(q) || acc.phone.includes(q);
@@ -2459,30 +2950,9 @@
 
       return `
         <div class="stack-gap">
-          <div class="info-card" style="background:#0F172A;color:#FFFFFF;border-color:#1E293B;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:10px;font-weight:800;color:#34D399;letter-spacing:0.05em;">MASTER ADMIN RW 06 BEKASI</span>
-              <button type="button" onclick="logoutPartner('admin')" style="border:none;background:rgba(255,255,255,0.14);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:9999px;cursor:pointer;">
-                Kunci Admin
-              </button>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center;">
-              <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
-                <div style="font-size:10px;color:#CBD5E1;">Total Akun</div>
-                <div style="font-size:13px;font-weight:800;margin-top:2px;">${appState.accounts.length}</div>
-              </div>
-              <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
-                <div style="font-size:10px;color:#CBD5E1;">Pending</div>
-                <div style="font-size:13px;font-weight:800;color:#FBBF24;margin-top:2px;">${pendingCount}</div>
-              </div>
-              <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:8px;">
-                <div style="font-size:10px;color:#CBD5E1;">PIN Admin</div>
-                <div style="font-size:13px;font-weight:800;color:#34D399;margin-top:2px;font-family:monospace;">${appState.adminPin}</div>
-              </div>
-            </div>
-          </div>
+          ${summaryHeader}
 
-          <!-- Filter Bar -->
+          <!-- Filter & Per-Page Bar -->
           <div style="display:flex;gap:6px;">
             <input type="text" value="${appState.adminSearch}" oninput="onAdminSearch(this.value)"
               placeholder="Cari nama / No. HP..." class="input-control" style="flex:1;" />
@@ -2500,32 +2970,58 @@
             </select>
           </div>
 
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#64748B;">
+              <span>Tampil:</span>
+              <select onchange="onAdminPerPage(this.value)" class="input-control" style="width:auto;padding:5px 8px;font-size:11px;">
+                ${[5, 10, 15, 20, 25, 50].map(n => `<option value="${n}" ${appState.adminPerPage === n ? 'selected' : ''}>${n}</option>`).join('')}
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" onclick="openAddAccountModal()" class="btn-primary" style="width:auto;padding:6px 10px;font-size:11px;">+ Akun</button>
+              <button type="button" onclick="openChangeAdminPinModal()" class="btn-secondary" style="width:auto;padding:6px 10px;font-size:11px;">Ubah PIN</button>
+            </div>
+          </div>
+
           <!-- Account List -->
           ${pageItems.map(acc => {
             const badgeClass = acc.status === 'Aktif' ? 'badge-active' : (acc.status === 'Pending' ? 'badge-pending' : 'badge-inactive');
+            const isPinShown = !!appState.revealedPins[acc.id];
             return `
               <div class="info-card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
                   <div>
                     <p style="margin:0;font-size:12.5px;font-weight:800;">${acc.name}</p>
                     <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">${acc.role} • ${acc.phone}</p>
+                    <div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;">
+                      <span>PIN: <strong style="font-family:monospace;">${isPinShown ? acc.pin : '••••••'}</strong></span>
+                      <button type="button" onclick="toggleRevealPin('${acc.id}')" style="border:none;background:transparent;color:#0D8A4E;font-size:10.5px;font-weight:700;cursor:pointer;padding:0;">
+                        ${isPinShown ? 'Sembunyi' : 'Lihat'}
+                      </button>
+                    </div>
                   </div>
                   <span class="badge-pill ${badgeClass}">${acc.status}</span>
                 </div>
 
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #F1F5F9;font-size:11.5px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #F1F5F9;font-size:11.5px;">
                   <div>
                     <span>Saldo: <strong>${formatRupiah(acc.balance)}</strong></span>
                     <span style="margin-left:8px;color:#0D8A4E;"><strong>${acc.points} pts</strong></span>
                   </div>
-                  <div style="display:flex;align-items:center;gap:6px;">
+                  <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                     ${acc.status === 'Pending'
-                      ? `<button type="button" onclick="approveAccountStatus('${acc.id}')" class="btn-primary" style="width:auto;padding:5px 10px;font-size:11px;">Aktifkan</button>`
-                      : `<button type="button" onclick="toggleAccountActive('${acc.id}')" class="btn-secondary" style="width:auto;padding:5px 9px;font-size:11px;">
+                      ? `<button type="button" onclick="approveAccountStatus('${acc.id}')" class="btn-primary" style="width:auto;padding:5px 9px;font-size:11px;">Aktifkan</button>`
+                      : `<button type="button" onclick="toggleAccountActive('${acc.id}')" class="btn-secondary" style="width:auto;padding:5px 8px;font-size:11px;">
                           ${acc.status === 'Aktif' ? 'Nonaktif' : 'Aktifkan'}
                         </button>`}
                     <button type="button" onclick="openAdjustBalanceModal('${acc.id}')" style="border:1px solid #CBD5E1;background:#FFFFFF;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;">
-                      Saldo/Poin
+                      Saldo
+                    </button>
+                    <button type="button" onclick="openEditAccountModal('${acc.id}')" style="border:1px solid #CBD5E1;background:#FFFFFF;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;">
+                      Edit
+                    </button>
+                    <button type="button" onclick="deleteAccountItem('${acc.id}')" style="border:1px solid #FECDD3;background:#FFF1F2;color:#BE123C;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;">
+                      Hapus
                     </button>
                   </div>
                 </div>
@@ -2545,6 +3041,260 @@
       `;
     }
 
+    function renderAdminAppSettingsSection() {
+      const cfg = appState.appLogoConfig;
+      const hasDraft = !!draftLogoAsset;
+      const previewUrl = hasDraft
+        ? draftLogoAsset.previewUrl
+        : (cfg.mode === 'custom' && cfg.logoUrl ? getVersionedUrl(cfg.logoUrl, cfg.version) : '');
+      const preview192 = hasDraft
+        ? draftLogoAsset.icon192DataUrl
+        : ((cfg.mode === 'custom' && cfg.icon192Url) ? getVersionedUrl(cfg.icon192Url, cfg.version) : '');
+      const preview512 = hasDraft
+        ? draftLogoAsset.icon512DataUrl
+        : ((cfg.mode === 'custom' && cfg.icon512Url) ? getVersionedUrl(cfg.icon512Url, cfg.version) : '');
+
+      const renderSquareBox = (url, px) => {
+        if (url) {
+          return `<div style="width:${px}px;height:${px}px;border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;background:#0D8A4E;display:flex;align-items:center;justify-content:center;"><img src="${url}" alt="Preview" style="width:100%;height:100%;object-fit:cover;" /></div>`;
+        }
+        return `<div style="width:${px}px;height:${px}px;border-radius:12px;background:#0D8A4E;color:#FFFFFF;font-weight:800;font-size:${px > 42 ? '16px' : '14px'};display:flex;align-items:center;justify-content:center;">46</div>`;
+      };
+
+      return `
+        <div class="info-card stack-gap">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <h4 style="margin:0;font-size:13px;font-weight:800;">Logo Aplikasi & PWA Home Screen</h4>
+              <p style="margin:2px 0 0 0;font-size:11px;color:#64748B;">PNG, JPG/JPEG, WebP • Maks 2 MB • Ikon 192x192 & 512x512</p>
+            </div>
+            <span class="badge-pill ${cfg.mode === 'custom' ? 'badge-active' : 'badge-pending'}">
+              ${cfg.mode === 'custom' ? 'Kustom' : 'Default 46'}
+            </span>
+          </div>
+
+          <p style="margin:0;font-size:11px;color:#475569;">
+            File aktif: <strong>${hasDraft ? draftLogoAsset.fileName + ' (Draft)' : cfg.fileName}</strong>
+          </p>
+
+          <input id="admin-logo-file-input" type="file" accept="image/png,image/jpeg,image/webp"
+            onchange="handleLogoFileSelected(this)" style="display:none;" />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" onclick="document.getElementById('admin-logo-file-input').click()" class="btn-secondary">
+              ${cfg.mode === 'custom' ? 'Ganti Logo' : 'Upload Logo'}
+            </button>
+            <button type="button" onclick="resetAppLogoToDefault()" style="border:1px solid #FECDD3;background:#FFF1F2;color:#BE123C;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;">
+              Hapus / Default 46
+            </button>
+          </div>
+
+          <div class="logo-preview-grid">
+            <div class="logo-preview-slot">
+              ${renderSquareBox(previewUrl, 40)}
+              <span style="font-size:10px;font-weight:700;color:#334155;">Header 46</span>
+            </div>
+            <div class="logo-preview-slot">
+              ${renderSquareBox(preview192, 40)}
+              <span style="font-size:10px;font-weight:700;color:#334155;">192×192 px</span>
+            </div>
+            <div class="logo-preview-slot">
+              ${renderSquareBox(preview512, 44)}
+              <span style="font-size:10px;font-weight:700;color:#334155;">512×512 px</span>
+            </div>
+          </div>
+
+          <div class="info-card" style="background:#F4FBF7;border-color:#BBF7D0;display:flex;align-items:center;gap:10px;padding:10px;">
+            ${renderSquareBox(preview192, 44)}
+            <div style="min-width:0;">
+              <div style="font-size:10px;font-weight:800;color:#0D8A4E;">PRATINJAU LAYAR UTAMA HP</div>
+              <div style="font-size:12px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ojekin Warga 46</div>
+              <div style="font-size:10px;color:#64748B;">standalone • #0D8A4E • any maskable</div>
+            </div>
+          </div>
+
+          ${hasDraft ? `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" onclick="cancelDraftLogo()" class="btn-secondary" style="background:#F1F5F9;border-color:#CBD5E1;color:#334155;">
+                Batal Draft
+              </button>
+              <button type="button" onclick="saveAppLogoSettings()" class="btn-primary">
+                Simpan Perubahan
+              </button>
+            </div>
+          ` : `
+            <button type="button" onclick="showToast('Pilih file logo terlebih dahulu untuk menyimpan perubahan.')" class="btn-primary" style="opacity:0.65;">
+              Simpan Perubahan
+            </button>
+          `}
+
+          <p style="margin:0;font-size:10.5px;color:#64748B;line-height:1.45;">
+            Catatan HP: Chrome Android mendukung <em>Install App / Tambahkan ke Layar Utama</em> langsung. Di iPhone (Safari), <code>apple-touch-icon</code> dipakai saat menambahkan ke Home Screen; shortcut iOS yang sudah terpasang memiliki keterbatasan pembaruan ikon otomatis oleh sistem.
+          </p>
+        </div>
+      `;
+    }
+
+    function switchAdminTab(tabName) {
+      appState.adminTab = tabName;
+      saveState();
+      renderMainView();
+    }
+
+    function toggleRevealPin(accId) {
+      appState.revealedPins[accId] = !appState.revealedPins[accId];
+      renderMainView();
+    }
+
+    function openAddAccountModal() {
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Tambah Akun Baru</h3>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+        <form onsubmit="submitAdminAddAccount(event)" class="stack-gap">
+          <div>
+            <label class="field-label">Nama Lengkap</label>
+            <input id="adm-new-name" type="text" required class="input-control" />
+          </div>
+          <div>
+            <label class="field-label">Nomor HP</label>
+            <input id="adm-new-phone" type="tel" required class="input-control" />
+          </div>
+          <div>
+            <label class="field-label">Role</label>
+            <select id="adm-new-role" class="input-control">
+              <option value="Customer">Customer</option>
+              <option value="Driver">Driver</option>
+              <option value="Merchant">Merchant</option>
+              <option value="Sales">Sales</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">PIN 6-Digit</label>
+            <input id="adm-new-pin" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" value="123456" required class="input-control" />
+          </div>
+          <button type="submit" class="btn-primary">Simpan Akun</button>
+        </form>
+      `);
+    }
+
+    function submitAdminAddAccount(e) {
+      e.preventDefault();
+      const name = document.getElementById('adm-new-name').value.trim();
+      const phone = normalizePhone(document.getElementById('adm-new-phone').value);
+      const role = document.getElementById('adm-new-role').value;
+      const pin = document.getElementById('adm-new-pin').value.trim();
+      if (!name || phone.length < 9 || !/^\d{6}$/.test(pin)) {
+        return showToast('Data akun belum valid.');
+      }
+      appState.accounts.unshift({
+        id: `${role.slice(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
+        name,
+        phone,
+        pin,
+        role,
+        status: 'Aktif',
+        area: 'RT 04 / RW 06, Bekasi',
+        balance: 0,
+        points: 0,
+        activeVoucher: null,
+        activities: []
+      });
+      saveState();
+      closeModal();
+      renderMainView();
+      showToast(`Akun ${name} ditambahkan.`);
+    }
+
+    function openEditAccountModal(accId) {
+      const acc = appState.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Edit Akun</h3>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+        <form onsubmit="submitAdminEditAccount(event, '${acc.id}')" class="stack-gap">
+          <div>
+            <label class="field-label">Nama Lengkap</label>
+            <input id="adm-edit-name" type="text" value="${acc.name}" required class="input-control" />
+          </div>
+          <div>
+            <label class="field-label">Nomor HP</label>
+            <input id="adm-edit-phone" type="tel" value="${acc.phone}" required class="input-control" />
+          </div>
+          <div>
+            <label class="field-label">PIN 6-Digit</label>
+            <input id="adm-edit-pin" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" value="${acc.pin}" required class="input-control" />
+          </div>
+          <button type="submit" class="btn-primary">Update Akun</button>
+        </form>
+      `);
+    }
+
+    function submitAdminEditAccount(e, accId) {
+      e.preventDefault();
+      const acc = appState.accounts.find(a => a.id === accId);
+      if (!acc) return;
+      const name = document.getElementById('adm-edit-name').value.trim();
+      const phone = normalizePhone(document.getElementById('adm-edit-phone').value);
+      const pin = document.getElementById('adm-edit-pin').value.trim();
+      if (!name || phone.length < 9 || !/^\d{6}$/.test(pin)) {
+        return showToast('Input edit akun tidak valid.');
+      }
+      acc.name = name;
+      acc.phone = phone;
+      acc.pin = pin;
+      if (appState.loggedInCustomerId === acc.id) {
+        updateWalletUI();
+      }
+      saveState();
+      closeModal();
+      renderMainView();
+      showToast(`Akun ${acc.name} diperbarui.`);
+    }
+
+    function deleteAccountItem(accId) {
+      const idx = appState.accounts.findIndex(a => a.id === accId);
+      if (idx === -1) return;
+      const removed = appState.accounts.splice(idx, 1)[0];
+      if (appState.loggedInCustomerId === removed.id) {
+        appState.loggedInCustomerId = null;
+        updateWalletUI();
+      }
+      saveState();
+      renderMainView();
+      showToast(`Akun ${removed.name} dihapus.`);
+    }
+
+    function openChangeAdminPinModal() {
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">Ubah PIN Master Admin</h3>
+          <button type="button" onclick="closeModal()" class="close-btn">✕</button>
+        </div>
+        <form onsubmit="submitChangeAdminPin(event)" class="stack-gap">
+          <div>
+            <label class="field-label">PIN Baru (6 Digit)</label>
+            <input id="new-master-pin" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6 digit angka" class="input-control" />
+          </div>
+          <button type="submit" class="btn-primary">Simpan PIN Baru</button>
+        </form>
+      `);
+    }
+
+    function submitChangeAdminPin(e) {
+      e.preventDefault();
+      const val = document.getElementById('new-master-pin').value.trim();
+      if (!/^\d{6}$/.test(val)) return showToast('PIN harus 6 digit angka.');
+      appState.adminPin = val;
+      saveState();
+      closeModal();
+      renderMainView();
+      showToast('PIN Master Admin berhasil diubah.');
+    }
+
     function onAdminSearch(val) {
       appState.adminSearch = val;
       appState.adminPage = 1;
@@ -2559,6 +3309,12 @@
 
     function onAdminStatusFilter(val) {
       appState.adminStatusFilter = val;
+      appState.adminPage = 1;
+      renderMainView();
+    }
+
+    function onAdminPerPage(val) {
+      appState.adminPerPage = parseInt(val, 10) || 5;
       appState.adminPage = 1;
       renderMainView();
     }
@@ -2632,6 +3388,7 @@
     function logoutPartner(roleId) {
       if (roleId === 'admin') {
         appState.activePartnerSession.admin = false;
+        draftLogoAsset = null;
       } else {
         appState.activePartnerSession[roleId] = null;
       }
@@ -2643,7 +3400,7 @@
     }
 
     // =========================================================================
-    // 7. BOTTOM NAVIGATION TABS (AKTIVITAS, CHAT, KEUANGAN, AKUN)
+    // 8. BOTTOM NAVIGATION TABS (AKTIVITAS, CHAT, KEUANGAN, AKUN)
     // =========================================================================
     function handleProfileIconClick() {
       switchBottomNav('akun');
@@ -2780,7 +3537,7 @@
           <div class="stack-gap">
             <div class="info-card">
               <div style="display:flex;align-items:center;gap:12px;">
-                <div class="logo-box-46" style="background:#0D8A4E;border-color:#0D8A4E;">46</div>
+                <div class="logo-box-46" style="background:#0D8A4E;border-color:#0D8A4E;">${renderLogoContent()}</div>
                 <div>
                   <h3 style="margin:0;font-size:14px;font-weight:800;">Mode Tamu Warga 46</h3>
                   <p style="margin:2px 0 0 0;font-size:11.5px;color:#64748B;">RT 04 / RW 06, Bekasi</p>
@@ -2799,7 +3556,7 @@
         <div class="stack-gap">
           <div class="info-card">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div class="logo-box-46" style="background:#0D8A4E;border-color:#0D8A4E;">46</div>
+              <div class="logo-box-46" style="background:#0D8A4E;border-color:#0D8A4E;">${renderLogoContent()}</div>
               <div>
                 <h3 style="margin:0;font-size:14px;font-weight:800;">${customer.name}</h3>
                 <p style="margin:2px 0 0 0;font-size:11.5px;color:#64748B;">${customer.phone} • ${customer.area}</p>
@@ -2835,7 +3592,7 @@
     }
 
     // =========================================================================
-    // 8. MAIN RENDER ORCHESTRATOR & INITIALIZATION
+    // 9. MAIN RENDER ORCHESTRATOR & INITIALIZATION
     // =========================================================================
     function renderMainView() {
       const container = document.getElementById('dynamic-view-container');
@@ -2873,11 +3630,14 @@
 
     function initOjekinWarga46() {
       loadState();
+      applyLogoToAllPortals();
+      registerSingleServiceWorker();
       updateWalletUI();
       updateBottomNavUI();
       renderRoleSwitcher();
       setupDesktopHorizontalScroll();
       renderMainView();
+      initFirebaseLogoSync();
     }
 
     if (document.readyState === 'loading') {
