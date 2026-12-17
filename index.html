@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Ojekin Warga 62 — Aplikasi Lengkap &amp; Bebas Error</title>
   <meta name="theme-color" content="#0D8A4E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ojekin 62" />
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2242%22%20fill%3D%22%230D8A4E%22%2F%3E%3Ctext%20x%3D%2296%22%20y%3D%22126%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2292%22%20font-weight%3D%22900%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E62%3C%2Ftext%3E%3C%2Fsvg%3E" />
+  <link id="app-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20192%20192%22%3E%3Crect%20width%3D%22192%22%20height%3D%22192%22%20rx%3D%2242%22%20fill%3D%22%230D8A4E%22%2F%3E%3Ctext%20x%3D%2296%22%20y%3D%22126%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2292%22%20font-weight%3D%22900%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E62%3C%2Ftext%3E%3C%2Fsvg%3E" />
+  <link id="app-manifest" rel="manifest" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1215,12 +1222,73 @@
       window.OjekinGlobalPagination = OjekinGlobalPagination;
 
       /* ========== RENDER HEADER & SERVICES ========== */
+      var DEFAULT_PWA_ICON = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">' +
+        '<rect width="192" height="192" rx="42" fill="#0D8A4E"/>' +
+        '<text x="96" y="126" font-family="Arial,sans-serif" font-size="92" font-weight="900" fill="#FFFFFF" text-anchor="middle">62</text>' +
+        '</svg>'
+      );
+      var currentManifestBlobUrl = null;
+
+      function updatePwaIconsAndManifest(logoUrl) {
+        try {
+          var activeIcon = (logoUrl && String(logoUrl).trim()) ? String(logoUrl).trim() : DEFAULT_PWA_ICON;
+          var iconType = "image/svg+xml";
+          if (activeIcon.indexOf("data:image/jpeg") === 0 || activeIcon.indexOf("data:image/jpg") === 0) {
+            iconType = "image/jpeg";
+          } else if (activeIcon.indexOf("data:image/png") === 0) {
+            iconType = "image/png";
+          } else if (activeIcon.indexOf("data:image/webp") === 0) {
+            iconType = "image/webp";
+          }
+
+          var favEl = document.getElementById("app-favicon");
+          if (favEl) {
+            favEl.setAttribute("type", iconType);
+            favEl.setAttribute("href", activeIcon);
+          }
+          var appleEl = document.getElementById("app-apple-icon");
+          if (appleEl) {
+            appleEl.setAttribute("href", activeIcon);
+          }
+
+          var manifestObj = {
+            name: "Ojekin Warga 62",
+            short_name: "Ojekin 62",
+            display: "standalone",
+            background_color: "#0D8A4E",
+            theme_color: "#0D8A4E",
+            start_url: "./",
+            icons: [
+              { src: activeIcon, sizes: "192x192", type: iconType, purpose: "any maskable" },
+              { src: activeIcon, sizes: "512x512", type: iconType, purpose: "any maskable" }
+            ]
+          };
+
+          if (currentManifestBlobUrl && typeof URL !== "undefined" && URL.revokeObjectURL) {
+            URL.revokeObjectURL(currentManifestBlobUrl);
+            currentManifestBlobUrl = null;
+          }
+          if (typeof Blob !== "undefined" && typeof URL !== "undefined" && URL.createObjectURL) {
+            var blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+            currentManifestBlobUrl = URL.createObjectURL(blob);
+            var manifestEl = document.getElementById("app-manifest");
+            if (manifestEl) {
+              manifestEl.setAttribute("href", currentManifestBlobUrl);
+            }
+          }
+        } catch (err) {
+          console.warn("PWA manifest update fallback:", err);
+        }
+      }
+
       function renderHeader() {
         var box = document.getElementById("header-logo-box");
         if (box) {
           if (state.pwaLogoDataUrl) box.innerHTML = '<img src="' + state.pwaLogoDataUrl + '" alt="Logo" class="w-full h-full object-cover" />';
           else box.textContent = "62";
         }
+        updatePwaIconsAndManifest(state.pwaLogoDataUrl);
         var vEl = document.getElementById("version-badge");
         if (vEl) vEl.textContent = "v" + state.configVersion;
         var aEl = document.getElementById("announcement-body");
