@@ -6,6 +6,9 @@
   <title>Ojekin Warga 62 — Aplikasi Lengkap &amp; Bebas Error</title>
   <meta name="theme-color" content="#0D8A4E" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -254,8 +257,8 @@
             <h1 class="font-extrabold text-[15px] leading-tight tracking-tight truncate">Ojekin Warga 62</h1>
             <div class="flex items-center gap-1.5 mt-0.5">
               <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                <span>Aktif • Lokal</span>
+                <span id="sync-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                <span id="sync-status-text">Aktif • Lokal</span>
               </span>
               <span id="version-badge" class="text-[10px] font-semibold text-emerald-100/90">v1</span>
             </div>
@@ -491,6 +494,122 @@
       "use strict";
 
       var STORAGE_KEY = "ojekin_warga_62_full_v5";
+
+      var firebaseConfig = {
+        apiKey: "AIzaSyCaqmwNrpUyIEUk3DVCTCmyk7SsgM5Z5Dg",
+        authDomain: "command-center-karyawan.firebaseapp.com",
+        projectId: "command-center-karyawan",
+        storageBucket: "command-center-karyawan.firebasestorage.app",
+        messagingSenderId: "320278207660",
+        appId: "1:320278207660:web:167f8ea79a114a75831309",
+        measurementId: "G-J37F6TLHZF"
+      };
+      var db = null;
+      var hubDocRef = null;
+      var firebaseReady = false;
+      var syncMode = "local";
+      var isApplyingRemote = false;
+
+      function updateSyncStatusBadge(mode) {
+        syncMode = mode;
+        var textEl = document.getElementById("sync-status-text");
+        var dotEl = document.getElementById("sync-status-dot");
+        if (textEl) {
+          textEl.textContent = mode === "cloud" ? "Aktif • Cloud" : "Aktif • Lokal";
+        }
+        if (dotEl) {
+          dotEl.className = mode === "cloud"
+            ? "w-1.5 h-1.5 rounded-full bg-sky-300 animate-pulse"
+            : "w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse";
+        }
+      }
+
+      function buildSharedPayload() {
+        return {
+          configVersion: state.configVersion,
+          announcement: state.announcement,
+          pwaLogoDataUrl: state.pwaLogoDataUrl,
+          adminPinHash: state.adminPinHash,
+          tariff: state.tariff,
+          callCenterContacts: state.callCenterContacts,
+          cancelPolicy: state.cancelPolicy,
+          paymentSettings: state.paymentSettings,
+          alarmSettings: state.alarmSettings,
+          users: state.users,
+          stores: state.stores,
+          products: state.products,
+          orders: state.orders,
+          podRecords: state.podRecords,
+          topups: state.topups,
+          withdrawals: state.withdrawals,
+          cancellationLogs: state.cancellationLogs,
+          refundRecords: state.refundRecords,
+          salesAcquisitions: state.salesAcquisitions,
+          salesCommissions: state.salesCommissions,
+          activityLogs: state.activityLogs,
+          chats: state.chats,
+          notifications: state.notifications,
+          updatedAt: nowIso()
+        };
+      }
+
+      function initFirebaseSync() {
+        try {
+          if (typeof firebase === "undefined" || !firebase.initializeApp) {
+            updateSyncStatusBadge("local");
+            return;
+          }
+          if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+          }
+          db = firebase.firestore();
+          hubDocRef = db.collection("central_database").doc("warga62_hub");
+
+          firebase.auth().signInAnonymously().then(function() {
+            firebaseReady = true;
+            hubDocRef.onSnapshot(function(docSnap) {
+              if (!docSnap.exists) {
+                updateSyncStatusBadge("cloud");
+                hubDocRef.set(buildSharedPayload(), { merge: true }).catch(function() {
+                  updateSyncStatusBadge("local");
+                });
+                return;
+              }
+              var remote = docSnap.data();
+              if (!remote || typeof remote !== "object") return;
+              isApplyingRemote = true;
+              try {
+                var keepSessions = state.sessions;
+                var keepPortal = state.activePortal;
+                var keepBottomTab = state.activeBottomTab;
+                var keepAdminSubTab = state.activeAdminSubTab;
+                var keepAdminSettingsSubTab = state.activeAdminSettingsSubTab;
+                state = Object.assign(createDefaultState(), state, remote, {
+                  sessions: keepSessions,
+                  activePortal: keepPortal,
+                  activeBottomTab: keepBottomTab,
+                  activeAdminSubTab: keepAdminSubTab,
+                  activeAdminSettingsSubTab: keepAdminSettingsSubTab
+                });
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+                updateSyncStatusBadge("cloud");
+                renderAll();
+              } finally {
+                isApplyingRemote = false;
+              }
+            }, function(err) {
+              console.warn("Firestore snapshot fallback:", err);
+              updateSyncStatusBadge("local");
+            });
+          }).catch(function(err) {
+            console.warn("Firebase Auth fallback:", err);
+            updateSyncStatusBadge("local");
+          });
+        } catch (err) {
+          console.warn("Firebase init fallback:", err);
+          updateSyncStatusBadge("local");
+        }
+      }
 
       function simpleHash(str) {
         var s = String(str || "");
@@ -811,6 +930,16 @@
 
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (firebaseReady && hubDocRef && !isApplyingRemote) {
+          try {
+            hubDocRef.set(buildSharedPayload(), { merge: true }).catch(function(err) {
+              console.warn("Firestore write fallback:", err);
+              updateSyncStatusBadge("local");
+            });
+          } catch (err) {
+            console.warn("Firestore sync error:", err);
+          }
+        }
       }
 
       function logActivity(action, detail, refId, customRole, customUser) {
@@ -2671,6 +2800,7 @@
           bindHorizontalDrag("portal-tabs-bar");
           bindHorizontalDrag("promo-carousel");
           renderAll();
+          initFirebaseSync();
         } catch (err) {
           console.error("Boot error:", err);
         }
