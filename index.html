@@ -2641,11 +2641,11 @@
 
       window.handleAppLogoUpload = function(inp) {
         if (!inp.files || !inp.files[0]) return;
-        compressImageFile(inp.files[0], 256, 0.8, function(err, url) {
+        compressImageFile(inp.files[0], 200, 0.7, function(err, url) {
           if (err) { showToast(err.message, "error"); return; }
           tempLogoDataUrl = url;
           renderPortalContent();
-          showToast("Pratinjau logo siap. Klik Simpan Logo.", "info");
+          showToast("Pratinjau logo ringan siap (≤200px). Klik Simpan Logo.", "info");
         });
       };
       window.saveAppLogo = function() {
