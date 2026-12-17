@@ -585,8 +585,23 @@
           activePortal: "customer",
           activeBottomTab: "beranda",
           activeAdminSubTab: "ringkasan",
+          activeAdminSettingsSubTab: "tarif",
           adminPinHash: DEFAULT_ADMIN_PIN_H,
-          tariff: { baseFare: 8000, perKm: 3000, minFare: 10000, appFeePercent: 20 },
+          tariff: {
+            baseFare: 3000,
+            perKm: 2000,
+            minFare: 8000,
+            minDistanceKm: 1,
+            custServiceFeePercent: 15,
+            driverCutPercent: 10,
+            merchantCutPercent: 10,
+            salesSharePercent: 20,
+            appFeePercent: 20
+          },
+          callCenterContacts: [
+            { id: "CS-01", label: "Call Center Utama", phone: "085700000062", active: true },
+            { id: "CS-02", label: "Layanan Driver", phone: "085700000063", active: true }
+          ],
           cancelPolicy: {
             isPaid: true,
             feeAccepted: 2000,
@@ -790,6 +805,7 @@
       var tempPodGps = null;
       var tempPodCapturedAt = "";
       var tempCancelProof = "";
+      var tempLogoDataUrl = "";
       var selectedMerchantStoreId = (state.stores[0] && state.stores[0].storeId) || "";
       var activeDragFlags = {};
 
@@ -1524,6 +1540,95 @@
                   '<button type="button" onclick="openViewPodModal(\'' + p.podId + '\')" class="shrink-0 px-2.5 py-1 rounded bg-[#0D8A4E] text-white text-[10px] font-bold">Lihat</button></div>';
               }).join("")) +
             OjekinGlobalPagination.renderPager("admin_pod", resPod);
+        } else if (sub === "pengaturan") {
+          var sTab = state.activeAdminSettingsSubTab || "tarif";
+          var t = state.tariff || {};
+          var csList = Array.isArray(state.callCenterContacts) ? state.callCenterContacts : [];
+          var ps = state.paymentSettings || {};
+          var sTabs = [
+            { id: "tarif", label: "💵 Tarif & Komisi" },
+            { id: "logo", label: "🖼️ Logo Aplikasi" },
+            { id: "cs", label: "📞 Call Center" },
+            { id: "rekening", label: "🏦 Rekening" },
+            { id: "pin", label: "🔒 Ganti PIN Admin" }
+          ];
+          var sTabBar = '<div class="flex flex-wrap items-center gap-1.5 pb-2.5 border-b border-gray-100">' +
+            sTabs.map(function(st) {
+              var active = sTab === st.id;
+              return '<button type="button" onclick="setAdminSettingsSubTab(\'' + st.id + '\')" class="px-3 py-1.5 rounded-full text-[11px] font-bold transition ' +
+                (active ? 'bg-[#2563EB] text-white shadow-sm' : 'bg-[#F1F5F9] text-slate-700 hover:bg-slate-200') + '">' + st.label + '</button>';
+            }).join("") +
+            '</div>';
+
+          var sContent = "";
+          if (sTab === "tarif") {
+            sContent = '<div class="space-y-3 pt-1">' +
+              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Tarif Dasar</label><input id="set-base-fare" type="number" value="' + Number(t.baseFare != null ? t.baseFare : 3000) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#2563EB]" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Per KM</label><input id="set-per-km" type="number" value="' + Number(t.perKm != null ? t.perKm : 2000) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#2563EB]" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Tarif Min</label><input id="set-min-fare" type="number" value="' + Number(t.minFare != null ? t.minFare : 8000) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#2563EB]" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Jarak Min (km)</label><input id="set-min-dist" type="number" step="0.1" value="' + Number(t.minDistanceKm != null ? t.minDistanceKm : 1) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#2563EB]" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Layanan Cust (%)</label><input id="set-cust-fee" type="number" value="' + Number(t.custServiceFeePercent != null ? t.custServiceFeePercent : 15) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#2563EB]" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Pot. Driver (%)</label><input id="set-drv-cut" type="number" value="' + Number(t.driverCutPercent != null ? t.driverCutPercent : 10) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#2563EB]" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Pot. Toko (%)</label><input id="set-mch-cut" type="number" value="' + Number(t.merchantCutPercent != null ? t.merchantCutPercent : 10) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#2563EB]" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Bagi Hasil Sales (%)</label><input id="set-sales-share" type="number" value="' + Number(t.salesSharePercent != null ? t.salesSharePercent : 20) + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-[#2563EB]" /></div>' +
+              '</div>' +
+              '<button type="button" onclick="saveTariffCommissionSettings()" class="px-5 py-2.5 rounded-xl bg-[#1E1B4B] hover:bg-[#17143A] text-white text-xs font-bold shadow-sm active:scale-95 transition">Simpan Tarif &amp; Komisi</button>' +
+              '</div>';
+          } else if (sTab === "logo") {
+            var curLogo = tempLogoDataUrl || state.pwaLogoDataUrl || "";
+            sContent = '<div class="space-y-3 pt-1 text-xs">' +
+              '<div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">' +
+              '<div class="w-14 h-14 rounded-xl bg-white border border-emerald-200 text-[#0D8A4E] font-black text-lg flex items-center justify-center overflow-hidden shrink-0">' +
+              (curLogo ? '<img src="' + curLogo + '" alt="Preview Logo" class="w-full h-full object-cover" />' : '62') +
+              '</div>' +
+              '<div class="min-w-0 flex-1"><p class="font-bold text-slate-800">Logo Header &amp; Aplikasi</p><p class="text-[10.5px] text-slate-500">Unggah file gambar (JPG/PNG) untuk memperbarui logo secara langsung.</p></div>' +
+              '</div>' +
+              '<input type="file" accept="image/*" onchange="handleAppLogoUpload(this)" class="w-full text-[11px]" />' +
+              '<div class="flex gap-2">' +
+              '<button type="button" onclick="saveAppLogo()" class="flex-1 py-2.5 rounded-xl bg-[#1E1B4B] text-white font-bold">Simpan Logo</button>' +
+              '<button type="button" onclick="resetAppLogo()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold border border-slate-200">Reset Default (62)</button>' +
+              '</div></div>';
+          } else if (sTab === "cs") {
+            sContent = '<div class="space-y-2.5 pt-1 text-xs">' +
+              '<div class="space-y-1.5">' +
+              (csList.length === 0 ? '<div class="ogp-empty">Belum ada kontak Call Center.</div>' :
+                csList.map(function(c) {
+                  return '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">' +
+                    '<div class="min-w-0"><p class="font-bold truncate">' + escapeHtml(c.label) + '</p><p class="text-[10.5px] text-slate-500 font-mono">' + escapeHtml(c.phone) + ' • <span class="font-bold ' + (c.active ? 'text-[#0D8A4E]' : 'text-slate-400') + '">' + (c.active ? 'Aktif' : 'Nonaktif') + '</span></p></div>' +
+                    '<div class="flex gap-1 shrink-0">' +
+                    '<button type="button" onclick="toggleCallCenterActive(\'' + c.id + '\')" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-[10px] font-bold">' + (c.active ? 'Off' : 'On') + '</button>' +
+                    '<button type="button" onclick="deleteCallCenterContact(\'' + c.id + '\')" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200 text-[10px] font-bold">Hapus</button>' +
+                    '</div></div>';
+                }).join("")) +
+              '</div>' +
+              '<div class="p-2.5 rounded-xl bg-slate-50 border border-dashed border-slate-300 space-y-2">' +
+              '<p class="font-bold text-slate-700">Tambah Nomor Call Center</p>' +
+              '<input id="cs-new-label" type="text" placeholder="Label (cth: Bantuan Pelanggan)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />' +
+              '<input id="cs-new-phone" type="tel" placeholder="Nomor Telepon (cth: 0857...)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white" />' +
+              '<button type="button" onclick="addCallCenterContact()" class="w-full py-2 rounded-xl bg-[#1E1B4B] text-white font-bold">+ Tambah Kontak CS</button>' +
+              '</div></div>';
+          } else if (sTab === "rekening") {
+            sContent = '<div class="space-y-2 pt-1 text-xs">' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Nama Bank</label><input id="rek-bank-name" type="text" value="' + escapeHtml(ps.bankName || "") + '" class="w-full px-3 py-2 rounded-xl border border-slate-200" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Nomor Rekening</label><input id="rek-bank-acc" type="text" value="' + escapeHtml(ps.bankAccount || "") + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Atas Nama Rekening</label><input id="rek-bank-holder" type="text" value="' + escapeHtml(ps.bankHolder || "") + '" class="w-full px-3 py-2 rounded-xl border border-slate-200" /></div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Nomor GoPay</label><input id="rek-gp-num" type="text" value="' + escapeHtml(ps.gopayNumber || "") + '" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">Atas Nama GoPay</label><input id="rek-gp-holder" type="text" value="' + escapeHtml(ps.gopayHolder || "") + '" class="w-full px-3 py-2 rounded-xl border border-slate-200" /></div>' +
+              '</div>' +
+              '<button type="button" onclick="saveRekeningSettings()" class="px-5 py-2.5 rounded-xl bg-[#1E1B4B] text-white font-bold">Simpan Rekening</button>' +
+              '</div>';
+          } else {
+            sContent = '<div class="space-y-2.5 pt-1 text-xs">' +
+              '<p class="text-[11px] text-slate-500">Masukkan PIN Utama pemulihan untuk mengganti PIN Admin Master (6 digit angka).</p>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">PIN Utama</label><input id="rec-pin" type="password" maxlength="6" placeholder="Masukkan PIN Utama" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-center font-bold tracking-[0.25em]" /></div>' +
+              '<div><label class="block text-[10.5px] font-bold text-slate-700 mb-1">PIN Baru (6 Digit)</label><input id="new-pin" type="password" maxlength="6" placeholder="PIN Baru (6 Digit)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-center font-bold tracking-[0.25em]" /></div>' +
+              '<button type="button" onclick="submitRotatePin()" class="px-5 py-2.5 rounded-xl bg-[#1E1B4B] text-white font-bold">Simpan PIN Baru</button>' +
+              '</div>';
+          }
+
+          body = '<div class="space-y-3">' + sTabBar + sContent + '</div>';
         } else {
           var resLog = OjekinGlobalPagination.apply("admin_logs", state.activityLogs, {
             defaultPerPage: 5,
@@ -1556,6 +1661,7 @@
           { id: "pesanan", label: "Pesanan" },
           { id: "sales", label: "Akuisisi Sales" },
           { id: "pod", label: "POD" },
+          { id: "pengaturan", label: "Pengaturan" },
           { id: "aktivitas", label: "Aktivitas" }
         ];
 
@@ -2375,6 +2481,114 @@
       };
 
       window.setAdminSubTab = function(t) { state.activeAdminSubTab = t; saveState(); renderPortalContent(); };
+      window.setAdminSettingsSubTab = function(t) { state.activeAdminSettingsSubTab = t; saveState(); renderPortalContent(); };
+
+      window.saveTariffCommissionSettings = function() {
+        var baseFare = Number((document.getElementById("set-base-fare") && document.getElementById("set-base-fare").value) || 0);
+        var perKm = Number((document.getElementById("set-per-km") && document.getElementById("set-per-km").value) || 0);
+        var minFare = Number((document.getElementById("set-min-fare") && document.getElementById("set-min-fare").value) || 0);
+        var minDistanceKm = Number((document.getElementById("set-min-dist") && document.getElementById("set-min-dist").value) || 1);
+        var custServiceFeePercent = Number((document.getElementById("set-cust-fee") && document.getElementById("set-cust-fee").value) || 0);
+        var driverCutPercent = Number((document.getElementById("set-drv-cut") && document.getElementById("set-drv-cut").value) || 0);
+        var merchantCutPercent = Number((document.getElementById("set-mch-cut") && document.getElementById("set-mch-cut").value) || 0);
+        var salesSharePercent = Number((document.getElementById("set-sales-share") && document.getElementById("set-sales-share").value) || 0);
+
+        state.tariff = Object.assign({}, state.tariff, {
+          baseFare: baseFare,
+          perKm: perKm,
+          minFare: minFare,
+          minDistanceKm: minDistanceKm,
+          custServiceFeePercent: custServiceFeePercent,
+          driverCutPercent: driverCutPercent,
+          merchantCutPercent: merchantCutPercent,
+          salesSharePercent: salesSharePercent,
+          appFeePercent: custServiceFeePercent
+        });
+        logActivity("TARIFF_SAVE", "Memperbarui Tarif & Komisi (Dasar: " + formatRp(baseFare) + ", Per KM: " + formatRp(perKm) + ").", "SYS", "admin");
+        saveState();
+        renderPortalContent();
+        showToast("Tarif & Komisi berhasil disimpan!", "success");
+      };
+
+      window.handleAppLogoUpload = function(inp) {
+        if (!inp.files || !inp.files[0]) return;
+        compressImageFile(inp.files[0], 256, 0.8, function(err, url) {
+          if (err) { showToast(err.message, "error"); return; }
+          tempLogoDataUrl = url;
+          renderPortalContent();
+          showToast("Pratinjau logo siap. Klik Simpan Logo.", "info");
+        });
+      };
+      window.saveAppLogo = function() {
+        if (!tempLogoDataUrl) { showToast("Pilih file gambar logo terlebih dahulu.", "warning"); return; }
+        state.pwaLogoDataUrl = tempLogoDataUrl;
+        tempLogoDataUrl = "";
+        logActivity("LOGO_SAVE", "Memperbarui logo aplikasi.", "SYS", "admin");
+        saveState();
+        renderAll();
+        showToast("Logo aplikasi berhasil diperbarui!", "success");
+      };
+      window.resetAppLogo = function() {
+        state.pwaLogoDataUrl = "";
+        tempLogoDataUrl = "";
+        logActivity("LOGO_RESET", "Mengembalikan logo aplikasi ke default (62).", "SYS", "admin");
+        saveState();
+        renderAll();
+        showToast("Logo dikembalikan ke default (62).", "info");
+      };
+
+      window.addCallCenterContact = function() {
+        var label = (document.getElementById("cs-new-label") && document.getElementById("cs-new-label").value || "").trim();
+        var phone = (document.getElementById("cs-new-phone") && document.getElementById("cs-new-phone").value || "").trim();
+        if (!label || !phone) { showToast("Isi label dan nomor telepon CS.", "error"); return; }
+        if (!Array.isArray(state.callCenterContacts)) state.callCenterContacts = [];
+        state.callCenterContacts.push({
+          id: "CS-" + Date.now().toString(36).toUpperCase(),
+          label: label,
+          phone: phone,
+          active: true
+        });
+        logActivity("CS_ADD", "Menambahkan Call Center: " + label + " (" + phone + ")", phone, "admin");
+        saveState();
+        renderPortalContent();
+        showToast("Kontak Call Center ditambahkan.", "success");
+      };
+      window.toggleCallCenterActive = function(id) {
+        if (!Array.isArray(state.callCenterContacts)) return;
+        var c = state.callCenterContacts.find(function(x) { return x.id === id; });
+        if (c) {
+          c.active = !c.active;
+          saveState();
+          renderPortalContent();
+          showToast("Status " + c.label + " diubah.", "info");
+        }
+      };
+      window.deleteCallCenterContact = function(id) {
+        if (!Array.isArray(state.callCenterContacts)) return;
+        state.callCenterContacts = state.callCenterContacts.filter(function(x) { return x.id !== id; });
+        logActivity("CS_DELETE", "Menghapus kontak Call Center " + id, id, "admin");
+        saveState();
+        renderPortalContent();
+        showToast("Kontak Call Center dihapus.", "info");
+      };
+
+      window.saveRekeningSettings = function() {
+        var bn = document.getElementById("rek-bank-name");
+        var ba = document.getElementById("rek-bank-acc");
+        var bh = document.getElementById("rek-bank-holder");
+        var gn = document.getElementById("rek-gp-num");
+        var gh = document.getElementById("rek-gp-holder");
+        state.paymentSettings = {
+          bankName: bn ? bn.value.trim() : state.paymentSettings.bankName,
+          bankAccount: ba ? ba.value.trim() : state.paymentSettings.bankAccount,
+          bankHolder: bh ? bh.value.trim() : state.paymentSettings.bankHolder,
+          gopayNumber: gn ? gn.value.trim() : state.paymentSettings.gopayNumber,
+          gopayHolder: gh ? gh.value.trim() : state.paymentSettings.gopayHolder
+        };
+        logActivity("REKENING_SAVE", "Memperbarui rekening bank & GoPay aplikasi.", "SYS", "admin");
+        saveState();
+        showToast("Pengaturan rekening berhasil disimpan!", "success");
+      };
       window.toggleUserStatus = function(id) {
         var u = state.users.find(function(x) { return x.id === id; });
         if (u) {
