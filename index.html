@@ -1704,19 +1704,27 @@
               '<button type="button" onclick="saveTariffCommissionSettings()" class="px-5 py-2.5 rounded-xl bg-[#1E1B4B] hover:bg-[#17143A] text-white text-xs font-bold shadow-sm active:scale-95 transition">Simpan Tarif &amp; Komisi</button>' +
               '</div>';
           } else if (sTab === "logo") {
-            var curLogo = tempLogoDataUrl || state.pwaLogoDataUrl || "";
-            sContent = '<div class="space-y-3 pt-1 text-xs">' +
-              '<div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">' +
-              '<div class="w-14 h-14 rounded-xl bg-white border border-emerald-200 text-[#0D8A4E] font-black text-lg flex items-center justify-center overflow-hidden shrink-0">' +
-              (curLogo ? '<img src="' + curLogo + '" alt="Preview Logo" class="w-full h-full object-cover" />' : '62') +
+            var curLogo = state.pwaLogoDataUrl || "";
+            sContent = '<div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm space-y-3">' +
+              '<div class="flex items-start justify-between gap-3">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<h3 class="text-[13.5px] font-extrabold text-slate-900 leading-tight">🖼️ Logo Aplikasi Ojekin Warga 62</h3>' +
+                  '<p class="text-[11px] text-slate-500 leading-snug mt-0.5">Unggah logo kustom (tersinkron ke Cloud &amp; semua perangkat) atau reset ke emblem resmi</p>' +
+                '</div>' +
+                '<div class="w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-slate-200 shadow-sm bg-emerald-50 flex items-center justify-center font-black text-lg text-[#0D8A4E]">' +
+                  (curLogo ? '<img src="' + curLogo + '" alt="Logo Aplikasi" class="w-full h-full object-cover" />' : '62') +
+                '</div>' +
               '</div>' +
-              '<div class="min-w-0 flex-1"><p class="font-bold text-slate-800">Logo Header &amp; Aplikasi</p><p class="text-[10.5px] text-slate-500">Unggah file gambar (JPG/PNG) untuk memperbarui logo secara langsung.</p></div>' +
+              '<div class="flex items-center gap-2">' +
+                '<input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleAppLogoUploadAndSave(this)" />' +
+                '<button type="button" onclick="document.getElementById(\'logo-file-input\').click()" class="flex-1 bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer">' +
+                  '<span>⬆️</span><span>Upload Logo Baru</span>' +
+                '</button>' +
+                '<button type="button" onclick="resetAppLogo()" class="bg-[#F1F5F9] hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5 border border-slate-200 transition shrink-0 cursor-pointer">' +
+                  '<span>↺</span><span>Reset Default</span>' +
+                '</button>' +
               '</div>' +
-              '<input type="file" accept="image/*" onchange="handleAppLogoUpload(this)" class="w-full text-[11px]" />' +
-              '<div class="flex gap-2">' +
-              '<button type="button" onclick="saveAppLogo()" class="flex-1 py-2.5 rounded-xl bg-[#1E1B4B] text-white font-bold">Simpan Logo</button>' +
-              '<button type="button" onclick="resetAppLogo()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold border border-slate-200">Reset Default (62)</button>' +
-              '</div></div>';
+            '</div>';
           } else if (sTab === "cs") {
             sContent = '<div class="space-y-2.5 pt-1 text-xs">' +
               '<div class="space-y-1.5">' +
@@ -2638,6 +2646,18 @@
           tempLogoDataUrl = url;
           renderPortalContent();
           showToast("Pratinjau logo ringan siap (≤200px). Klik Simpan Logo.", "info");
+        });
+      };
+      window.handleAppLogoUploadAndSave = function(inp) {
+        if (!inp.files || !inp.files[0]) return;
+        compressImageFile(inp.files[0], 200, 0.7, function(err, url) {
+          if (err) { showToast(err.message, "error"); return; }
+          state.pwaLogoDataUrl = url;
+          tempLogoDataUrl = "";
+          logActivity("LOGO_SAVE", "Memperbarui logo aplikasi.", "SYS", "admin");
+          saveState();
+          renderAll();
+          showToast("Logo aplikasi berhasil diperbarui & tersinkron!", "success");
         });
       };
       window.saveAppLogo = function() {
