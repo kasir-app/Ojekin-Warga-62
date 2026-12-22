@@ -2439,185 +2439,177 @@
       function setOrderFilter(val) { orderStatusFilter = val; renderPortal(); }
       function updateOrderStatus(id, status) { for (var i = 0; i < state.orders.length; i++) if (state.orders[i].id === id) { state.orders[i].status = status; break; } addLog("Pesanan #" + id + " → " + status + "."); renderPortal(); showToast("Status pesanan diperbarui: " + status, "success"); }
       function verifySalesAgent(id) { for (var i = 0; i < state.salesAgents.length; i++) if (state.salesAgents[i].id === id) state.salesAgents[i].verified = true; saveState(); renderPortal(); showToast("Agen sales diverifikasi.", "success"); }
-      function addSalesAcquisition(id) { for (var i = 0; i < state.salesAgents.length; i++) if (state.salesAgents[i].id === id) { state.salesAgents[i].merchants += 1; state.salesAgents[i].bonus += 25000; } saveState(); renderPortal(); showToast("+1 akuisisi ditambahkan!", "success"); }
-      function openAddSalesModal() { openModal("Tambah Agen Sales", '<input id="sls-name" type="text" class="form-input" placeholder="Nama lengkap agen" /><input id="sls-phone" type="tel" class="form-input" placeholder="Nomor WhatsApp" /><button type="button" class="btn-primary" onclick="saveNewSales()">Simpan Agen Sales</button>'); }
+      function addSalesAcquisition(id) { for (var i = 0; i < state.salesAgents.length; i++) if (state.salesAgents[i].id === id) { state.salesAgents[i].merchants += 1; state.salesAgents[i].bonus += 25000; } saveState(); renderPortal(); showToast("Akuisisi merchant +1 dicatat.", "success"); }
+      function openAddSalesModal() { openModal("Tambah Agen Sales", '<input id="new-sales-name" type="text" class="form-input" placeholder="Nama Agen" /><input id="new-sales-phone" type="tel" class="form-input" placeholder="Nomor HP" /><button type="button" class="btn-primary" onclick="saveNewSales()">Simpan Agen</button>'); }
       function saveNewSales() {
-        var name = ((document.getElementById("sls-name") || {}).value || "").trim(), phone = ((document.getElementById("sls-phone") || {}).value || "").trim();
+        var name = ((document.getElementById("new-sales-name") || {}).value || "").trim(), phone = ((document.getElementById("new-sales-phone") || {}).value || "").trim();
         if (!name || !phone) { showToast("Nama dan HP wajib diisi.", "error"); return; }
-        state.salesAgents.unshift({ id: "SLS-" + Math.floor(10 + Math.random() * 90), name: name, phone: phone, merchants: 0, drivers: 0, bonus: 0, verified: false });
-        saveState(); closeModal(); renderPortal(); showToast("Agen sales ditambahkan.", "success");
+        state.salesAgents.unshift({ id: "SLS-" + Math.floor(100 + Math.random() * 900), name: name, phone: phone, merchants: 0, drivers: 0, bonus: 0, verified: false });
+        addLog("Agen sales baru: " + name + "."); closeModal(); renderPortal(); showToast("Agen sales ditambahkan.", "success");
       }
-      function updatePodStatus(id, status) { for (var i = 0; i < state.pods.length; i++) if (state.pods[i].id === id) state.pods[i].status = status; saveState(); renderPortal(); showToast("POD #" + id + " → " + status, "success"); }
+      function updatePodStatus(id, status) { for (var i = 0; i < state.pods.length; i++) if (state.pods[i].id === id) state.pods[i].status = status; addLog("POD #" + id + " → " + status + "."); renderPortal(); showToast("Status POD diperbarui.", "success"); }
       function clearLogs() { state.logs = []; saveState(); renderPortal(); showToast("Log dibersihkan.", "warning"); }
 
       function saveTarifKomisi() {
-        var g = function (id) { return Number((document.getElementById(id) || {}).value || 0); };
-        state.settings.tarifDasar = g("set-tarif-dasar"); state.settings.tarifPerKm = g("set-tarif-km");
-        state.settings.tarifMinimum = g("set-tarif-min"); state.settings.jarakMin = g("set-jarak-min");
-        state.settings.biayaLayananPct = g("set-biaya-layanan"); state.settings.potonganDriverPct = g("set-pot-driver");
-        state.settings.potonganMerchantPct = g("set-pot-merchant"); state.settings.komisiSalesPct = g("set-komisi-sales");
-        addLog("Pengaturan Tarif & Komisi diperbarui."); showToast("Tarif & Komisi berhasil disimpan!", "success");
+        var st = state.settings;
+        st.tarifDasar = Math.max(0, Number((document.getElementById("set-tarif-dasar") || {}).value || 0));
+        st.tarifPerKm = Math.max(0, Number((document.getElementById("set-tarif-km") || {}).value || 0));
+        st.tarifMinimum = Math.max(0, Number((document.getElementById("set-tarif-min") || {}).value || 0));
+        st.jarakMin = Math.max(0.5, Number((document.getElementById("set-jarak-min") || {}).value || 1));
+        st.biayaLayananPct = Math.max(0, Math.min(100, Number((document.getElementById("set-biaya-layanan") || {}).value || 0)));
+        st.potonganDriverPct = Math.max(0, Math.min(100, Number((document.getElementById("set-pot-driver") || {}).value || 0)));
+        st.potonganMerchantPct = Math.max(0, Math.min(100, Number((document.getElementById("set-pot-merchant") || {}).value || 0)));
+        st.komisiSalesPct = Math.max(0, Math.min(100, Number((document.getElementById("set-komisi-sales") || {}).value || 0)));
+        addLog("Admin memperbarui pengaturan Tarif & Komisi."); showToast("Tarif & Komisi berhasil disimpan!", "success");
       }
       function handleLogoPhotoSelect(ev) {
-        var file = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
-        if (!file) return;
-        compressImageFile(file, 300, 0.8, function (err, dataUrl) {
+        var file = ev && ev.target && ev.target.files ? ev.target.files[0] : null; if (!file) return;
+        compressImageFile(file, 256, 0.8, function (err, dataUrl) {
           if (err) { showToast(err.message, "error"); return; }
           pendingLogoPhoto = dataUrl;
-          var r = document.getElementById("logo-preview-row"), img = document.getElementById("logo-preview-img");
-          if (r && img) { img.src = dataUrl; r.classList.add("show"); }
-          showToast("Logo siap disimpan!", "success");
+          var row = document.getElementById("logo-preview-row"), img = document.getElementById("logo-preview-img");
+          if (row && img) { img.src = dataUrl; row.classList.add("show"); }
+          showToast("Pratinjau logo siap diterapkan.", "success");
         });
       }
       function saveLogoSettings() {
-        var appName = ((document.getElementById("set-app-name") || {}).value || "").trim();
-        if (appName) state.settings.appName = appName;
+        var name = ((document.getElementById("set-app-name") || {}).value || "").trim();
+        if (name) state.settings.appName = name;
         if (pendingLogoPhoto) { state.settings.logoUrl = pendingLogoPhoto; pendingLogoPhoto = ""; }
-        saveState(); applySettingsToUI(); renderPortal(); showToast("Logo aplikasi disimpan!", "success");
+        addLog("Admin memperbarui nama/logo aplikasi."); applySettingsToUI(); showToast("Logo & nama aplikasi disimpan!", "success");
       }
       function saveCallCenterSettings() {
-        var wa = ((document.getElementById("set-wa") || {}).value || "").trim(), note = ((document.getElementById("set-cc-note") || {}).value || "").trim(), addr = ((document.getElementById("set-address") || {}).value || "").trim();
-        if (wa) state.settings.whatsapp = wa; state.settings.callCenterNote = note; if (addr) state.settings.address = addr;
-        saveState(); applySettingsToUI(); showToast("Call Center diperbarui!", "success");
+        state.settings.whatsapp = ((document.getElementById("set-wa") || {}).value || "").trim() || state.settings.whatsapp;
+        state.settings.callCenterNote = ((document.getElementById("set-cc-note") || {}).value || "").trim() || state.settings.callCenterNote;
+        state.settings.address = ((document.getElementById("set-address") || {}).value || "").trim() || state.settings.address;
+        addLog("Admin memperbarui Call Center & alamat pos."); applySettingsToUI(); showToast("Pengaturan Call Center disimpan!", "success");
       }
       function saveRekeningSettings() {
         state.settings.bankName = ((document.getElementById("set-bank-name") || {}).value || "").trim() || state.settings.bankName;
         state.settings.bankAccount = ((document.getElementById("set-bank-acc") || {}).value || "").trim() || state.settings.bankAccount;
         state.settings.bankHolder = ((document.getElementById("set-bank-holder") || {}).value || "").trim() || state.settings.bankHolder;
-        saveState(); showToast("Rekening disimpan!", "success");
+        addLog("Admin memperbarui rekening resmi aplikasi."); showToast("Rekening resmi berhasil disimpan!", "success");
       }
       function handlePromoPhotoSelect(ev) {
         var file = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+        var statusEl = document.getElementById("new-promo-photo-status");
         if (!file) return;
-        compressImageFile(file, 720, 0.72, function (err, dataUrl) {
-          if (err) { showToast(err.message, "error"); return; }
+        if (statusEl) statusEl.textContent = "Mengompres banner promo...";
+        compressImageFile(file, 800, 0.72, function (err, dataUrl) {
+          if (err) { if (statusEl) statusEl.textContent = "Gagal memproses gambar."; showToast(err.message, "error"); return; }
           pendingPromoPhoto = dataUrl;
-          var r = document.getElementById("new-promo-photo-preview-row"), img = document.getElementById("new-promo-photo-preview"), st = document.getElementById("new-promo-photo-status");
-          if (r && img) { img.src = dataUrl; r.classList.add("show"); }
-          if (st) st.textContent = "Foto siap dipasang";
-          showToast("Banner promo siap dipasang!", "success");
+          var row = document.getElementById("new-promo-photo-preview-row"), img = document.getElementById("new-promo-photo-preview");
+          if (row && img) { img.src = dataUrl; row.classList.add("show"); }
+          if (statusEl) statusEl.textContent = "Banner promo siap dipasang!";
+          showToast("Gambar promo berhasil dikompres.", "success");
         });
       }
       function clearPromoPhotoSelection() {
         pendingPromoPhoto = "";
-        var inp = document.getElementById("new-promo-photo-input"), r = document.getElementById("new-promo-photo-preview-row"), st = document.getElementById("new-promo-photo-status");
-        if (inp) inp.value = ""; if (r) r.classList.remove("show"); if (st) st.textContent = "Otomatis dikompres agar ringan di penyimpanan.";
+        var inp = document.getElementById("new-promo-photo-input"); if (inp) inp.value = "";
+        var row = document.getElementById("new-promo-photo-preview-row"); if (row) row.classList.remove("show");
+        var img = document.getElementById("new-promo-photo-preview"); if (img) img.src = "";
+        var stEl = document.getElementById("new-promo-photo-status"); if (stEl) stEl.textContent = "Otomatis dikompres agar ringan di penyimpanan.";
       }
       function saveQuickPromo() {
         var badge = ((document.getElementById("quick-promo-badge") || {}).value || "PROMO").trim();
         var title = ((document.getElementById("quick-promo-title") || {}).value || "").trim();
         var desc = ((document.getElementById("quick-promo-desc") || {}).value || "").trim();
         if (!title) { showToast("Judul promo wajib diisi.", "error"); return; }
-        state.promos.unshift({ id: "PRM-" + Date.now().toString(36).toUpperCase(), badge: badge, title: title, desc: desc, theme: "", imageUrl: pendingPromoPhoto || "" });
-        pendingPromoPhoto = ""; saveState(); renderPromos(); renderPortal(); showToast("Promo baru ditambahkan!", "success");
+        state.promos.unshift({ id: "PRM-" + Date.now().toString(36).toUpperCase(), badge: badge, title: title, desc: desc || "Promo terbaru untuk warga RT 04 / RW 06.", theme: "blue", imageUrl: pendingPromoPhoto || "" });
+        pendingPromoPhoto = "";
+        addLog("Admin menambahkan promo: " + title + "."); renderPromos(); renderPortal(); showToast("Promo baru ditambahkan!", "success");
       }
-      function deletePromo(id) { state.promos = state.promos.filter(function (p) { return p.id !== id; }); saveState(); renderPromos(); renderPortal(); showToast("Promo dihapus.", "warning"); }
+      function deletePromo(id) { state.promos = state.promos.filter(function (p) { return p.id !== id; }); addLog("Admin menghapus promo #" + id + "."); renderPromos(); renderPortal(); showToast("Promo dihapus.", "warning"); }
       function saveNewAdminPin() {
-        var rec = ((document.getElementById("master-recovery-pin") || {}).value || "").trim();
-        var np = ((document.getElementById("new-admin-pin") || {}).value || "").trim();
-        if (rec !== "769108") { showToast("PIN Utama salah.", "error"); return; }
-        if (!/^\d{6}$/.test(np)) { showToast("PIN baru harus tepat 6 digit angka.", "error"); return; }
-        state.settings.adminPin = np; addLog("Admin Master mengganti PIN keamanan.");
-        var a = document.getElementById("master-recovery-pin"), b = document.getElementById("new-admin-pin"); if (a) a.value = ""; if (b) b.value = "";
-        showToast("PIN Admin Master berhasil diganti!", "success");
+        var masterPin = ((document.getElementById("master-recovery-pin") || {}).value || "").trim();
+        var newPin = ((document.getElementById("new-admin-pin") || {}).value || "").trim();
+        if (masterPin !== "769108") { showToast("PIN Utama pemulihan salah!", "error"); return; }
+        if (!/^\d{6}$/.test(newPin)) { showToast("PIN Baru harus tepat 6 digit angka.", "error"); return; }
+        state.settings.adminPin = newPin; addLog("PIN Admin Master berhasil diperbarui."); renderPortal(); showToast("PIN Admin Master berhasil diganti!", "success");
       }
 
       /* ====== MERCHANT STORE & MENU ====== */
       function openAddStoreModal() {
         pendingStorePhoto = "";
-        openModal("Tambah Toko Baru",
-          '<div class="field-group"><label class="form-label" for="store-name-input">Nama Toko / Warung</label><input id="store-name-input" type="text" class="form-input" placeholder="Contoh: Warung Makan Barokah" /></div>' +
-          '<div class="field-group"><label class="form-label" for="store-cat-input">Kategori</label><select id="store-cat-input" class="form-input"><option value="Kuliner 62">Kuliner 62</option><option value="Toko & Pasar">Toko &amp; Pasar</option></select></div>' +
-          '<div class="field-group"><label class="form-label" for="store-addr-input">Alamat Toko</label><input id="store-addr-input" type="text" class="form-input" placeholder="Jl. Bekasi Pepa Su..." /></div>' +
-          '<div class="upload-box"><label class="upload-label" for="store-photo-input">Upload Foto Toko</label><input id="store-photo-input" type="file" accept="image/*" onchange="handleStorePhotoSelect(event)" /><div id="store-preview-row" class="preview-row"><img id="store-preview-img" class="preview-img" src="" alt="Pratinjau Toko" /><span style="font-size:11px;font-weight:700;color:#0D8A4E;">Foto siap disimpan</span></div></div>' +
-          '<button type="button" class="btn-primary" onclick="saveNewStore()">Simpan Toko</button>'
-        );
+        openModal("Tambah Toko Baru", '<input id="new-store-name" type="text" class="form-input" placeholder="Nama Toko" /><select id="new-store-cat" class="form-input"><option value="Kuliner 62">Kuliner 62</option><option value="Toko & Pasar">Toko &amp; Pasar</option></select><input id="new-store-address" type="text" class="form-input" placeholder="Alamat Toko" /><div class="upload-box"><label class="upload-label" for="new-store-photo-input">Upload Foto Toko</label><input id="new-store-photo-input" type="file" accept="image/*" onchange="handleStorePhotoSelect(event)" /><div id="store-preview-row" class="preview-row"><img id="store-preview-img" class="preview-img" src="" alt="Pratinjau Toko" /><span style="font-size:11px;font-weight:700;color:#0D8A4E;">Siap disimpan</span></div></div><button type="button" class="btn-primary" onclick="saveNewStore()">Simpan Toko</button>');
       }
       function handleStorePhotoSelect(ev) {
         var file = ev && ev.target && ev.target.files ? ev.target.files[0] : null; if (!file) return;
         compressImageFile(file, 480, 0.72, function (err, dataUrl) {
           if (err) { showToast(err.message, "error"); return; }
           pendingStorePhoto = dataUrl;
-          var r = document.getElementById("store-preview-row"), img = document.getElementById("store-preview-img");
-          if (r && img) { img.src = dataUrl; r.classList.add("show"); }
-          showToast("Foto toko siap disimpan!", "success");
+          var row = document.getElementById("store-preview-row"), img = document.getElementById("store-preview-img");
+          if (row && img) { img.src = dataUrl; row.classList.add("show"); }
+          showToast("Foto toko dikompres.", "success");
         });
       }
       function saveNewStore() {
-        var name = ((document.getElementById("store-name-input") || {}).value || "").trim(), cat = ((document.getElementById("store-cat-input") || {}).value || "Kuliner 62"), addr = ((document.getElementById("store-addr-input") || {}).value || "").trim() || state.settings.address;
+        var name = ((document.getElementById("new-store-name") || {}).value || "").trim(), cat = ((document.getElementById("new-store-cat") || {}).value || "Kuliner 62").trim(), addr = ((document.getElementById("new-store-address") || {}).value || "").trim() || state.settings.address;
         if (!name) { showToast("Nama toko wajib diisi.", "error"); return; }
-        state.stores.unshift({ id: "STR-" + Date.now().toString(36).toUpperCase(), name: name, category: cat, address: addr, photoUrl: pendingStorePhoto || "", isOpen: true });
-        pendingStorePhoto = ""; addLog("Merchant menambah toko: " + name + "."); closeModal(); renderPortal(); showToast("Toko berhasil ditambahkan!", "success");
+        state.stores.unshift({ id: "STR-" + Date.now().toString(36).toUpperCase(), name: name, category: cat, address: addr, photoUrl: pendingStorePhoto, isOpen: true });
+        pendingStorePhoto = ""; addLog("Merchant menambahkan toko: " + name + "."); closeModal(); renderPortal(); showToast("Toko berhasil ditambahkan!", "success");
       }
       function triggerStorePhotoChange(storeId) {
-        var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
-        inp.onchange = function (ev) {
-          var file = ev && ev.target && ev.target.files ? ev.target.files[0] : null; if (!file) return;
+        var input = document.createElement("input"); input.type = "file"; input.accept = "image/*";
+        input.onchange = function (ev) {
+          var file = ev.target && ev.target.files ? ev.target.files[0] : null; if (!file) return;
           compressImageFile(file, 480, 0.72, function (err, dataUrl) {
             if (err) { showToast(err.message, "error"); return; }
             for (var i = 0; i < state.stores.length; i++) if (state.stores[i].id === storeId) { state.stores[i].photoUrl = dataUrl; break; }
             saveState(); renderPortal(); showToast("Foto toko diperbarui!", "success");
           });
         };
-        inp.click();
+        input.click();
       }
-
       function openAddProductModal(defaultStoreId) {
         pendingProductPhoto = "";
         var opts = "";
         for (var i = 0; i < state.stores.length; i++) opts += '<option value="' + escapeHtml(state.stores[i].id) + '"' + (state.stores[i].id === defaultStoreId ? " selected" : "") + '>' + escapeHtml(state.stores[i].name) + '</option>';
-        openModal("Tambah Menu / Produk",
-          '<div class="field-group"><label class="form-label" for="prod-store-input">Pilih Toko</label><select id="prod-store-input" class="form-input">' + opts + '</select></div>' +
-          '<div class="field-group"><label class="form-label" for="prod-name-input">Nama Menu / Produk</label><input id="prod-name-input" type="text" class="form-input" placeholder="Contoh: Bakso Urat Spesial" /></div>' +
-          '<div class="field-group"><label class="form-label" for="prod-price-input">Harga (Rp)</label><input id="prod-price-input" type="number" class="form-input" placeholder="Contoh: 18000" /></div>' +
-          '<div class="upload-box"><label class="upload-label" for="prod-photo-input">Upload Foto Menu</label><input id="prod-photo-input" type="file" accept="image/*" onchange="handleProductPhotoSelect(event)" /><div id="prod-preview-row" class="preview-row"><img id="prod-preview-img" class="preview-img" src="" alt="Pratinjau Menu" /><span style="font-size:11px;font-weight:700;color:#0D8A4E;">Foto siap disimpan</span></div></div>' +
-          '<button type="button" class="btn-primary" onclick="saveNewProduct()">Simpan Menu</button>'
-        );
+        openModal("Tambah Menu / Produk", '<select id="new-prod-store" class="form-input">' + opts + '</select><input id="new-prod-name" type="text" class="form-input" placeholder="Nama Menu / Produk" /><input id="new-prod-price" type="number" class="form-input" placeholder="Harga (Rp)" /><div class="upload-box"><label class="upload-label" for="new-prod-photo-input">Upload Foto Menu</label><input id="new-prod-photo-input" type="file" accept="image/*" onchange="handleProductPhotoSelect(event)" /><div id="prod-preview-row" class="preview-row"><img id="prod-preview-img" class="preview-img" src="" alt="Pratinjau Menu" /><span style="font-size:11px;font-weight:700;color:#0D8A4E;">Siap disimpan</span></div></div><button type="button" class="btn-primary" onclick="saveNewProduct()">Simpan Menu</button>');
       }
       function handleProductPhotoSelect(ev) {
         var file = ev && ev.target && ev.target.files ? ev.target.files[0] : null; if (!file) return;
         compressImageFile(file, 480, 0.72, function (err, dataUrl) {
           if (err) { showToast(err.message, "error"); return; }
           pendingProductPhoto = dataUrl;
-          var r = document.getElementById("prod-preview-row"), img = document.getElementById("prod-preview-img");
-          if (r && img) { img.src = dataUrl; r.classList.add("show"); }
-          showToast("Foto menu siap disimpan!", "success");
+          var row = document.getElementById("prod-preview-row"), img = document.getElementById("prod-preview-img");
+          if (row && img) { img.src = dataUrl; row.classList.add("show"); }
+          showToast("Foto menu dikompres.", "success");
         });
       }
       function saveNewProduct() {
-        var storeId = ((document.getElementById("prod-store-input") || {}).value || ""), name = ((document.getElementById("prod-name-input") || {}).value || "").trim(), price = Number((document.getElementById("prod-price-input") || {}).value || 0);
-        if (!name || price <= 0) { showToast("Nama menu dan harga wajib diisi.", "error"); return; }
-        state.products.unshift({ id: "PRD-" + Date.now().toString(36).toUpperCase(), storeId: storeId || (state.stores[0] ? state.stores[0].id : ""), name: name, price: price, photoUrl: pendingProductPhoto || "" });
-        pendingProductPhoto = ""; addLog("Merchant menambah menu: " + name + "."); closeModal(); renderPortal(); showToast("Menu berhasil ditambahkan!", "success");
+        var storeId = ((document.getElementById("new-prod-store") || {}).value || "").trim(), name = ((document.getElementById("new-prod-name") || {}).value || "").trim(), price = Number((document.getElementById("new-prod-price") || {}).value || 0);
+        if (!name || price <= 0) { showToast("Nama menu dan harga wajib valid.", "error"); return; }
+        state.products.unshift({ id: "PRD-" + Date.now().toString(36).toUpperCase(), storeId: storeId || (state.stores[0] ? state.stores[0].id : ""), name: name, price: price, photoUrl: pendingProductPhoto });
+        pendingProductPhoto = ""; addLog("Merchant menambahkan menu: " + name + "."); closeModal(); renderPortal(); showToast("Menu berhasil ditambahkan!", "success");
       }
       function triggerProductPhotoChange(productId) {
-        var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
-        inp.onchange = function (ev) {
-          var file = ev && ev.target && ev.target.files ? ev.target.files[0] : null; if (!file) return;
+        var input = document.createElement("input"); input.type = "file"; input.accept = "image/*";
+        input.onchange = function (ev) {
+          var file = ev.target && ev.target.files ? ev.target.files[0] : null; if (!file) return;
           compressImageFile(file, 480, 0.72, function (err, dataUrl) {
             if (err) { showToast(err.message, "error"); return; }
             for (var i = 0; i < state.products.length; i++) if (state.products[i].id === productId) { state.products[i].photoUrl = dataUrl; break; }
             saveState(); renderPortal(); showToast("Foto menu diperbarui!", "success");
           });
         };
-        inp.click();
+        input.click();
       }
       function deleteMerchantProduct(productId) { state.products = state.products.filter(function (p) { return p.id !== productId; }); saveState(); renderPortal(); showToast("Menu dihapus.", "warning"); }
 
-      /* ====== EKSPOR GLOBAL ====== */
+      /* ====== EXPOSE GLOBAL HANDLERS ====== */
       window.scrollById = scrollById;
       window.switchPortal = switchPortal;
       window.switchBottomTab = switchBottomTab;
       window.handleQuickAction = handleQuickAction;
       window.openNotifications = openNotifications;
-      window.closeModal = closeModal;
-      window.handleOverlayClick = handleOverlayClick;
       window.orderService = orderService;
-      window.onOrderStoreChange = onOrderStoreChange;
       window.setOrderStoreSearch = setOrderStoreSearch;
       window.setOrderMenuSearch = setOrderMenuSearch;
       window.setOrderMenuPerPage = setOrderMenuPerPage;
       window.changeOrderMenuPage = changeOrderMenuPage;
+      window.onOrderStoreChange = onOrderStoreChange;
       window.updateOrderQty = updateOrderQty;
       window.resetOrderField = resetOrderField;
       window.calculateOrderFare = calculateOrderFare;
@@ -2634,6 +2626,8 @@
       window.openOrderChatModal = openOrderChatModal;
       window.sendQuickChatReply = sendQuickChatReply;
       window.sendOrderChatMessage = sendOrderChatMessage;
+      window.openCancelOrderModal = openCancelOrderModal;
+      window.submitCancelOrder = submitCancelOrder;
       window.openLiveTrackingModal = openLiveTrackingModal;
       window.simulateLiveTrackStep = simulateLiveTrackStep;
       window.openDriverGmapsModal = openDriverGmapsModal;
@@ -2641,8 +2635,11 @@
       window.handlePodFileSelect = handlePodFileSelect;
       window.confirmFinishDeliveryWithPod = confirmFinishDeliveryWithPod;
       window.openPodViewerModal = openPodViewerModal;
-      window.openCancelOrderModal = openCancelOrderModal;
-      window.submitCancelOrder = submitCancelOrder;
+      window.toggleAlarmEnabled = toggleAlarmEnabled;
+      window.setAlarmVolume = setAlarmVolume;
+      window.playTestAlarm = playTestAlarm;
+      window.stopOrderAlarm = stopOrderAlarm;
+      window.focusAlarmPortal = focusAlarmPortal;
       window.setPortalHistorySearch = setPortalHistorySearch;
       window.setPortalHistoryPerPage = setPortalHistoryPerPage;
       window.changePortalHistoryPage = changePortalHistoryPage;
@@ -2650,7 +2647,8 @@
       window.submitPayoutRequest = submitPayoutRequest;
       window.openApproveWithProofModal = openApproveWithProofModal;
       window.handleProofFileSelect = handleProofFileSelect;
-      window.confirmApproveWithProof = confirmApproveWithProof;
+      window.confirmApproveWithProof = confirmApproveWithProofModalWrapper;
+      function confirmApproveWithProofModalWrapper(c, id) { confirmApproveWithProof(c, id); }
       window.openProofViewerModal = openProofViewerModal;
       window.openAdminLoginModal = openAdminLoginModal;
       window.submitAdminLogin = submitAdminLogin;
@@ -2705,21 +2703,21 @@
       window.saveNewProduct = saveNewProduct;
       window.triggerProductPhotoChange = triggerProductPhotoChange;
       window.deleteMerchantProduct = deleteMerchantProduct;
-      window.toggleAlarmEnabled = toggleAlarmEnabled;
-      window.setAlarmVolume = setAlarmVolume;
-      window.playTestAlarm = playTestAlarm;
-      window.stopOrderAlarm = stopOrderAlarm;
-      window.focusAlarmPortal = focusAlarmPortal;
+      window.closeModal = closeModal;
+      window.handleOverlayClick = handleOverlayClick;
 
-      /* ====== INISIALISASI LOKAL + CLOUD NON-BLOCKING ====== */
+      /* ====== INITIAL RENDER (INSTANT LOCAL) ====== */
       applySettingsToUI();
       renderBalance();
       renderServices();
       renderPromos();
       renderPortal();
 
+      /* ====== NON-BLOCKING FIREBASE CLOUD INIT ON WINDOW LOAD ====== */
       window.addEventListener("load", function () {
-        setTimeout(initFirebaseCloud, 50);
+        try {
+          initFirebaseCloud();
+        } catch (err) {}
       });
     })();
   </script>
