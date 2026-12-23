@@ -3,22 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ojekin Warga +62</title>
+  <title>Ojekin Warga 62</title>
   <meta name="theme-color" content="#0D8A4E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Reset dasar dan tipografi mobile-first */
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #e2e8f0; color: #0f172a; line-height: 1.4; }
     button, input, select, textarea { font-family: inherit; }
     button { cursor: pointer; border: none; background: none; }
 
-    /* Kontainer utama 430px */
     .app-container { width: 100%; max-width: 430px; margin: 0 auto; background: #f8fafc; min-height: 100vh; padding-bottom: 88px; position: relative; box-shadow: 0 0 32px rgba(15, 23, 42, 0.14); overflow-x: hidden; }
 
-    /* Header hijau zamrud */
     .app-header { background: linear-gradient(155deg, #0D8A4E 0%, #047857 100%); color: #ffffff; padding: 16px 16px 52px 16px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
     .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -27,12 +24,12 @@
     .brand-text { min-width: 0; }
     .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .status-badge { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-size: 10px; font-weight: 700; color: #ecfdf5; }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.85); }
     @keyframes cloudBlueBlink {
-      0%, 100% { background: #38bdf8; opacity: 1; box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.85); }
-      50% { background: #2563eb; opacity: 0.45; box-shadow: 0 0 7px 3px rgba(37, 99, 235, 0.55); }
+      0%, 100% { background: #38bdf8; opacity: 1; box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.9); }
+      50% { background: #3b82f6; opacity: 0.45; box-shadow: 0 0 8px 3px rgba(59, 130, 246, 0.6); }
     }
-    .status-dot.cloud-blink { background: #38bdf8; animation: cloudBlueBlink 1.3s ease-in-out infinite; }
+    .status-dot.cloud-blink { background: #38bdf8; animation: cloudBlueBlink 1.25s ease-in-out infinite; }
     .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-btn { width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 15px; }
     .auth-header-btn { padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; font-size: 11px; font-weight: 700; white-space: nowrap; }
@@ -40,7 +37,6 @@
     .info-box strong { color: #ffffff; }
     .address-row { margin-top: 9px; display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 500; color: #d1fae5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Kartu saldo & aksi cepat */
     .balance-card { background: #ffffff; margin: -38px 14px 0 14px; border-radius: 18px; padding: 14px 16px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0; position: relative; z-index: 2; }
     .balance-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; }
     .balance-label { font-size: 10.5px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
@@ -55,15 +51,13 @@
     .quick-icon.amber { background: #fffbeb; color: #d97706; }
     .quick-label { font-size: 10.5px; font-weight: 700; color: #334155; }
 
-    /* Navigasi portal */
     .portal-nav-wrap { display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 12px; }
     .scroll-arrow { width: 28px; height: 28px; border-radius: 50%; background: #ffffff; border: 1px solid #cbd5e1; color: #0D8A4E; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
-    .portal-bar { flex: 1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; scroll-behavior: smooth; padding: 2px; scrollbar-width: none; -ms-overflow-style: none; }
+    .portal-bar { flex: 1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; scroll-behavior: auto; padding: 2px; scrollbar-width: none; -ms-overflow-style: none; }
     .portal-bar::-webkit-scrollbar { display: none; }
     .portal-pill { flex: 0 0 auto; flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #ffffff; color: #334155; border: 1px solid #e2e8f0; white-space: nowrap; }
     .portal-pill.active { background: #0D8A4E; color: #ffffff; border-color: #0D8A4E; box-shadow: 0 4px 10px rgba(13, 138, 78, 0.25); }
 
-    /* Konten & kartu */
     .main-content { padding: 12px 14px 0 14px; display: flex; flex-direction: column; gap: 14px; }
     .card { background: #ffffff; border-radius: 18px; padding: 14px; border: 1px solid #e2e8f0; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
     .alarm-card { margin-top: 10px; padding: 11px 12px; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; display: flex; flex-direction: column; gap: 8px; }
@@ -75,7 +69,6 @@
     .alarm-banner { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 406px; z-index: 950; background: #ffffff; border: 2px solid #f59e0b; border-radius: 16px; padding: 12px 14px; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.26); display: none; flex-direction: column; gap: 8px; }
     .alarm-banner.show { display: flex; }
 
-    /* Tombol & badge */
     .btn-primary { width: 100%; padding: 11px 14px; border-radius: 12px; background: #0D8A4E; color: #ffffff; font-size: 12.5px; font-weight: 700; text-align: center; }
     .btn-dark { width: 100%; padding: 11px 14px; border-radius: 12px; background: #0f172a; color: #ffffff; font-size: 12.5px; font-weight: 700; text-align: center; }
     .btn-danger { width: 100%; padding: 11px 14px; border-radius: 12px; background: #dc2626; color: #ffffff; font-size: 12.5px; font-weight: 700; text-align: center; }
@@ -123,7 +116,6 @@
     .item-name { font-size: 12px; font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .item-meta { font-size: 10.5px; color: #64748b; margin-top: 1px; }
 
-    /* Grid layanan & promo */
     .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; }
     .service-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 2px; border-radius: 12px; }
     .service-icon { width: 46px; height: 46px; border-radius: 14px; background: #ecfdf5; border: 1px solid #d1fae5; display: flex; align-items: center; justify-content: center; font-size: 22px; }
@@ -131,23 +123,24 @@
     .promo-controls { display: flex; align-items: center; gap: 6px; }
     .promo-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
     .promo-track::-webkit-scrollbar { display: none; }
-    .promo-card { flex: 0 0 85%; scroll-snap-align: start; border-radius: 16px; padding: 15px; color: #ffffff; background: linear-gradient(135deg, #0D8A4E 0%, #10b981 100%); position: relative; overflow: hidden; min-height: 118px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .promo-card { flex: 0 0 85%; scroll-snap-align: start; border-radius: 16px; padding: 15px; color: #ffffff; background: linear-gradient(135deg, #0D8A4E 0%, #10b981 100%); position: relative; overflow: hidden; min-height: 124px; display: flex; flex-direction: column; justify-content: flex-end; }
     .promo-card.blue { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); }
     .promo-card.teal { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%); }
     .promo-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-    .promo-card-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0.78) 100%); z-index: 1; }
+    .promo-card-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%); z-index: 1; }
     .promo-card-content { position: relative; z-index: 2; }
     .promo-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.24); font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; }
     .promo-title { font-size: 14px; font-weight: 800; margin-top: 8px; }
     .promo-desc { font-size: 11px; color: rgba(255, 255, 255, 0.94); margin-top: 3px; }
     .map-box { width: 100%; height: 140px; border-radius: 14px; overflow: hidden; border: 1px solid #a7f3d0; background: #e6f4ec; }
 
-    /* Admin Master tabs & ringkasan */
+    /* Admin Master Tab Strip: strictly no snap / no smooth animation */
     .admin-tabs-wrap { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; }
-    .admin-tabs-bar { flex: 1; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 2px; scrollbar-width: none; }
+    .admin-tabs-bar { flex: 1; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; scroll-behavior: auto; -webkit-overflow-scrolling: touch; padding: 2px; scrollbar-width: none; -ms-overflow-style: none; }
     .admin-tabs-bar::-webkit-scrollbar { display: none; }
     .admin-tab-pill { flex: 0 0 auto; flex-shrink: 0; padding: 7px 13px; border-radius: 10px; font-size: 11.5px; font-weight: 700; background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; white-space: nowrap; }
     .admin-tab-pill.active { background: #0D8A4E; color: #ffffff; border-color: #0D8A4E; box-shadow: 0 3px 8px rgba(13, 138, 78, 0.25); }
+
     .summary-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .summary-card { border-radius: 14px; padding: 12px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 4px; }
     .summary-card.green { background: #ecfdf5; border-color: #a7f3d0; }
@@ -164,11 +157,11 @@
     .perf-card { margin-top: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px; }
     .perf-title { font-size: 12.5px; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
     .perf-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 9px; }
+    .progress-track:last-child { margin-bottom: 0; }
     .progress-fill { height: 100%; background: #0D8A4E; border-radius: 999px; transition: width 0.25s ease; }
     .admin-action-row { display: grid; grid-template-columns: 1.1fr 1.1fr 0.85fr; gap: 8px; margin-top: 12px; }
 
-    /* Sub-tab keuangan & pengaturan */
     .finance-subtabs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; }
     .fin-tab-btn { padding: 8px 9px; border-radius: 11px; font-size: 10.5px; font-weight: 700; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; text-align: left; line-height: 1.3; display: flex; align-items: flex-start; gap: 6px; }
     .fin-tab-btn.active { background: #0D8A4E; color: #ffffff; border-color: #0D8A4E; }
@@ -180,7 +173,6 @@
     .chip-btn { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
     .chip-btn.active { background: #0D8A4E; color: #ffffff; border-color: #0D8A4E; }
 
-    /* Filter, paginasi & kartu akun */
     .filter-row { display: flex; gap: 6px; margin-top: 10px; }
     .filter-input { flex: 1; padding: 8px 10px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 11.5px; background: #ffffff; outline: none; }
     .filter-select { padding: 8px 8px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 11px; font-weight: 600; background: #ffffff; color: #334155; outline: none; }
@@ -218,7 +210,6 @@
     .acc-eye-btn { width: 26px; height: 26px; border-radius: 7px; background: #f8fafc; border: 1px solid #cbd5e1; font-size: 12px; display: flex; align-items: center; justify-content: center; }
     .acc-actions-right { display: flex; align-items: center; gap: 5px; }
 
-    /* Bottom nav, toast & modal */
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; background: #ffffff; border-top: 1px solid #e2e8f0; padding: 8px 6px 10px 6px; display: grid; grid-template-columns: repeat(5, 1fr); z-index: 50; box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06); }
     .nav-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; color: #64748b; font-size: 10px; font-weight: 600; padding: 4px 2px; border-radius: 10px; }
     .nav-tab.active { color: #0D8A4E; font-weight: 800; }
@@ -242,11 +233,27 @@
     .upload-box { padding: 10px; border-radius: 12px; background: #ecfdf5; border: 1px dashed #34d399; display: flex; flex-direction: column; gap: 8px; }
     .upload-label { font-size: 11.5px; font-weight: 700; color: #065f46; }
     .preview-img { width: 100%; max-height: 150px; object-fit: cover; border-radius: 10px; border: 1px solid #cbd5e1; }
+    .addr-row { display: flex; align-items: center; gap: 6px; }
+    .addr-reset-btn { padding: 9px 11px; border-radius: 11px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .addr-suggest-box { margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; max-height: 150px; overflow-y: auto; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .addr-suggest-item { width: 100%; text-align: left; padding: 8px 10px; font-size: 11px; color: #1e293b; border-bottom: 1px solid #f1f5f9; display: block; }
+    .addr-suggest-item:last-child { border-bottom: none; }
+    .addr-suggest-item:active { background: #ecfdf5; }
+    .fare-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .fare-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #475569; gap: 8px; }
+    .fare-row strong { color: #0f172a; text-align: right; }
+    .fare-divider { height: 1px; background: #e2e8f0; margin: 2px 0; }
+    .fare-total-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; color: #0D8A4E; }
+    .route-btn { width: 100%; padding: 10px 12px; border-radius: 12px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 12px; font-weight: 700; text-align: center; }
+    .menu-item-card { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: #ffffff; border: 1px solid #e2e8f0; }
+    .menu-icon-box { width: 40px; height: 40px; border-radius: 11px; background: #ecfdf5; border: 1px solid #d1fae5; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 50%; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .qty-val { min-width: 18px; text-align: center; font-size: 12px; font-weight: 800; color: #0f172a; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <!-- Banner alarm pesanan masuk -->
   <div id="alarm-banner" class="alarm-banner" role="alert" aria-live="assertive">
     <div class="portal-row">
       <div style="font-size:13px;font-weight:800;color:#b45309;">Orderan Masuk!</div>
@@ -260,13 +267,12 @@
   </div>
 
   <div class="app-container">
-    <!-- 1. Header -->
     <header class="app-header">
       <div class="header-top">
         <div class="brand-group">
           <div id="header-logo" class="brand-logo" aria-hidden="true">🛵</div>
           <div class="brand-text">
-            <div id="header-app-name" class="brand-title">Ojekin Warga +62</div>
+            <div id="header-app-name" class="brand-title">Ojekin Warga 62</div>
             <div class="status-badge">
               <span id="header-status-dot" class="status-dot cloud-blink"></span>
               <span id="header-status-text">Aktif • Cloud</span>
@@ -280,12 +286,11 @@
       </div>
       <div class="info-box">
         <span>📢</span>
-        <div><strong>Info Warga +62:</strong> Selamat datang! Layanan ojek, kurir, dan kuliner warga siap melayani dengan aman dan cepat.</div>
+        <div><strong>Info Warga 62:</strong> Selamat datang! Layanan ojek, kurir, dan kuliner warga siap melayani dengan aman dan cepat.</div>
       </div>
       <div class="address-row"><span>📍</span><span id="header-address">Jl. Bekasi Pepa Su, RT 04 / RW 06, Bekasi</span></div>
     </header>
 
-    <!-- 2. Ringkasan Saldo & Poin + Aksi Cepat -->
     <section class="balance-card">
       <div class="balance-top">
         <div>
@@ -305,7 +310,6 @@
       </div>
     </section>
 
-    <!-- Bar Portal Multi-Peran -->
     <nav class="portal-nav-wrap" aria-label="Menu Portal">
       <button type="button" class="scroll-arrow" onclick="scrollById('portal-bar', -150)" aria-label="Geser Kiri">‹</button>
       <div id="portal-bar" class="portal-bar">
@@ -318,13 +322,12 @@
       <button type="button" class="scroll-arrow" onclick="scrollById('portal-bar', 150)" aria-label="Geser Kanan">›</button>
     </nav>
 
-    <!-- Konten Utama -->
     <main class="main-content">
       <div id="portal-container"></div>
       <div id="home-sections" style="display:flex; flex-direction:column; gap:14px;">
         <section class="card">
           <div class="section-header">
-            <h2 class="section-title">Layanan Warga +62</h2>
+            <h2 class="section-title">Layanan Warga 62</h2>
             <span class="section-tag">8 Layanan Aktif</span>
           </div>
           <div id="services-grid" class="services-grid"></div>
@@ -361,14 +364,13 @@
               <circle cx="190" cy="70" r="16" fill="#0D8A4E" opacity="0.2"></circle>
               <circle cx="190" cy="70" r="7" fill="#0D8A4E" stroke="#ffffff" stroke-width="2.5"></circle>
               <rect x="122" y="96" width="136" height="22" rx="11" fill="#0f172a"></rect>
-              <text x="190" y="110.5" font-size="9.5" fill="#ffffff" font-weight="700" text-anchor="middle">Pos Warga +62 • Aktif</text>
+              <text x="190" y="110.5" font-size="9.5" fill="#ffffff" font-weight="700" text-anchor="middle">Pos Warga 62 • Aktif</text>
             </svg>
           </div>
         </section>
       </div>
     </main>
 
-    <!-- 3. Navigasi Bawah -->
     <nav class="bottom-nav" aria-label="Navigasi Utama">
       <button type="button" class="nav-tab active" data-tab="beranda" onclick="switchBottomTab('beranda')"><span class="nav-icon">🏠</span><span>Beranda</span></button>
       <button type="button" class="nav-tab" data-tab="aktivitas" onclick="switchBottomTab('aktivitas')"><span class="nav-icon">🧾</span><span>Aktivitas</span></button>
@@ -378,7 +380,6 @@
     </nav>
   </div>
 
-  <!-- Toast & Modal -->
   <div id="toast-container" class="toast-container"></div>
   <div id="modal-overlay" class="modal-overlay" onclick="handleOverlayClick(event)">
     <div class="modal-card">
@@ -394,7 +395,7 @@
     (function () {
       "use strict";
 
-      var STORAGE_KEY = "ojekin_warga_62_firebase_v6";
+      var STORAGE_KEY = "ojekin_warga_62_firebase_v8";
       var DEVICE_ID_KEY = "ojekin_warga_62_device_id";
       var SESSION_LEASE_MS = 5000;
       var SESSION_HEARTBEAT_MS = 2000;
@@ -410,7 +411,6 @@
       };
 
       var firebaseDb = null;
-      var firebaseStorage = null;
       var shardRefs = null;
       var isCloudConnected = false;
       var permissionWarningShown = false;
@@ -454,11 +454,45 @@
         { id: "callcenter", label: "📞 Call Center" },
         { id: "rekening", label: "🏦 Rekening" },
         { id: "promo", label: "📢 Promo Warga" },
-        { id: "sesi", label: "🔒 Batas Login & Sesi" },
-        { id: "gantipin", label: "🔐 Ganti PIN Admin" }
+        { id: "pin", label: "🔐 Ganti PIN Admin" },
+        { id: "sesi", label: "🔒 Batas Login & Sesi" }
       ];
 
       var HISTORY_PAGE_OPTIONS = [1, 3, 5, 10, 15, 20, 25];
+
+      var CATALOG_SERVICE_IDS = { "kuliner-62": true, "toko-pasar": true, "belanja-harian": true };
+      var MERCHANT_CATALOGS = [
+        {
+          id: "MRC-001", name: "Warung Bu Siti (Kuliner 62)", category: "kuliner-62", icon: "🍜",
+          address: "Jl. Bekasi Pepa Su Blok C2, Bekasi",
+          menus: [
+            { id: "MN-1", name: "Nasi Uduk Komplit", price: 15000 },
+            { id: "MN-2", name: "Es Teh Manis", price: 5000 },
+            { id: "MN-3", name: "Ayam Goreng Kremes", price: 22000 },
+            { id: "MN-4", name: "Mie Goreng Warga", price: 14000 }
+          ]
+        },
+        {
+          id: "MRC-002", name: "Toko Sembako Berkah", category: "toko-pasar", icon: "🛒",
+          address: "Jl. Bekasi Pepa Su RT 04 / RW 06, Bekasi",
+          menus: [
+            { id: "MN-5", name: "Beras Premium 5 Kg", price: 72000 },
+            { id: "MN-6", name: "Minyak Goreng 1 Liter", price: 18000 },
+            { id: "MN-7", name: "Telur Ayam 1 Kg", price: 29000 },
+            { id: "MN-8", name: "Gula Pasir 1 Kg", price: 17500 }
+          ]
+        },
+        {
+          id: "MRC-003", name: "Lapak Belanja Harian 62", category: "belanja-harian", icon: "🛍️",
+          address: "Pasar Baru Bekasi, Bekasi",
+          menus: [
+            { id: "MN-9", name: "Paket Sayur Segar", price: 20000 },
+            { id: "MN-10", name: "Air Mineral Galon", price: 21000 },
+            { id: "MN-11", name: "Gas LPG 3 Kg", price: 22000 },
+            { id: "MN-12", name: "Sabun & Kebutuhan Rumah", price: 16000 }
+          ]
+        }
+      ];
 
       function getDeviceId() {
         try {
@@ -497,8 +531,6 @@
           activeAdminTab: "ringkasan",
           activeFinanceSubTab: "merchant_payout",
           activeSettingsSubTab: "tarif",
-          saldo: 0,
-          poin: 0,
           appRevenue: 10349,
           adminLoggedIn: false,
           adminSessionId: "",
@@ -510,7 +542,7 @@
           activeSessions: {},
           alarmSettings: { driverEnabled: true, driverVolume: 0.8, merchantEnabled: true, merchantVolume: 0.8 },
           settings: {
-            appName: "Ojekin Warga +62",
+            appName: "Ojekin Warga 62",
             address: "Jl. Bekasi Pepa Su, RT 04 / RW 06, Bekasi",
             logoUrl: "",
             whatsapp: "081311314203",
@@ -519,14 +551,9 @@
               { id: "CC-1", label: "Call Center Utama", phone: "081311314203", note: "06.00 - 22.00 WIB", active: true },
               { id: "CC-2", label: "Pos Warga RT 04", phone: "081234567890", note: "Darurat & Order", active: true }
             ],
-            adminGopayNumber: "081311314203",
-            adminGopayName: "Admin Master Ojekin Warga +62",
-            bankName: "BCA",
-            bankAccount: "1234567890",
-            bankHolder: "Pengurus Ojekin Warga +62",
             paymentAccounts: [
-              { id: "PAY-1", provider: "GoPay", number: "081311314203", holder: "Admin Master Ojekin Warga +62", active: true },
-              { id: "PAY-2", provider: "BCA", number: "1234567890", holder: "Pengurus Ojekin Warga +62", active: true }
+              { id: "PAY-1", provider: "GoPay", number: "081311314203", holder: "Admin Master Ojekin Warga 62", active: true },
+              { id: "PAY-2", provider: "BCA", number: "1234567890", holder: "Pengurus Ojekin Warga 62", active: true }
             ],
             adminPin: "462026",
             adminMaxSessions: 1,
@@ -541,27 +568,27 @@
             komisiSalesPct: 20
           },
           promos: [
-            { id: "PRM-1", badge: "PROMO WARGA", title: "Diskon Perjalanan Pertama!", desc: "Nikmati tarif hemat khusus Warga RT 04 / RW 06 Bekasi.", theme: "", imageUrl: "" },
-            { id: "PRM-2", badge: "KEMITRAAN", title: "Daftar Jadi Driver & Merchant", desc: "Penghasilan tambahan fleksibel untuk warga sekitar.", theme: "blue", imageUrl: "" },
-            { id: "PRM-3", badge: "KULINER 62", title: "Pesan Makanan Tanpa Antre", desc: "Dukung UMKM tetangga dengan pengantaran cepat.", theme: "teal", imageUrl: "" }
+            { id: "PRM-1", badge: "PROMO WARGA", title: "Diskon Perjalanan Pertama!", desc: "Nikmati tarif hemat khusus Warga RT 04 / RW 06 Bekasi.", theme: "", imageUrl: "", active: true },
+            { id: "PRM-2", badge: "KEMITRAAN", title: "Daftar Jadi Driver & Merchant", desc: "Penghasilan tambahan fleksibel untuk warga sekitar.", theme: "blue", imageUrl: "", active: true },
+            { id: "PRM-3", badge: "KULINER 62", title: "Pesan Makanan Tanpa Antre", desc: "Dukung UMKM tetangga dengan pengantaran cepat.", theme: "teal", imageUrl: "", active: true }
           ],
           orders: [
-            { id: "ORD-1001", serviceName: "Ojekin Motor", route: "Pos Warga +62 -> Stasiun Bekasi", customer: "Budi Santoso", customerId: "USR-001", driver: "Agus Pratama", driverId: "DRV-001", price: 12000, payMethod: "Tunai (COD)", status: "Diproses", time: "08:15" },
-            { id: "ORD-1002", serviceName: "Kuliner 62", route: "Warung Bu Siti -> Blok C4", customer: "Siti Aminah", customerId: "USR-002", driver: "Agus Pratama", driverId: "DRV-001", price: 25000, payMethod: "Saldo Warga", status: "Selesai", time: "09:05" },
-            { id: "ORD-1003", serviceName: "Kurir/Antar Barang", route: "RT 04 -> Perumahan Harapan", customer: "Budi Santoso", customerId: "USR-001", driver: "Agus Pratama", driverId: "DRV-001", price: 15000, payMethod: "Tunai (COD)", status: "Selesai", time: "09:40" }
+            { id: "ORD-1001", serviceName: "Ojekin Motor", route: "Pos Warga 62 → Stasiun Bekasi", customer: "Budi Santoso", customerId: "USR-001", driver: "Agus Pratama", driverId: "DRV-001", price: 12000, payMethod: "Tunai/COD", status: "Diproses", time: "08:15" },
+            { id: "ORD-1002", serviceName: "Kuliner 62", route: "Warung Bu Siti → Blok C4", customer: "Siti Aminah", customerId: "USR-002", driver: "Agus Pratama", driverId: "DRV-001", price: 25000, payMethod: "Saldo Warga", status: "Selesai", time: "09:05" },
+            { id: "ORD-1003", serviceName: "Kurir/Antar Barang", route: "RT 04 → Perumahan Harapan", customer: "Budi Santoso", customerId: "USR-001", driver: "Agus Pratama", driverId: "DRV-001", price: 15000, payMethod: "Tunai/COD", status: "Selesai", time: "09:40" }
           ],
           financeRequests: [
-            { id: "TOP-201", type: "Top Up", user: "Budi Santoso", userId: "USR-001", phone: "081234567890", amount: 50000, method: "Transfer BCA", status: "Menunggu", time: "09:12" },
             { id: "WD-203", type: "Tarik Saldo", user: "Budi Santoso", userId: "USR-001", phone: "081234567890", amount: 30000, method: "GoPay / BCA", status: "Menunggu Cair", time: "10:02" }
           ],
           topupRequests: [
-            { id: "TOP-301", userId: "USR-001", userName: "Budi Santoso", phone: "081234567890", amount: 50000, status: "waiting_approval", time: "09:15" }
+            { id: "TOP-301", userId: "USR-001", userName: "Budi Santoso", phone: "081234567890", amount: 50000, status: "Menunggu", time: "09:15" },
+            { id: "TOP-302", userId: "USR-002", userName: "Siti Aminah", phone: "081211223344", amount: 75000, status: "Disetujui", time: "08:20" }
           ],
           merchantPayouts: [
             { id: "MPY-101", name: "Warung Bu Siti", merchantId: "MRC-001", gopay: "081355556666", amount: 185000, status: "Menunggu Cair", time: "08:40" }
           ],
           driverCommissions: [
-            { id: "KMD-301", orderId: "ORD-1003", driverId: "DRV-001", driverName: "Agus Pratama", commissionAmount: 1500, status: "unpaid" }
+            { id: "KMD-301", orderId: "ORD-1003", driverId: "DRV-001", driverName: "Agus Pratama", amount: 1500, status: "Belum Lunas", time: "09:45" }
           ],
           driverPayouts: [
             { id: "DPY-401", name: "Agus Pratama", driverId: "DRV-001", gopay: "081298765432", amount: 120000, status: "Menunggu Cair", time: "08:50" }
@@ -571,11 +598,11 @@
           ],
           users: [
             { id: "USR-001", name: "Budi Santoso", phone: "081234567890", role: "Customer", active: true, pin: "112233", pinVersion: 1, saldo: 109956, poin: 120 },
-            { id: "DRV-001", name: "Agus Pratama", phone: "081298765432", role: "Driver", active: true, pin: "445566", pinVersion: 1, saldo: 0, poin: 0 },
-            { id: "MRC-001", name: "Warung Bu Siti", phone: "081355556666", role: "Merchant", active: true, pin: "778899", pinVersion: 1, saldo: 0, poin: 0 },
-            { id: "SLS-001", name: "Rina Wijaya", phone: "081722334455", role: "Sales", active: true, pin: "332211", pinVersion: 1, saldo: 0, poin: 0 },
+            { id: "DRV-001", name: "Agus Pratama", phone: "081298765432", role: "Driver", active: true, pin: "445566", pinVersion: 1, saldo: 0, poin: 0, fullAddress: "Jl. Bekasi Pepa Su RT 04 / RW 06, Bekasi" },
+            { id: "MRC-001", name: "Warung Bu Siti", phone: "081355556666", role: "Merchant", active: true, pin: "778899", pinVersion: 1, saldo: 0, poin: 0, storeAddress: "Jl. Bekasi Pepa Su Blok C2, Bekasi", bankAccount: "GoPay 081355556666" },
+            { id: "SLS-001", name: "Rina Wijaya", phone: "081722334455", role: "Sales", active: true, pin: "332211", pinVersion: 1, saldo: 0, poin: 0, fullAddress: "Jl. Bekasi Pepa Su Blok C1, Bekasi" },
             { id: "USR-002", name: "Siti Aminah", phone: "081211223344", role: "Customer", active: true, pin: "223344", pinVersion: 1, saldo: 50000, poin: 40 },
-            { id: "MRC-002", name: "Toko Sembako Berkah", phone: "081577889900", role: "Merchant", active: true, pin: "665544", pinVersion: 1, saldo: 0, poin: 0 }
+            { id: "MRC-002", name: "Toko Sembako Berkah", phone: "081577889900", role: "Merchant", active: true, pin: "665544", pinVersion: 1, saldo: 0, poin: 0, storeAddress: "Jl. Bekasi Pepa Su RT 04 / RW 06, Bekasi", bankAccount: "BCA 1234567890" }
           ],
           salesAgents: [
             { id: "SLS-1", salesId: "SLS-001", name: "Rina Wijaya", phone: "081722334455", address: "Jl. Bekasi Pepa Su Blok C1, Bekasi", merchants: 2, drivers: 1, bonus: 50000, verified: true }
@@ -585,7 +612,7 @@
             { id: "POD-302", orderId: "ORD-1002", driver: "Agus Pratama", time: "09:22 WIB", status: "Terverifikasi", photoUrl: "" }
           ],
           logs: [
-            { id: "LOG-1", time: "08:00", text: "Sistem Ojekin Warga +62 dimulai (Firestore kasir-laundry1)." }
+            { id: "LOG-1", time: "08:00", text: "Sistem Ojekin Warga 62 dimulai (Firestore kasir-laundry1)." }
           ]
         };
       }
@@ -600,48 +627,11 @@
           ];
         }
         if (!Array.isArray(st.paymentAccounts) || !st.paymentAccounts.length) {
-          var list = [];
-          if (st.adminGopayNumber) {
-            list.push({ id: "PAY-GOPAY", provider: "GoPay", number: st.adminGopayNumber, holder: st.adminGopayName || "Admin Master Ojekin Warga +62", active: true });
-          }
-          if (st.bankAccount) {
-            list.push({ id: "PAY-BANK", provider: st.bankName || "BCA", number: st.bankAccount, holder: st.bankHolder || "Pengurus Ojekin Warga +62", active: true });
-          }
-          st.paymentAccounts = list.length ? list : [
-            { id: "PAY-1", provider: "GoPay", number: "081311314203", holder: "Admin Master Ojekin Warga +62", active: true }
+          st.paymentAccounts = [
+            { id: "PAY-1", provider: "GoPay", number: "081311314203", holder: "Admin Master Ojekin Warga 62", active: true },
+            { id: "PAY-2", provider: "BCA", number: "1234567890", holder: "Pengurus Ojekin Warga 62", active: true }
           ];
         }
-        syncLegacySettingsFromCollections();
-      }
-
-      function syncLegacySettingsFromCollections() {
-        var st = state.settings;
-        var activeCC = null;
-        for (var i = 0; i < (st.callCenters || []).length; i++) {
-          if (st.callCenters[i].active !== false) { activeCC = st.callCenters[i]; break; }
-        }
-        if (!activeCC && st.callCenters && st.callCenters.length) activeCC = st.callCenters[0];
-        if (activeCC) st.whatsapp = activeCC.phone || st.whatsapp;
-
-        var activeGopay = null, activeBank = null;
-        for (var j = 0; j < (st.paymentAccounts || []).length; j++) {
-          var p = st.paymentAccounts[j];
-          if (p.active === false) continue;
-          if (!activeGopay && String(p.provider).toLowerCase().indexOf("gopay") !== -1) activeGopay = p;
-          if (!activeBank && String(p.provider).toLowerCase().indexOf("gopay") === -1) activeBank = p;
-        }
-        if (activeGopay) { st.adminGopayNumber = activeGopay.number; st.adminGopayName = activeGopay.holder; }
-        if (activeBank) { st.bankName = activeBank.provider; st.bankAccount = activeBank.number; st.bankHolder = activeBank.holder; }
-      }
-
-      function getActiveCallCenters(includeInactive) {
-        normalizeSettingsCollections(state.settings);
-        return (state.settings.callCenters || []).filter(function (c) { return includeInactive || c.active !== false; });
-      }
-
-      function getPaymentAccounts(includeInactive) {
-        normalizeSettingsCollections(state.settings);
-        return (state.settings.paymentAccounts || []).filter(function (p) { return includeInactive || p.active !== false; });
       }
 
       function loadState() {
@@ -665,7 +655,6 @@
       }
 
       var state = loadState();
-      /* State terpisah untuk scroll tab Admin & proteksi sub-tab Batas Login & Sesi */
       var adminActiveTab = state.activeAdminTab || "ringkasan";
       var adminSettingsSubTab = state.activeSettingsSubTab || "tarif";
       var adminTabScrollLeft = 0;
@@ -673,6 +662,9 @@
 
       var pendingLogoPhoto = "";
       var pendingPromoPhoto = "";
+      var editingPromoId = "";
+      var pendingRegFacePhoto = "";
+      var pendingRegPlatePhoto = "";
       var authModalRole = "Customer";
       var authModalTab = "login";
       var financeSearchQuery = "";
@@ -685,6 +677,10 @@
       var showAllPins = false;
       var visiblePinIds = {};
       var orderStatusFilter = "Semua";
+
+      var orderDraft = null;
+      var suggestTimers = { pickup: null, dropoff: null };
+      var suggestResults = { pickup: [], dropoff: [] };
 
       function saveLocalOnly() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -716,11 +712,14 @@
       }
       function closeModal() { document.getElementById("modal-overlay").classList.remove("active"); }
       function handleOverlayClick(ev) { if (ev && ev.target && ev.target.id === "modal-overlay") closeModal(); }
-      function scrollById(id, d) { var el = document.getElementById(id); if (el) el.scrollBy({ left: d, behavior: "smooth" }); }
+      function scrollById(id, d) {
+        var el = document.getElementById(id);
+        if (el) el.scrollBy({ left: d, behavior: "auto" });
+      }
       function scrollAdminTabs(delta) {
         var strip = document.getElementById("adminTabStrip");
         if (!strip) return;
-        strip.scrollLeft = Math.max(0, strip.scrollLeft + delta);
+        strip.scrollBy({ left: delta, behavior: "auto" });
         adminTabScrollLeft = strip.scrollLeft;
       }
       function handleAdminTabScroll() {
@@ -734,43 +733,36 @@
       }
 
       function compressImageFile(file, maxWidth, quality, cb) {
-        if (!file || !file.type || file.type.indexOf("image/") !== 0) { cb(new Error("Pilih file gambar valid.")); return; }
+        if (!file || !file.type || file.type.indexOf("image/") !== 0) { cb(new Error("Pilih file gambar yang valid.")); return; }
         var r = new FileReader();
         r.onload = function (ev) {
           var img = new Image();
           img.onload = function () {
-            var canvas = document.createElement("canvas");
-            var w = img.width, h = img.height;
-            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
-            canvas.width = w; canvas.height = h;
-            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-            cb(null, canvas.toDataURL("image/jpeg", quality || 0.75));
+            try {
+              var canvas = document.createElement("canvas");
+              var w = img.width, h = img.height;
+              if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+              canvas.width = w; canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              cb(null, canvas.toDataURL("image/jpeg", quality || 0.78));
+            } catch (err) {
+              cb(new Error("Gagal mengompres gambar."));
+            }
           };
+          img.onerror = function () { cb(new Error("Gagal membaca gambar.")); };
           img.src = ev.target.result;
         };
+        r.onerror = function () { cb(new Error("Gagal memuat file.")); };
         r.readAsDataURL(file);
       }
 
-      /* Firebase Firestore Sharded Sync */
+      /* Cloud Status & Firestore Shards */
       function updateCloudBadge(connected) {
         isCloudConnected = Boolean(connected);
         var txt = document.getElementById("header-status-text");
         var dot = document.getElementById("header-status-dot");
         if (txt) txt.textContent = "Aktif • Cloud";
-        if (dot) {
-          dot.classList.add("cloud-blink");
-          dot.style.background = isCloudConnected ? "#38bdf8" : "#2563eb";
-        }
-      }
-
-      function uploadImageToCloudOrFallback(dataUrl, folder, cb) {
-        if (!dataUrl) { cb(""); return; }
-        if (!firebaseStorage || !isCloudConnected) { cb(dataUrl); return; }
-        try {
-          var ref = firebaseStorage.ref().child("ojekin_warga_62/" + folder + "/" + Date.now() + ".jpg");
-          ref.putString(dataUrl, "data_url").then(function (s) { return s.ref.getDownloadURL(); })
-            .then(function (url) { cb(url || dataUrl); }).catch(function () { cb(dataUrl); });
-        } catch (e) { cb(dataUrl); }
+        if (dot) dot.classList.add("cloud-blink");
       }
 
       function buildShardPayload(name) {
@@ -793,30 +785,38 @@
       function flushShardToCloud(name, cb) {
         saveLocalOnly();
         if (!shardRefs || !shardRefs[name]) { if (cb) cb(false); return; }
-        shardRefs[name].set(buildShardPayload(name), { merge: true }).then(function () {
-          updateCloudBadge(true); if (cb) cb(true);
-        }).catch(function (err) {
-          if (err && err.code === "permission-denied" && !permissionWarningShown) {
-            permissionWarningShown = true;
-            showToast("Firestore Rules membatasi akses. Aktifkan read/write di Firebase Console.", "warning");
-          }
+        try {
+          shardRefs[name].set(buildShardPayload(name), { merge: true }).then(function () {
+            updateCloudBadge(true); if (cb) cb(true);
+          }).catch(function (err) {
+            if (err && err.code === "permission-denied" && !permissionWarningShown) {
+              permissionWarningShown = true;
+              showToast("Firestore Rules membatasi akses. Aktifkan read/write di Firebase Console.", "warning");
+            }
+            if (cb) cb(false);
+          });
+        } catch (e) {
           if (cb) cb(false);
-        });
+        }
       }
 
       function fetchLatestShardFromCloud(name, timeoutMs, cb) {
         if (!shardRefs || !shardRefs[name]) { if (cb) cb(false, null); return; }
         var done = false;
         var timer = setTimeout(function () { if (!done) { done = true; cb(false, null); } }, timeoutMs || 2500);
-        shardRefs[name].get({ source: "server" }).then(function (snap) {
-          if (done) return;
-          done = true; clearTimeout(timer);
-          if (snap && snap.exists) { updateCloudBadge(true); cb(true, snap.data()); }
-          else cb(false, null);
-        }).catch(function () { if (!done) { done = true; clearTimeout(timer); cb(false, null); } });
+        try {
+          shardRefs[name].get({ source: "server" }).then(function (snap) {
+            if (done) return;
+            done = true; clearTimeout(timer);
+            if (snap && snap.exists) { updateCloudBadge(true); cb(true, snap.data()); }
+            else cb(false, null);
+          }).catch(function () { if (!done) { done = true; clearTimeout(timer); cb(false, null); } });
+        } catch (e) {
+          if (!done) { done = true; clearTimeout(timer); cb(false, null); }
+        }
       }
 
-      /* Single-Device Session Lock (5s Lease TTL) & Admin Master Limit */
+      /* Session Management */
       function getSessionKey(role, userId) {
         return String(role || "").toLowerCase() + "_" + String(userId || "admin_master");
       }
@@ -825,16 +825,14 @@
         if (!sess || typeof sess !== "object") return false;
         if (sess.status !== "active") return false;
         var lastHb = Number(sess.lastHeartbeat || sess.updatedAt || 0);
-        var leaseMs = Number(state.settings.sessionLeaseMs || SESSION_LEASE_MS);
-        return (nowMs - lastHb) < leaseMs;
+        return (nowMs - lastHb) < SESSION_LEASE_MS;
       }
 
       function pruneExpiredSessions(nowMs) {
         var map = state.activeSessions || {};
         var next = {};
         Object.keys(map).forEach(function (k) {
-          var s = map[k];
-          if (isSessionLeaseActive(s, nowMs)) next[k] = s;
+          if (isSessionLeaseActive(map[k], nowMs)) next[k] = map[k];
         });
         state.activeSessions = next;
       }
@@ -852,14 +850,29 @@
         return list;
       }
 
+      function updateAdminSessionListDOM() {
+        var container = document.getElementById("admin-active-sessions-list");
+        var countBadge = document.getElementById("admin-active-sessions-count");
+        var totalBadge = document.getElementById("admin-total-sessions-badge");
+        if (!container) return;
+        var now = Date.now();
+        pruneExpiredSessions(now);
+        var savedMax = Math.max(1, parseInt(state.settings.adminMaxSessions, 10) || 1);
+        var admSessions = getActiveAdminSessions(now);
+        var totalKeys = Object.keys(state.activeSessions || {}).length;
+        if (countBadge) countBadge.textContent = "Sesi Admin Master Aktif (" + admSessions.length + "/" + savedMax + ")";
+        if (totalBadge) totalBadge.textContent = "Total Sesi: " + totalKeys;
+        container.innerHTML = admSessions.length ? admSessions.map(function (s) {
+          var isMe = s.deviceId === CURRENT_DEVICE_ID;
+          return '<div class="item-card"><div class="item-info"><div class="item-name">' + escapeHtml(s.deviceId) + (isMe ? ' <span class="badge-emerald">Device Ini</span>' : '') + '</div><div class="item-meta">Lease 5 detik aktif</div></div>' + (!isMe ? '<button type="button" class="btn-sm btn-sm-danger" onclick="forceKickAdminSession(\'' + escapeHtml(s.sessionId) + '\')">Lepas</button>' : '') + '</div>';
+        }).join("") : '<div class="portal-desc">Belum ada sesi Admin Master tercatat.</div>';
+      }
+
       function acquireUserSession(role, user, cb) {
         fetchLatestShardFromCloud("active_sessions", 2200, function (_ok, data) {
           var now = Date.now();
-          if (data && data.sessions && typeof data.sessions === "object") {
-            state.activeSessions = data.sessions;
-          }
+          if (data && data.sessions && typeof data.sessions === "object") state.activeSessions = data.sessions;
           pruneExpiredSessions(now);
-
           var key = getSessionKey(role, user.id);
           var existing = state.activeSessions[key];
           if (existing && isSessionLeaseActive(existing, now) && existing.deviceId !== CURRENT_DEVICE_ID) {
@@ -867,7 +880,6 @@
             cb(false, "Akun sedang aktif di perangkat lain (1 device). Tunggu lepas sesi maks. " + sisa + " detik.");
             return;
           }
-
           state.activeSessions[key] = {
             role: role,
             userId: user.id,
@@ -886,17 +898,13 @@
         var maxAllowed = Math.max(1, parseInt(state.settings.adminMaxSessions, 10) || 1);
         fetchLatestShardFromCloud("active_sessions", 2200, function (_ok, data) {
           var now = Date.now();
-          if (data && data.sessions && typeof data.sessions === "object") {
-            state.activeSessions = data.sessions;
-          }
+          if (data && data.sessions && typeof data.sessions === "object") state.activeSessions = data.sessions;
           pruneExpiredSessions(now);
-
           var activeAdmins = getActiveAdminSessions(now).filter(function (s) { return s.deviceId !== CURRENT_DEVICE_ID; });
           if (activeAdmins.length >= maxAllowed) {
-            cb(false, "Batas login Admin Master (" + maxAllowed + " sesi) sudah penuh. Tunggu lepas sesi 5 detik atau logout sesi lain.");
+            cb(false, "Batas login Admin Master (" + maxAllowed + " sesi) sudah penuh. Tunggu 5 detik atau lepas sesi lain.");
             return;
           }
-
           var sid = "adm_" + CURRENT_DEVICE_ID;
           state.activeSessions[sid] = {
             role: "Admin",
@@ -914,8 +922,7 @@
 
       function releaseSessionKey(key, cb) {
         if (!key) { if (cb) cb(); return; }
-        var map = state.activeSessions || {};
-        if (map[key]) delete map[key];
+        if (state.activeSessions && state.activeSessions[key]) delete state.activeSessions[key];
         flushShardToCloud("active_sessions", function () { if (cb) cb(); });
       }
 
@@ -923,34 +930,24 @@
         var now = Date.now();
         var map = state.activeSessions || {};
         var changed = false;
+        var kickedUser = false;
 
-        var roleMap = [
-          { role: "Customer", id: state.currentUserId },
-          { role: "Driver", id: state.currentDriverId },
-          { role: "Merchant", id: state.currentMerchantId },
-          { role: "Sales", id: state.currentSalesId }
-        ];
-        roleMap.forEach(function (item) {
-          if (!item.id) return;
-          var key = getSessionKey(item.role, item.id);
+        [
+          { role: "Customer", k: "currentUserId" },
+          { role: "Driver", k: "currentDriverId" },
+          { role: "Merchant", k: "currentMerchantId" },
+          { role: "Sales", k: "currentSalesId" }
+        ].forEach(function (item) {
+          var uid = state[item.k];
+          if (!uid) return;
+          var key = getSessionKey(item.role, uid);
           var cur = map[key];
           if (cur && cur.deviceId !== CURRENT_DEVICE_ID && isSessionLeaseActive(cur, now)) {
-            if (item.role === "Customer") state.currentUserId = "";
-            if (item.role === "Driver") state.currentDriverId = "";
-            if (item.role === "Merchant") state.currentMerchantId = "";
-            if (item.role === "Sales") state.currentSalesId = "";
-            changed = true;
+            state[item.k] = "";
+            changed = true; kickedUser = true;
             showToast("Sesi " + item.role + " dipindahkan ke perangkat lain.", "warning");
           } else {
-            map[key] = {
-              role: item.role,
-              userId: item.id,
-              deviceId: CURRENT_DEVICE_ID,
-              status: "active",
-              createdAt: (cur && cur.createdAt) || now,
-              lastHeartbeat: now,
-              expiresAt: now + SESSION_LEASE_MS
-            };
+            map[key] = { role: item.role, userId: uid, deviceId: CURRENT_DEVICE_ID, status: "active", createdAt: (cur && cur.createdAt) || now, lastHeartbeat: now, expiresAt: now + SESSION_LEASE_MS };
             changed = true;
           }
         });
@@ -962,18 +959,10 @@
             state.adminLoggedIn = false;
             state.adminSessionId = "";
             delete map[sid];
-            changed = true;
-            showToast("Sesi Admin Master dihentikan oleh Admin Master.", "error");
+            changed = true; kickedUser = true;
+            showToast("Sesi Admin Master dihentikan oleh perangkat lain.", "error");
           } else {
-            map[sid] = {
-              role: "Admin",
-              userId: "ADMIN_MASTER",
-              deviceId: CURRENT_DEVICE_ID,
-              status: "active",
-              createdAt: (admCur && admCur.createdAt) || now,
-              lastHeartbeat: now,
-              expiresAt: now + SESSION_LEASE_MS
-            };
+            map[sid] = { role: "Admin", userId: "ADMIN_MASTER", deviceId: CURRENT_DEVICE_ID, status: "active", createdAt: (admCur && admCur.createdAt) || now, lastHeartbeat: now, expiresAt: now + SESSION_LEASE_MS };
             changed = true;
           }
         }
@@ -981,32 +970,31 @@
         if (changed) {
           pruneExpiredSessions(now);
           flushShardToCloud("active_sessions");
-          applySettingsToUI(); renderBalance();
-          if (state.activePortal !== "admin" || !state.adminLoggedIn) {
-            renderPortal();
+          if (kickedUser) {
+            applySettingsToUI(); renderBalance(); renderPortal();
+          } else if (state.activePortal === "admin" && state.adminLoggedIn && adminActiveTab === "pengaturan" && adminSettingsSubTab === "sesi") {
+            updateAdminSessionListDOM();
           }
         }
       }
 
       function forceKickAdminSession(sessionId) {
-        var map = state.activeSessions || {};
-        if (!map[sessionId]) return;
-        delete map[sessionId];
+        if (!state.activeSessions || !state.activeSessions[sessionId]) return;
+        delete state.activeSessions[sessionId];
         flushShardToCloud("active_sessions", function () {
-          renderPortal();
+          updateAdminSessionListDOM();
           showToast("Sesi Admin Master dilepas.", "success");
         });
       }
 
       function checkActiveSessionStatusAndKick() {
         var kicked = [];
-        var checks = [
+        [
           { k: "currentUserId", r: "Customer", l: "Customer" },
           { k: "currentDriverId", r: "Driver", l: "Driver" },
           { k: "currentMerchantId", r: "Merchant", l: "Merchant" },
           { k: "currentSalesId", r: "Sales", l: "Sales" }
-        ];
-        checks.forEach(function (c) {
+        ].forEach(function (c) {
           if (state[c.k]) {
             var u = findUserById(state[c.k]);
             var skey = getSessionKey(c.r, state[c.k]);
@@ -1017,20 +1005,41 @@
               kicked.push(c.l);
             } else if (srec && srec.deviceId && srec.deviceId !== CURRENT_DEVICE_ID && isSessionLeaseActive(srec, Date.now())) {
               state[c.k] = "";
-              kicked.push(c.l + " (login di device lain)");
+              kicked.push(c.l + " (device lain)");
             }
           }
         });
         if (kicked.length) {
           saveLocalOnly();
           showToast("Sesi " + kicked.join(", ") + " diakhiri.", "error");
+          return true;
         }
+        return false;
       }
 
       function applyShardSnapshot(name, data) {
         if (!data || typeof data !== "object") return;
-        var prevAdminTab = adminActiveTab;
-        var prevSettingsSubTab = adminSettingsSubTab;
+        if (name === "active_sessions" && data.sessions && typeof data.sessions === "object") {
+          state.activeSessions = data.sessions;
+          var wasKicked = checkActiveSessionStatusAndKick();
+          if (state.adminLoggedIn) {
+            var sid = state.adminSessionId || ("adm_" + CURRENT_DEVICE_ID);
+            if (!state.activeSessions[sid] || state.activeSessions[sid].status === "kicked") {
+              state.adminLoggedIn = false;
+              state.adminSessionId = "";
+              wasKicked = true;
+              showToast("Sesi Admin Master telah dilepas.", "warning");
+            }
+          }
+          saveLocalOnly();
+          if (wasKicked) {
+            applySettingsToUI(); renderBalance(); renderPortal();
+          } else if (state.activePortal === "admin" && state.adminLoggedIn && adminActiveTab === "pengaturan" && adminSettingsSubTab === "sesi") {
+            updateAdminSessionListDOM();
+          }
+          return;
+        }
+
         var stripEl = document.getElementById("adminTabStrip");
         if (stripEl) adminTabScrollLeft = stripEl.scrollLeft;
 
@@ -1038,16 +1047,6 @@
           var rTs = Number(data.updatedAt || 0), lTs = Number(state._usersUpdatedAt || 0);
           if (rTs >= lTs || !isCloudConnected) { state.users = normalizeUsersArray(data.users); state._usersUpdatedAt = rTs; }
           if (Array.isArray(data.salesAgents)) state.salesAgents = data.salesAgents;
-        } else if (name === "active_sessions" && data.sessions && typeof data.sessions === "object") {
-          state.activeSessions = data.sessions;
-          if (state.adminLoggedIn) {
-            var sid = state.adminSessionId || ("adm_" + CURRENT_DEVICE_ID);
-            if (!state.activeSessions[sid] || state.activeSessions[sid].status === "kicked") {
-              state.adminLoggedIn = false;
-              state.adminSessionId = "";
-              showToast("Sesi Admin Master telah dilepas.", "warning");
-            }
-          }
         } else {
           Object.keys(data).forEach(function (k) {
             if (k === "updatedAt") return;
@@ -1055,8 +1054,8 @@
               var prevMax = state.settings.adminMaxSessions;
               state.settings = Object.assign({}, state.settings, data.settings);
               normalizeSettingsCollections(state.settings);
-              if (document.activeElement && document.activeElement.id === "set-admin-max-sessions") {
-                state.settings.adminMaxSessions = prevMax;
+              if (adminSettingsSubTab === "sesi") {
+                state.settings.adminMaxSessions = data.settings.adminMaxSessions || prevMax;
               } else {
                 draftAdminMaxSessions = Math.max(1, parseInt(state.settings.adminMaxSessions, 10) || 1);
               }
@@ -1066,14 +1065,13 @@
           });
         }
 
-        adminActiveTab = prevAdminTab;
-        adminSettingsSubTab = prevSettingsSubTab;
-        state.activeAdminTab = prevAdminTab;
-        state.activeSettingsSubTab = prevSettingsSubTab;
-
         checkActiveSessionStatusAndKick();
         saveLocalOnly(); applySettingsToUI(); renderBalance(); renderPromos();
-        if (state.activeTab === "beranda") renderPortal(); else switchBottomTab(state.activeTab);
+        if (state.activeTab === "beranda") {
+          renderPortal();
+        } else {
+          switchBottomTab(state.activeTab);
+        }
       }
 
       function loadScriptAsync(src) {
@@ -1089,15 +1087,11 @@
       function initFirebaseCloud() {
         var base = "https://www.gstatic.com/firebasejs/10.12.2/";
         loadScriptAsync(base + "firebase-app-compat.js")
-          .then(function () { return loadScriptAsync(base + "firebase-auth-compat.js"); })
           .then(function () { return loadScriptAsync(base + "firebase-firestore-compat.js"); })
-          .then(function () { return loadScriptAsync(base + "firebase-storage-compat.js"); })
           .then(function () {
             if (!window.firebase || !window.firebase.apps) return;
             if (!window.firebase.apps.length) window.firebase.initializeApp(FIREBASE_CONFIG);
-            var auth = window.firebase.auth();
             firebaseDb = window.firebase.firestore();
-            try { firebaseStorage = window.firebase.storage(); } catch (e) { firebaseStorage = null; }
             var col = firebaseDb.collection("ojekin_warga_62");
             shardRefs = {
               config_global: col.doc("config_global"),
@@ -1106,22 +1100,19 @@
               finance_ledgers: col.doc("finance_ledgers"),
               active_sessions: col.doc("active_sessions")
             };
-            function attachListeners() {
-              Object.keys(shardRefs).forEach(function (name) {
-                shardRefs[name].onSnapshot(function (snap) {
-                  updateCloudBadge(true);
-                  if (!snap || !snap.exists) { flushShardToCloud(name); return; }
-                  applyShardSnapshot(name, snap.data());
-                }, function (err) {
-                  if (err && err.code === "permission-denied" && !permissionWarningShown) {
-                    permissionWarningShown = true;
-                    showToast("Firestore Rules membatasi akses. Aktifkan read/write di Firebase Console.", "warning");
-                  }
-                  updateCloudBadge(false);
-                });
+            Object.keys(shardRefs).forEach(function (name) {
+              shardRefs[name].onSnapshot(function (snap) {
+                updateCloudBadge(true);
+                if (!snap || !snap.exists) { flushShardToCloud(name); return; }
+                applyShardSnapshot(name, snap.data());
+              }, function (err) {
+                if (err && err.code === "permission-denied" && !permissionWarningShown) {
+                  permissionWarningShown = true;
+                  showToast("Firestore Rules membatasi akses. Aktifkan read/write di Firebase Console.", "warning");
+                }
+                updateCloudBadge(false);
               });
-            }
-            auth.signInAnonymously().then(attachListeners).catch(attachListeners);
+            });
           })
           .catch(function () { updateCloudBadge(false); });
       }
@@ -1182,7 +1173,7 @@
         return '<div class="alarm-card"><div class="alarm-top"><div style="font-size:12px;font-weight:800;">Alarm Order Masuk</div><button type="button" class="toggle-btn ' + (on ? "online" : "offline") + '" onclick="toggleAlarmEnabled(\'' + role + '\')">' + (on ? "ALARM ON" : "ALARM OFF") + '</button></div><div class="alarm-slider-row"><span>🔉</span><input type="range" min="0" max="100" value="' + pct + '" class="alarm-slider" oninput="setAlarmVolume(\'' + role + '\',this.value)" /><span>🔊</span><span id="alarm-vol-badge-' + role.toLowerCase() + '" class="alarm-vol-badge">' + pct + '%</span></div><div class="alarm-actions"><button type="button" class="btn-sm btn-sm-blue" onclick="playTestAlarm(\'' + role + '\')">Tes Suara</button></div></div>';
       }
 
-      /* Render UI */
+      /* Render Dasar */
       function applySettingsToUI() {
         var st = state.settings;
         document.getElementById("header-app-name").textContent = st.appName;
@@ -1204,9 +1195,10 @@
         }).join("");
       }
       function renderPromos() {
-        document.getElementById("promo-track").innerHTML = state.promos.map(function (p) {
+        var activePromos = state.promos.filter(function (p) { return p.active !== false; });
+        document.getElementById("promo-track").innerHTML = activePromos.map(function (p) {
           var imgHtml = p.imageUrl ? '<img class="promo-card-img" src="' + escapeHtml(p.imageUrl) + '" alt="' + escapeHtml(p.title) + '" /><div class="promo-card-overlay"></div>' : '';
-          return '<div class="promo-card ' + escapeHtml(p.theme || "") + '">' + imgHtml + '<div class="promo-card-content"><span class="promo-badge">' + escapeHtml(p.badge) + '</span><div class="promo-title">' + escapeHtml(p.title) + '</div><div class="promo-desc">' + escapeHtml(p.desc) + '</div></div></div>';
+          return '<div class="promo-card ' + escapeHtml(p.theme || "") + '">' + imgHtml + '<div class="promo-card-content"><span class="promo-badge">' + escapeHtml(p.badge || "PROMO") + '</span><div class="promo-title">' + escapeHtml(p.title) + '</div><div class="promo-desc">' + escapeHtml(p.desc) + '</div></div></div>';
         }).join("");
       }
 
@@ -1225,6 +1217,7 @@
         var tabs = '<div class="settings-subtabs">' + SETTINGS_SUBTABS.map(function (s) {
           return '<button type="button" class="subtab-pill' + (sub === s.id ? " active" : "") + '" onclick="switchSettingsSubTab(\'' + s.id + '\')">' + s.label + '</button>';
         }).join("") + '</div>';
+
         if (sub === "tarif") {
           return tabs + '<div class="field-grid-2">' +
             '<div class="field-group"><label class="form-label">Tarif Dasar (Rp)</label><input id="set-tarif-dasar" type="number" class="form-input" value="' + st.tarifDasar + '" /></div>' +
@@ -1241,23 +1234,22 @@
           return tabs + '<div class="list-stack"><div class="field-group"><label class="form-label">Nama Aplikasi</label><input id="set-app-name" type="text" class="form-input" value="' + escapeHtml(st.appName) + '" /></div><div class="upload-box"><label class="upload-label">Upload Logo</label><input type="file" accept="image/*" onchange="handleLogoPhotoSelect(event)" /></div><button type="button" class="btn-primary" onclick="saveLogoSettings()">Simpan Logo Aplikasi</button></div>';
         }
         if (sub === "callcenter") {
-          var ccs = getActiveCallCenters(true);
+          var ccs = st.callCenters || [];
           var ccHtml = ccs.map(function (cc) {
             return '<div class="item-card-col">' +
-              '<div class="portal-row"><div class="item-info"><div class="item-name">' + escapeHtml(cc.label || "Call Center") + ' • ' + escapeHtml(cc.phone) + '</div><div class="item-meta">' + escapeHtml(cc.note || st.callCenterNote || "") + '</div></div><span class="' + (cc.active !== false ? "badge-emerald" : "badge-slate") + '">' + (cc.active !== false ? "Aktif" : "Off") + '</span></div>' +
+              '<div class="portal-row"><div class="item-info"><div class="item-name">' + escapeHtml(cc.label) + ' • ' + escapeHtml(cc.phone) + '</div><div class="item-meta">' + escapeHtml(cc.note || st.callCenterNote || "") + '</div></div><span class="' + (cc.active !== false ? "badge-emerald" : "badge-slate") + '">' + (cc.active !== false ? "Aktif" : "Off") + '</span></div>' +
               '<div class="item-actions"><button type="button" class="btn-sm btn-sm-blue" onclick="openCallCenterModal(\'' + escapeHtml(cc.id) + '\')">Edit</button><button type="button" class="btn-sm btn-act-light" onclick="toggleCallCenterActive(\'' + escapeHtml(cc.id) + '\')">' + (cc.active !== false ? "Off" : "Aktifkan") + '</button><button type="button" class="btn-sm btn-sm-danger" onclick="deleteCallCenter(\'' + escapeHtml(cc.id) + '\')">Hapus</button></div>' +
             '</div>';
           }).join("");
           return tabs + '<div class="list-stack"><div class="portal-row"><div class="portal-title">Daftar Nomor Call Center</div><button type="button" class="btn-inline" onclick="openCallCenterModal(\'\')">+ Tambah Nomor</button></div>' + ccHtml +
-            '<div class="field-group" style="margin-top:6px;"><label class="form-label">Catatan Jam Layanan</label><input id="set-cc-note" type="text" class="form-input" value="' + escapeHtml(st.callCenterNote || "") + '" /></div>' +
-            '<div class="field-group"><label class="form-label">Alamat Pos / Wilayah</label><input id="set-address" type="text" class="form-input" value="' + escapeHtml(st.address) + '" /></div>' +
-            '<button type="button" class="btn-primary" onclick="saveCallCenterSettings()">Simpan Catatan &amp; Alamat</button></div>';
+            '<div class="field-group" style="margin-top:6px;"><label class="form-label">Alamat Pos / Wilayah</label><input id="set-address" type="text" class="form-input" value="' + escapeHtml(st.address) + '" /></div>' +
+            '<button type="button" class="btn-primary" onclick="saveAddressSettings()">Simpan Alamat</button></div>';
         }
         if (sub === "rekening") {
-          var pays = getPaymentAccounts(true);
+          var pays = st.paymentAccounts || [];
           var payHtml = pays.map(function (p) {
             return '<div class="item-card-col">' +
-              '<div class="portal-row"><div class="item-info"><div class="item-name">' + escapeHtml(p.provider) + ' • ' + escapeHtml(p.number) + '</div><div class="item-meta">Atas nama: ' + escapeHtml(p.holder) + '</div></div><span class="' + (p.active !== false ? "badge-emerald" : "badge-slate") + '">' + (p.active !== false ? "Aktif" : "Off") + '</span></div>' +
+              '<div class="portal-row"><div class="item-info"><div class="item-name">' + escapeHtml(p.provider) + ' • ' + escapeHtml(p.number) + '</div><div class="item-meta">A.n. ' + escapeHtml(p.holder) + '</div></div><span class="' + (p.active !== false ? "badge-emerald" : "badge-slate") + '">' + (p.active !== false ? "Aktif" : "Off") + '</span></div>' +
               '<div class="item-actions"><button type="button" class="btn-sm btn-sm-blue" onclick="openPaymentAccountModal(\'' + escapeHtml(p.id) + '\')">Edit</button><button type="button" class="btn-sm btn-act-light" onclick="togglePaymentAccountActive(\'' + escapeHtml(p.id) + '\')">' + (p.active !== false ? "Off" : "Aktifkan") + '</button><button type="button" class="btn-sm btn-sm-danger" onclick="deletePaymentAccount(\'' + escapeHtml(p.id) + '\')">Hapus</button></div>' +
             '</div>';
           }).join("");
@@ -1265,52 +1257,50 @@
         }
         if (sub === "promo") {
           var promoCards = state.promos.map(function (p) {
-            return '<div class="item-card"><img class="pod-img" src="' + (p.imageUrl || PLACEHOLDER_POD_SVG) + '" alt="Promo" /><div class="item-info"><div class="item-name">' + escapeHtml(p.title) + '</div><div class="item-meta">' + escapeHtml(p.desc) + '</div></div><button type="button" class="btn-sm btn-sm-danger" onclick="deletePromoItem(\'' + escapeHtml(p.id) + '\')">Hapus</button></div>';
+            return '<div class="item-card-col"><div class="portal-row"><img class="pod-img" src="' + (p.imageUrl || PLACEHOLDER_POD_SVG) + '" alt="Promo" /><div class="item-info"><div class="item-name">' + escapeHtml(p.title) + '</div><div class="item-meta">' + escapeHtml(p.desc) + '</div></div><span class="' + (p.active !== false ? "badge-emerald" : "badge-slate") + '">' + (p.active !== false ? "Aktif" : "Off") + '</span></div>' +
+              '<div class="item-actions"><button type="button" class="btn-sm btn-sm-blue" onclick="editPromoItem(\'' + escapeHtml(p.id) + '\')">Edit</button><button type="button" class="btn-sm btn-act-light" onclick="togglePromoActive(\'' + escapeHtml(p.id) + '\')">' + (p.active !== false ? "Off" : "Aktifkan") + '</button><button type="button" class="btn-sm btn-sm-danger" onclick="deletePromoItem(\'' + escapeHtml(p.id) + '\')">Hapus</button></div></div>';
           }).join("");
           return tabs + '<div class="list-stack">' +
             '<input id="quick-promo-title" type="text" class="form-input" placeholder="Judul promo baru" />' +
             '<input id="quick-promo-desc" type="text" class="form-input" placeholder="Deskripsi promo" />' +
-            '<div class="upload-box"><label class="upload-label">Upload Gambar Promo Warga</label><input type="file" accept="image/*" onchange="handlePromoPhotoSelect(event)" />' +
-            (pendingPromoPhoto ? '<img id="promo-preview-img" class="preview-img" src="' + pendingPromoPhoto + '" alt="Preview Promo" />' : '') +
-            '</div>' +
-            '<button type="button" class="btn-primary" onclick="saveQuickPromo()">Tambah Promo</button>' +
-            '<div class="section-subtitle"><span>Daftar Promo Aktif (' + state.promos.length + ')</span></div>' +
-            promoCards +
-          '</div>';
+            '<div class="upload-box"><label class="upload-label">Upload Gambar Promo (kompres maks 900px, JPEG 0.78)</label><input type="file" accept="image/*" onchange="handlePromoPhotoSelect(event)" />' +
+            (pendingPromoPhoto ? '<img class="preview-img" src="' + pendingPromoPhoto + '" alt="Preview Promo" />' : '') + '</div>' +
+            '<button type="button" class="btn-primary" onclick="saveQuickPromo()">' + (editingPromoId ? "Simpan Perubahan Promo" : "Tambah Promo") + '</button>' +
+            '<div class="section-subtitle"><span>Daftar Promo (' + state.promos.length + ')</span></div>' + promoCards + '</div>';
         }
-        if (sub === "sesi") {
-          var now = Date.now();
-          pruneExpiredSessions(now);
-          var maxAdm = Math.max(1, parseInt(draftAdminMaxSessions, 10) || 1);
-          var savedMax = Math.max(1, parseInt(st.adminMaxSessions, 10) || 1);
-          var admSessions = getActiveAdminSessions(now);
-          var allActiveKeys = Object.keys(state.activeSessions || {});
-          var admListHtml = admSessions.length ? admSessions.map(function (s) {
-            var isMe = s.deviceId === CURRENT_DEVICE_ID;
-            return '<div class="item-card"><div class="item-info"><div class="item-name">' + escapeHtml(s.deviceId) + (isMe ? ' <span class="badge-emerald">Device Ini</span>' : '') + '</div><div class="item-meta">Lease 5 detik aktif</div></div>' + (!isMe ? '<button type="button" class="btn-sm btn-sm-danger" onclick="forceKickAdminSession(\'' + escapeHtml(s.sessionId) + '\')">Lepas</button>' : '') + '</div>';
-          }).join("") : '<div class="portal-desc">Belum ada sesi Admin Master tercatat.</div>';
-          return tabs + '<div class="list-stack">' +
-            '<div class="field-group"><label class="form-label">Batasan Login Admin Master (Mulai dari 1)</label>' +
-            '<div class="chip-row">' +
-              [1, 2, 3, 5, 10].map(function (n) {
-                return '<button type="button" class="chip-btn' + (maxAdm === n ? " active" : "") + '" onclick="selectDraftAdminMaxSessions(' + n + ')">' + n + ' Login</button>';
+        if (sub === "pin") {
+          return tabs + '<div class="list-stack"><input id="master-recovery-pin" type="password" maxlength="6" class="form-input pin-input" placeholder="PIN Lama / Utama" /><input id="new-admin-pin" type="password" maxlength="6" class="form-input pin-input" placeholder="PIN Baru (6 Digit)" /><button type="button" class="btn-dark" onclick="saveNewAdminPin()">Simpan PIN Admin Baru</button></div>';
+        }
+        var now = Date.now();
+        pruneExpiredSessions(now);
+        var maxAdm = Math.max(1, parseInt(draftAdminMaxSessions, 10) || 1);
+        var savedMax = Math.max(1, parseInt(st.adminMaxSessions, 10) || 1);
+        var admSessions = getActiveAdminSessions(now);
+        var totalKeys = Object.keys(state.activeSessions || {}).length;
+        var admListHtml = admSessions.length ? admSessions.map(function (s) {
+          var isMe = s.deviceId === CURRENT_DEVICE_ID;
+          return '<div class="item-card"><div class="item-info"><div class="item-name">' + escapeHtml(s.deviceId) + (isMe ? ' <span class="badge-emerald">Device Ini</span>' : '') + '</div><div class="item-meta">Lease 5 detik aktif</div></div>' + (!isMe ? '<button type="button" class="btn-sm btn-sm-danger" onclick="forceKickAdminSession(\'' + escapeHtml(s.sessionId) + '\')">Lepas</button>' : '') + '</div>';
+        }).join("") : '<div class="portal-desc">Belum ada sesi Admin Master tercatat.</div>';
+        return tabs + '<div class="list-stack">' +
+          '<div class="field-group"><label class="form-label">Batasan Login Admin Master (Mulai dari 1)</label>' +
+          '<div class="chip-row">' +
+            [1, 2, 3, 5, 10].map(function (n) {
+              return '<button type="button" class="chip-btn' + (maxAdm === n ? " active" : "") + '" onclick="selectDraftAdminMaxSessions(' + n + ')">' + n + ' Login</button>';
+            }).join("") +
+          '</div>' +
+          '<div class="filter-row" style="margin-top:6px;">' +
+            '<select id="set-admin-max-sessions-select" class="form-input" onchange="selectDraftAdminMaxSessions(this.value)">' +
+              [1, 2, 3, 4, 5, 6, 8, 10].map(function (n) {
+                return '<option value="' + n + '"' + (maxAdm === n ? " selected" : "") + '>' + n + ' Login Admin Master</option>';
               }).join("") +
-            '</div>' +
-            '<div class="filter-row" style="margin-top:6px;">' +
-              '<select id="set-admin-max-sessions-select" class="form-input" onchange="selectDraftAdminMaxSessions(this.value)">' +
-                [1, 2, 3, 4, 5, 6, 8, 10].map(function (n) {
-                  return '<option value="' + n + '"' + (maxAdm === n ? " selected" : "") + '>' + n + ' Login Admin Master</option>';
-                }).join("") +
-              '</select>' +
-              '<input id="set-admin-max-sessions" type="number" min="1" max="50" class="form-input" style="max-width:96px;" value="' + maxAdm + '" oninput="selectDraftAdminMaxSessions(this.value)" />' +
-            '</div></div>' +
-            '<div class="item-meta">• Tersimpan di Cloud: <strong>' + savedMax + ' login</strong> • Draft: <strong>' + maxAdm + ' login</strong><br>• Non-Admin (Customer/Driver/Merchant/Sales): <strong>1 device</strong> (lease TTL <strong>5 detik</strong>).</div>' +
-            '<button type="button" class="btn-primary" onclick="saveAdminSessionLimit()">Simpan Batas Login</button>' +
-            '<div class="section-subtitle"><span>Sesi Admin Master Aktif (' + admSessions.length + '/' + savedMax + ')</span><span class="badge-blue">Total Sesi: ' + allActiveKeys.length + '</span></div>' +
-            admListHtml +
-          '</div>';
-        }
-        return tabs + '<div class="list-stack"><input id="master-recovery-pin" type="password" maxlength="6" class="form-input pin-input" placeholder="PIN Utama" /><input id="new-admin-pin" type="password" maxlength="6" class="form-input pin-input" placeholder="PIN Baru (6 Digit)" /><button type="button" class="btn-dark" onclick="saveNewAdminPin()">Simpan PIN Baru</button></div>';
+            '</select>' +
+            '<input id="set-admin-max-sessions" type="number" min="1" max="50" class="form-input" style="max-width:96px;" value="' + maxAdm + '" oninput="selectDraftAdminMaxSessions(this.value)" />' +
+          '</div></div>' +
+          '<div class="item-meta">• Tersimpan: <strong>' + savedMax + ' login</strong> • Draft: <strong>' + maxAdm + ' login</strong><br>• Non-Admin: <strong>1 device</strong> (lease TTL <strong>5 detik</strong>).</div>' +
+          '<button type="button" class="btn-primary" onclick="saveAdminSessionLimit()">Simpan Batas Login</button>' +
+          '<div class="section-subtitle"><span id="admin-active-sessions-count">Sesi Admin Master Aktif (' + admSessions.length + '/' + savedMax + ')</span><span id="admin-total-sessions-badge" class="badge-blue">Total Sesi: ' + totalKeys + '</span></div>' +
+          '<div id="admin-active-sessions-list" class="list-stack">' + admListHtml + '</div>' +
+        '</div>';
       }
 
       function renderAdminPanelContent() {
@@ -1319,7 +1309,8 @@
           var drv = 0, mrc = 0, saldoCust = 0;
           state.users.forEach(function (u) {
             var r = String(u.role || "").toLowerCase();
-            if (r === "driver") drv++; if (r === "merchant") mrc++;
+            if (r === "driver") drv++;
+            if (r === "merchant") mrc++;
             if (r === "customer" || r === "warga") saldoCust += Number(u.saldo || 0);
           });
           var act = 0, done = 0, cancel = 0;
@@ -1327,6 +1318,8 @@
             if (o.status === "Selesai") done++; else if (o.status === "Batal") cancel++; else act++;
           });
           var ratio = state.orders.length ? Math.round((done / state.orders.length) * 100) : 0;
+          var approvedTopup = state.topupRequests.filter(function (t) { return t.status === "Disetujui" || t.status === "Selesai / Cair"; }).length;
+          var topupPct = state.topupRequests.length ? Math.round((approvedTopup / state.topupRequests.length) * 100) : 0;
           var rev = Number(state.appRevenue || 0);
           return '<div class="summary-grid-2x2">' +
             '<div class="summary-card green"><div class="summary-label">TOTAL PENGGUNA</div><div class="summary-val">' + state.users.length + '</div><div class="summary-sub">Driver: ' + drv + ' • Merchant: ' + mrc + '</div></div>' +
@@ -1334,8 +1327,11 @@
             '<div class="summary-card amber"><div class="summary-label">PENDAPATAN APLIKASI</div><div class="summary-val">' + formatRp(rev) + '</div><div class="summary-sub">Komisi Sales 15%: ' + formatRp(Math.round(rev * 0.15)) + '</div></div>' +
             '<div class="summary-card purple"><div class="summary-label">SALDO CUSTOMER</div><div class="summary-val">' + formatRp(saldoCust) + '</div><div class="summary-sub">POD Lengkap: ' + state.pods.filter(function (p) { return p.status === "Terverifikasi"; }).length + '</div></div>' +
           '</div>' +
-          '<div class="perf-card"><div class="perf-title">Grafik Ringkas Performa</div><div class="perf-row"><span>Rasio Order Selesai</span><strong>' + ratio + '%</strong></div><div class="progress-track"><div class="progress-fill" style="width:' + ratio + '%;"></div></div></div>' +
-          '<div class="admin-action-row"><button type="button" class="btn-act-dark" onclick="rotateUserPins()">Rotasi PIN</button><button type="button" class="btn-act-blue" onclick="seedStressTestData()">Uji &gt;100 Data</button><button type="button" class="btn-act-light" onclick="resetDefaultData()">Bersihkan</button></div>';
+          '<div class="perf-card"><div class="perf-title">Grafik Ringkas Performa</div>' +
+            '<div class="perf-row"><span>Rasio Order Selesai</span><strong>' + ratio + '%</strong></div><div class="progress-track"><div class="progress-fill" style="width:' + ratio + '%;"></div></div>' +
+            '<div class="perf-row"><span>Top Up Terverifikasi</span><strong>' + approvedTopup + '/' + state.topupRequests.length + '</strong></div><div class="progress-track"><div class="progress-fill" style="width:' + topupPct + '%;background:#2563eb;"></div></div>' +
+          '</div>' +
+          '<div class="admin-action-row"><button type="button" class="btn-act-dark" onclick="rotateUserPins()">🔄 Rotasi PIN</button><button type="button" class="btn-act-blue" onclick="seedStressTestData()">Uji &gt;100 Data</button><button type="button" class="btn-act-light" onclick="resetDefaultData()">Bersihkan</button></div>';
         }
         if (tab === "keuangan") {
           var subFin = state.activeFinanceSubTab || "merchant_payout";
@@ -1353,8 +1349,8 @@
             var label = it.name || it.driverName || it.userName || it.user || it.id;
             var amt = it.amount || it.commissionAmount || 0;
             var st = it.status || "Menunggu";
-            var done = st === "Disetujui" || st === "Selesai / Cair" || st === "paid" || st === "approved";
-            return '<div class="item-card-col"><div class="portal-row"><div class="item-info"><div class="item-name">#' + escapeHtml(it.id) + ' • ' + escapeHtml(label) + '</div><div class="item-meta">' + formatRp(amt) + '</div></div><span class="' + (done ? "badge-emerald" : "badge-amber") + '">' + escapeHtml(st) + '</span></div>' + (!done ? '<div class="item-actions"><button type="button" class="btn-sm btn-sm-emerald" onclick="processFinanceItem(\'' + subFin + '\',\'' + escapeHtml(it.id) + '\',\'Selesai / Cair\')">Setujui</button><button type="button" class="btn-sm btn-sm-danger" onclick="processFinanceItem(\'' + subFin + '\',\'' + escapeHtml(it.id) + '\',\'Ditolak\')">Tolak</button></div>' : '') + '</div>';
+            var done = st === "Disetujui" || st === "Selesai / Cair" || st === "Lunas";
+            return '<div class="item-card-col"><div class="portal-row"><div class="item-info"><div class="item-name">#' + escapeHtml(it.id) + ' • ' + escapeHtml(label) + '</div><div class="item-meta">' + formatRp(amt) + (it.time ? ' • ' + escapeHtml(it.time) : '') + '</div></div><span class="' + (done ? "badge-emerald" : "badge-amber") + '">' + escapeHtml(st) + '</span></div>' + (!done ? '<div class="item-actions"><button type="button" class="btn-sm btn-sm-emerald" onclick="processFinanceItem(\'' + subFin + '\',\'' + escapeHtml(it.id) + '\',\'Selesai / Cair\')">Setujui</button><button type="button" class="btn-sm btn-sm-danger" onclick="processFinanceItem(\'' + subFin + '\',\'' + escapeHtml(it.id) + '\',\'Ditolak\')">Tolak</button></div>' : '') + '</div>';
           }).join("");
           return subTabs +
             '<div class="filter-row"><input type="text" class="filter-input" value="' + escapeHtml(financeSearchQuery) + '" oninput="setFinanceSearch(this.value)" placeholder="Cari nama, ID, status..." /><select class="filter-select" onchange="setFinancePerPage(this.value)">' + HISTORY_PAGE_OPTIONS.map(function (o) { return '<option value="' + o + '"' + (financePerPage === o ? " selected" : "") + '>' + o + ' / hal</option>'; }).join("") + '</select></div>' +
@@ -1381,24 +1377,29 @@
             return '<div class="acc-card"><div class="acc-card-top"><div class="acc-avatar">' + escapeHtml(u.name.slice(0, 2).toUpperCase()) + '</div><div class="item-info"><div class="item-name">' + escapeHtml(u.name) + '<span class="acc-role-badge ' + rl + '">' + escapeHtml(rl) + '</span></div><div class="item-meta">' + escapeHtml(u.phone) + ' • <span class="' + (u.active ? "acc-status-active" : "acc-status-inactive") + '">' + (u.active ? "ACTIVE" : "NONAKTIF") + '</span></div></div><button type="button" class="btn-sm btn-sm-blue" onclick="openAccountDetailModal(\'' + escapeHtml(u.id) + '\')">Detail</button></div><div class="acc-card-bottom"><div class="acc-pin-group"><span class="acc-pin-label">PIN:</span><span class="acc-pin-box">' + (shown ? escapeHtml(u.pin) : "••••••") + '</span><button type="button" class="acc-eye-btn" onclick="toggleSinglePin(\'' + escapeHtml(u.id) + '\')">' + (shown ? "🙈" : "👁️") + '</button></div><div class="acc-actions-right"><button type="button" class="btn-sm ' + (u.active ? "btn-act-light" : "btn-sm-emerald") + '" onclick="toggleAccountStatus(\'' + escapeHtml(u.id) + '\')">' + (u.active ? "Off" : "Aktif") + '</button><button type="button" class="btn-sm btn-sm-dark" onclick="openResetPinModal(\'' + escapeHtml(u.id) + '\')">Reset / Ubah PIN</button></div></div></div>';
           }).join("");
           return '<div class="role-summary-grid-4"><div class="role-stat-card customer"><div class="role-stat-num">' + cCust + '</div><div class="role-stat-label">Customer</div></div><div class="role-stat-card merchant"><div class="role-stat-num">' + cMrc + '</div><div class="role-stat-label">Merchant</div></div><div class="role-stat-card driver"><div class="role-stat-num">' + cDrv + '</div><div class="role-stat-label">Driver</div></div><div class="role-stat-card sales"><div class="role-stat-num">' + cSls + '</div><div class="role-stat-label">Sales</div></div></div>' +
-            '<div class="acc-search-row"><input type="text" class="filter-input" value="' + escapeHtml(accountSearchQuery) + '" oninput="setAccountSearch(this.value)" placeholder="Cari nama, HP, ID..." /><button type="button" class="btn-show-all-pin" onclick="toggleShowAllPins()">' + (showAllPins ? "Sembunyikan" : "Semua PIN") + '</button></div>' +
+            '<div class="acc-search-row"><input type="text" class="filter-input" value="' + escapeHtml(accountSearchQuery) + '" oninput="setAccountSearch(this.value)" placeholder="Cari nama, HP, ID..." /><button type="button" class="btn-show-all-pin" onclick="toggleShowAllPins()">' + (showAllPins ? "Sembunyikan" : "Tampilkan Semua PIN") + '</button></div>' +
             '<div class="role-filter-pills">' + ["Semua", "Customer", "Merchant", "Driver", "Sales"].map(function (r) { return '<button type="button" class="role-pill-btn' + (accountRoleFilter === r ? " active" : "") + '" onclick="setAccountRoleFilter(\'' + r + '\')">' + r + '</button>'; }).join("") + '</div>' +
             '<div class="list-stack">' + cards + '</div>' +
             '<div class="pagination-bar"><button type="button" class="page-btn" onclick="changeAccountPage(-1)"' + (accountCurrentPage <= 1 ? " disabled" : "") + '>‹ Prev</button><span class="page-info">Hal ' + accountCurrentPage + '/' + pages + '</span><button type="button" class="page-btn" onclick="changeAccountPage(1)"' + (accountCurrentPage >= pages ? " disabled" : "") + '>Next ›</button></div>';
         }
         if (tab === "pesanan") {
-          return '<div class="list-stack">' + state.orders.filter(function (o) { return orderStatusFilter === "Semua" || o.status === orderStatusFilter; }).slice(0, 15).map(function (o) {
-            return '<div class="item-card-col"><div class="portal-row"><div class="item-info"><div class="item-name">#' + escapeHtml(o.id) + ' • ' + escapeHtml(o.serviceName) + '</div><div class="item-meta">' + escapeHtml(o.route) + ' • ' + formatRp(o.price) + '</div></div><span class="badge-emerald">' + escapeHtml(o.status) + '</span></div><div class="item-actions"><button type="button" class="btn-sm btn-sm-blue" onclick="updateOrderStatus(\'' + escapeHtml(o.id) + '\',\'Diproses\')">Diproses</button><button type="button" class="btn-sm btn-sm-emerald" onclick="updateOrderStatus(\'' + escapeHtml(o.id) + '\',\'Selesai\')">Selesai</button><button type="button" class="btn-sm btn-sm-danger" onclick="updateOrderStatus(\'' + escapeHtml(o.id) + '\',\'Batal\')">Batal</button></div></div>';
-          }).join("") + '</div>';
+          var filterHtml = '<div class="filter-row"><select class="form-input" onchange="setOrderStatusFilter(this.value)">' +
+            ["Semua", "Pending", "Diproses", "Selesai", "Batal"].map(function (s) {
+              return '<option value="' + s + '"' + (orderStatusFilter === s ? " selected" : "") + '>' + (s === "Semua" ? "Semua Status Pesanan" : s) + '</option>';
+            }).join("") + '</select></div>';
+          var ordHtml = state.orders.filter(function (o) { return orderStatusFilter === "Semua" || o.status === orderStatusFilter; }).slice(0, 20).map(function (o) {
+            return '<div class="item-card-col"><div class="portal-row"><div class="item-info"><div class="item-name">#' + escapeHtml(o.id) + ' • ' + escapeHtml(o.serviceName) + '</div><div class="item-meta">' + escapeHtml(o.route) + ' • ' + formatRp(o.price) + ' • ' + escapeHtml(o.payMethod || "Tunai/COD") + '</div></div><span class="badge-emerald">' + escapeHtml(o.status) + '</span></div><div class="item-actions"><button type="button" class="btn-sm btn-sm-blue" onclick="updateOrderStatus(\'' + escapeHtml(o.id) + '\',\'Diproses\')">Diproses</button><button type="button" class="btn-sm btn-sm-emerald" onclick="updateOrderStatus(\'' + escapeHtml(o.id) + '\',\'Selesai\')">Selesai</button><button type="button" class="btn-sm btn-sm-danger" onclick="updateOrderStatus(\'' + escapeHtml(o.id) + '\',\'Batal\')">Batal</button></div></div>';
+          }).join("");
+          return filterHtml + '<div class="list-stack">' + (ordHtml || '<div class="portal-desc">Tidak ada pesanan.</div>') + '</div>';
         }
         if (tab === "sales") {
-          return '<div class="list-stack">' + state.salesAgents.map(function (a) {
-            return '<div class="item-card-col"><div class="portal-row"><div class="item-info"><div class="item-name">' + escapeHtml(a.name) + '</div><div class="item-meta">' + a.merchants + ' Merchant • ' + a.drivers + ' Driver • Bonus ' + formatRp(a.bonus) + '</div></div><span class="badge-emerald">' + (a.verified ? "Terverifikasi" : "Menunggu") + '</span></div></div>';
+          return '<button type="button" class="btn-primary" style="margin-top:10px;" onclick="openAddSalesModal()">+ Tambah Agen Sales</button><div class="list-stack">' + state.salesAgents.map(function (a) {
+            return '<div class="item-card-col"><div class="portal-row"><div class="item-info"><div class="item-name">' + escapeHtml(a.name) + '</div><div class="item-meta">' + escapeHtml(a.phone) + ' • ' + a.merchants + ' Merchant • ' + a.drivers + ' Driver</div><div class="item-meta" style="color:#0D8A4E;font-weight:700;">Bonus: ' + formatRp(a.bonus) + '</div></div><span class="badge-emerald">' + (a.verified ? "Terverifikasi" : "Menunggu") + '</span></div><div class="item-actions"><button type="button" class="btn-sm btn-sm-blue" onclick="addSalesAcquisition(\'' + escapeHtml(a.id) + '\')">+1 Akuisisi</button></div></div>';
           }).join("") + '</div>';
         }
         if (tab === "pod") {
           return '<div class="list-stack">' + state.pods.map(function (p) {
-            return '<div class="item-card"><img class="pod-img" src="' + (p.photoUrl || PLACEHOLDER_POD_SVG) + '" alt="POD" /><div class="item-info"><div class="item-name">Order #' + escapeHtml(p.orderId) + '</div><div class="item-meta">' + escapeHtml(p.driver) + ' • ' + escapeHtml(p.time) + '</div></div><span class="badge-emerald">' + escapeHtml(p.status) + '</span></div>';
+            return '<div class="item-card"><img class="pod-img" src="' + (p.photoUrl || PLACEHOLDER_POD_SVG) + '" alt="POD" /><div class="item-info"><div class="item-name">Order #' + escapeHtml(p.orderId) + '</div><div class="item-meta">Driver: ' + escapeHtml(p.driver) + ' • ' + escapeHtml(p.time) + '</div><span class="badge-emerald" style="margin-top:4px;">' + escapeHtml(p.status) + '</span></div></div>';
           }).join("") + '</div>';
         }
         if (tab === "pengaturan") return renderSettingsContent();
@@ -1437,11 +1438,11 @@
           return;
         }
         var tabs = '<div class="admin-tabs-wrap">' +
-          '<button type="button" class="scroll-arrow" style="width:26px;height:26px;" onclick="scrollAdminTabs(-180)" aria-label="Geser Tab Kiri">‹</button>' +
+          '<button type="button" class="scroll-arrow" style="width:26px;height:26px;" onclick="scrollAdminTabs(-160)" aria-label="Geser Tab Kiri">‹</button>' +
           '<div id="adminTabStrip" class="admin-tabs-bar" onscroll="handleAdminTabScroll()">' +
             ADMIN_TABS.map(function (t) { return '<button type="button" class="admin-tab-pill' + (adminActiveTab === t.id ? " active" : "") + '" onclick="switchAdminTab(\'' + t.id + '\')">' + t.label + '</button>'; }).join("") +
           '</div>' +
-          '<button type="button" class="scroll-arrow" style="width:26px;height:26px;" onclick="scrollAdminTabs(180)" aria-label="Geser Tab Kanan">›</button>' +
+          '<button type="button" class="scroll-arrow" style="width:26px;height:26px;" onclick="scrollAdminTabs(160)" aria-label="Geser Tab Kanan">›</button>' +
         '</div>';
         c.innerHTML = '<section class="card"><div class="portal-row"><div><span class="badge-emerald">ADMIN MASTER AKTIF</span><div class="portal-title">Panel Admin Master</div></div><button type="button" class="btn-logout-pill" onclick="logoutAdmin()">KELUAR</button></div>' + tabs + renderAdminPanelContent() + '</section>';
         var strip = document.getElementById("adminTabStrip");
@@ -1465,29 +1466,27 @@
         if (tab === "aktivitas") {
           c.innerHTML = '<section class="card"><div class="portal-title">Aktivitas Pesanan</div><div class="list-stack">' + state.orders.map(function (o) { return '<div class="item-card"><div class="item-info"><div class="item-name">#' + escapeHtml(o.id) + ' • ' + escapeHtml(o.serviceName) + '</div><div class="item-meta">' + escapeHtml(o.route) + '</div></div><span class="badge-emerald">' + escapeHtml(o.status) + '</span></div>'; }).join("") + '</div></section>';
         } else if (tab === "chat") {
-          var ccs = getActiveCallCenters(false);
-          var ccCards = ccs.map(function (cc) {
+          var ccCards = (state.settings.callCenters || []).filter(function (cc) { return cc.active !== false; }).map(function (cc) {
             var digits = String(cc.phone || "").replace(/\D/g, "");
-            return '<div class="item-card"><div class="item-info"><div class="item-name">' + escapeHtml(cc.label || "Call Center") + ' • ' + escapeHtml(cc.phone) + '</div><div class="item-meta">' + escapeHtml(cc.note || state.settings.callCenterNote || "") + '</div></div><a class="btn-sm btn-sm-emerald" href="https://wa.me/' + digits + '" target="_blank" rel="noopener">Chat WA</a></div>';
+            return '<div class="item-card"><div class="item-info"><div class="item-name">' + escapeHtml(cc.label) + ' • ' + escapeHtml(cc.phone) + '</div><div class="item-meta">' + escapeHtml(cc.note || "") + '</div></div><a class="btn-sm btn-sm-emerald" href="https://wa.me/' + digits + '" target="_blank" rel="noopener">Chat WA</a></div>';
           }).join("");
-          c.innerHTML = '<section class="card"><div class="portal-title">Chat &amp; Call Center</div><div class="list-stack">' + (ccCards || '<div class="portal-desc">WA: ' + escapeHtml(state.settings.whatsapp) + '</div>') + '</div></section>';
+          c.innerHTML = '<section class="card"><div class="portal-title">Chat &amp; Call Center</div><div class="list-stack">' + (ccCards || '<div class="portal-desc">Belum ada Call Center aktif.</div>') + '</div></section>';
         } else if (tab === "keuangan") {
           var cu = findUserById(state.currentUserId);
-          var pays = getPaymentAccounts(false);
-          var payCards = pays.map(function (p) {
+          var payCards = (state.settings.paymentAccounts || []).filter(function (p) { return p.active !== false; }).map(function (p) {
             return '<div class="item-card"><div class="item-info"><div class="item-name">' + escapeHtml(p.provider) + ' • ' + escapeHtml(p.number) + '</div><div class="item-meta">A.n. ' + escapeHtml(p.holder) + '</div></div><span class="badge-emerald">Aktif</span></div>';
           }).join("");
           c.innerHTML = '<section class="card"><div class="portal-title">Keuangan</div><div class="portal-desc">Saldo: ' + formatRp(cu ? cu.saldo : 0) + '</div><div class="section-subtitle">Rekening &amp; GoPay Resmi</div><div class="list-stack">' + (payCards || '<div class="portal-desc">Belum ada rekening aktif.</div>') + '</div></section>';
         } else {
           var cu2 = findUserById(state.currentUserId);
-          c.innerHTML = '<section class="card"><div class="portal-title">' + (cu2 ? escapeHtml(cu2.name) : "Akun Warga +62") + '</div><div style="margin-top:10px;"><button type="button" class="btn-primary" onclick="' + (cu2 ? "logoutPortalRole('Customer')" : "openRoleAuthModal('Customer','login')") + '">' + (cu2 ? "Keluar" : "Masuk / Daftar") + '</button></div></section>';
+          c.innerHTML = '<section class="card"><div class="portal-title">' + (cu2 ? escapeHtml(cu2.name) : "Akun Warga 62") + '</div><div style="margin-top:10px;"><button type="button" class="btn-primary" onclick="' + (cu2 ? "logoutPortalRole('Customer')" : "openRoleAuthModal('Customer','login')") + '">' + (cu2 ? "Keluar" : "Masuk / Daftar") + '</button></div></section>';
         }
       }
       function switchAdminTab(t) {
-        adminActiveTab = t;
-        state.activeAdminTab = t;
         var strip = document.getElementById("adminTabStrip");
         if (strip) adminTabScrollLeft = strip.scrollLeft;
+        adminActiveTab = t;
+        state.activeAdminTab = t;
         saveLocalOnly();
         renderPortal();
       }
@@ -1505,7 +1504,7 @@
         var sel = document.getElementById("set-admin-max-sessions-select");
         var inp = document.getElementById("set-admin-max-sessions");
         if (sel && String(sel.value) !== String(draftAdminMaxSessions)) {
-          sel.value = [1,2,3,4,5,6,8,10].indexOf(draftAdminMaxSessions) !== -1 ? String(draftAdminMaxSessions) : "1";
+          sel.value = [1, 2, 3, 4, 5, 6, 8, 10].indexOf(draftAdminMaxSessions) !== -1 ? String(draftAdminMaxSessions) : "1";
         }
         if (inp && document.activeElement !== inp) inp.value = String(draftAdminMaxSessions);
         document.querySelectorAll(".chip-btn").forEach(function (btn) {
@@ -1524,7 +1523,9 @@
       function changeAccountPage(d) { accountCurrentPage += d; renderPortal(); }
       function toggleShowAllPins() { showAllPins = !showAllPins; renderPortal(); }
       function toggleSinglePin(id) { visiblePinIds[id] = !visiblePinIds[id]; renderPortal(); }
+      function setOrderStatusFilter(s) { orderStatusFilter = s; renderPortal(); }
 
+      /* Admin Master Account & Settings Functions */
       function toggleAccountStatus(userId) {
         var u = findUserById(userId);
         if (!u) return;
@@ -1535,398 +1536,866 @@
             var sk = getSessionKey(rl, u.id);
             if (state.activeSessions && state.activeSessions[sk]) delete state.activeSessions[sk];
           });
-          if (state.currentUserId === u.id) state.currentUserId = "";
-          if (state.currentDriverId === u.id) state.currentDriverId = "";
-          if (state.currentMerchantId === u.id) state.currentMerchantId = "";
-          if (state.currentSalesId === u.id) state.currentSalesId = "";
+          flushShardToCloud("active_sessions");
         }
-        addLog("Status " + u.name + " -> " + (u.active ? "ACTIVE" : "NONAKTIF"));
-        flushShardToCloud("active_sessions");
-        flushShardToCloud("users_registry", function (ok) {
-          applySettingsToUI(); renderBalance(); renderPortal();
-          showToast(u.name + ": " + (u.active ? "ACTIVE" : "NONAKTIF") + (ok ? " • Cloud" : " • Lokal"), ok ? "success" : "warning");
+        addLog("Status akun " + u.name + " diubah menjadi " + (u.active ? "AKTIF" : "NONAKTIF") + ".");
+        flushShardToCloud("users_registry");
+        renderPortal();
+        showToast("Akun " + u.name + ": " + (u.active ? "AKTIF" : "NONAKTIF"), u.active ? "success" : "warning");
+      }
+
+      function openAccountDetailModal(userId) {
+        var u = findUserById(userId);
+        if (!u) return;
+        var roleLower = String(u.role || "").toLowerCase();
+        var extraHtml = "";
+        if (roleLower === "driver") {
+          extraHtml =
+            '<div class="item-card-col">' +
+              '<div class="item-name">Data Lengkap Driver</div>' +
+              '<div class="item-meta">Alamat Lengkap: ' + escapeHtml(u.fullAddress || "-") + '</div>' +
+              '<div class="grid-2">' +
+                '<div><div class="form-label" style="margin-bottom:4px;">Foto Wajah</div>' + (u.facePhoto ? '<img class="preview-img" src="' + escapeHtml(u.facePhoto) + '" alt="Foto Wajah Driver" />' : '<div class="item-meta">Belum diupload</div>') + '</div>' +
+                '<div><div class="form-label" style="margin-bottom:4px;">Foto Plat Motor</div>' + (u.platePhoto ? '<img class="preview-img" src="' + escapeHtml(u.platePhoto) + '" alt="Foto Plat Motor" />' : '<div class="item-meta">Belum diupload</div>') + '</div>' +
+              '</div>' +
+            '</div>';
+        } else if (roleLower === "sales") {
+          extraHtml =
+            '<div class="item-card-col">' +
+              '<div class="item-name">Data Lengkap Sales</div>' +
+              '<div class="item-meta">Alamat Jelas: ' + escapeHtml(u.fullAddress || "-") + '</div>' +
+              '<div><div class="form-label" style="margin-bottom:4px;">Foto Wajah</div>' + (u.facePhoto ? '<img class="preview-img" src="' + escapeHtml(u.facePhoto) + '" alt="Foto Wajah Sales" />' : '<div class="item-meta">Belum diupload</div>') + '</div>' +
+            '</div>';
+        } else if (roleLower === "merchant") {
+          extraHtml =
+            '<div class="item-card-col">' +
+              '<div class="item-name">Data Lengkap Merchant</div>' +
+              '<div class="item-meta">Alamat Toko Jelas: ' + escapeHtml(u.storeAddress || "-") + '</div>' +
+              '<div class="item-meta">Nomor Rekening / GoPay: <strong>' + escapeHtml(u.bankAccount || "-") + '</strong></div>' +
+            '</div>';
+        }
+        openModal("Detail Akun", '<div class="list-stack"><div class="item-card-col"><div class="item-name">' + escapeHtml(u.name) + '</div><div class="item-meta">ID: ' + escapeHtml(u.id) + ' • Role: ' + escapeHtml(u.role) + '</div><div class="item-meta">HP: ' + escapeHtml(u.phone) + '</div><div class="item-meta">Saldo: ' + formatRp(u.saldo || 0) + ' • Poin: ' + Number(u.poin || 0) + '</div><div class="item-meta">Status: <strong>' + (u.active ? "ACTIVE" : "NONAKTIF") + '</strong></div></div>' + extraHtml + '</div>');
+      }
+
+      function openResetPinModal(userId) {
+        var u = findUserById(userId);
+        if (!u) return;
+        openModal("Reset / Ubah PIN", '<div class="list-stack"><div class="portal-desc">Akun: <strong>' + escapeHtml(u.name) + '</strong> (' + escapeHtml(u.phone) + ')</div><input id="reset-pin-input" type="text" maxlength="6" class="form-input pin-input" value="' + escapeHtml(u.pin) + '" placeholder="6 Digit PIN" /><button type="button" class="btn-primary" onclick="saveUserPin(\'' + escapeHtml(u.id) + '\')">Simpan PIN Baru</button></div>');
+      }
+
+      function saveUserPin(userId) {
+        var u = findUserById(userId);
+        if (!u) return;
+        var val = ((document.getElementById("reset-pin-input") || {}).value || "").replace(/\D/g, "").slice(0, 6);
+        if (val.length !== 6) { showToast("PIN harus tepat 6 digit angka.", "warning"); return; }
+        u.pin = val;
+        u.pinVersion = Number(u.pinVersion || 1) + 1;
+        state._usersUpdatedAt = Date.now();
+        addLog("PIN akun " + u.name + " diperbarui oleh Admin Master.");
+        flushShardToCloud("users_registry");
+        closeModal(); renderPortal(); showToast("PIN " + u.name + " berhasil diperbarui.", "success");
+      }
+
+      function updateOrderStatus(orderId, newStatus) {
+        state.orders.forEach(function (o) { if (o.id === orderId) o.status = newStatus; });
+        addLog("Order #" + orderId + " diubah ke " + newStatus + ".");
+        flushShardToCloud("orders_live");
+        renderPortal(); showToast("Order #" + orderId + ": " + newStatus, "success");
+      }
+
+      function openAddSalesModal() {
+        openModal("Tambah Agen Sales", '<div class="list-stack"><input id="new-sales-name" type="text" class="form-input" placeholder="Nama lengkap" /><input id="new-sales-phone" type="tel" class="form-input" placeholder="Nomor HP / WhatsApp" /><input id="new-sales-addr" type="text" class="form-input" placeholder="Alamat wilayah" /><button type="button" class="btn-primary" onclick="saveNewSalesAgent()">Simpan Agen Sales</button></div>');
+      }
+
+      function saveNewSalesAgent() {
+        var nm = ((document.getElementById("new-sales-name") || {}).value || "").trim();
+        var ph = ((document.getElementById("new-sales-phone") || {}).value || "").trim();
+        var ad = ((document.getElementById("new-sales-addr") || {}).value || "").trim();
+        if (!nm || !ph) { showToast("Nama dan nomor HP wajib diisi.", "warning"); return; }
+        state.salesAgents.unshift({ id: "SLS-" + Date.now().toString(36).toUpperCase(), salesId: "SLS-" + Math.floor(100 + Math.random() * 900), name: nm, phone: ph, address: ad || "-", merchants: 0, drivers: 0, bonus: 0, verified: true });
+        flushShardToCloud("users_registry");
+        closeModal(); renderPortal(); showToast("Agen sales ditambahkan.", "success");
+      }
+
+      function addSalesAcquisition(agentId) {
+        state.salesAgents.forEach(function (a) {
+          if (a.id === agentId) { a.merchants = Number(a.merchants || 0) + 1; a.bonus = Number(a.bonus || 0) + 25000; }
+        });
+        flushShardToCloud("users_registry");
+        renderPortal(); showToast("+1 Akuisisi & bonus Rp 25.000 ditambahkan.", "success");
+      }
+
+      function saveTarifKomisi() {
+        var st = state.settings;
+        st.tarifDasar = Math.max(0, Number((document.getElementById("set-tarif-dasar") || {}).value || st.tarifDasar));
+        st.tarifPerKm = Math.max(0, Number((document.getElementById("set-tarif-km") || {}).value || st.tarifPerKm));
+        st.tarifMinimum = Math.max(0, Number((document.getElementById("set-tarif-min") || {}).value || st.tarifMinimum));
+        st.jarakMin = Math.max(0.5, Number((document.getElementById("set-jarak-min") || {}).value || st.jarakMin));
+        st.biayaLayananPct = Math.max(0, Number((document.getElementById("set-biaya-layanan") || {}).value || st.biayaLayananPct));
+        st.potonganDriverPct = Math.max(0, Number((document.getElementById("set-pot-driver") || {}).value || st.potonganDriverPct));
+        st.potonganMerchantPct = Math.max(0, Number((document.getElementById("set-pot-merchant") || {}).value || st.potonganMerchantPct));
+        st.komisiSalesPct = Math.max(0, Number((document.getElementById("set-komisi-sales") || {}).value || st.komisiSalesPct));
+        addLog("Tarif & komisi diperbarui oleh Admin Master.");
+        flushShardToCloud("config_global");
+        showToast("Tarif & Komisi berhasil disimpan.", "success");
+      }
+
+      function saveAdminSessionLimit() {
+        var inp = document.getElementById("set-admin-max-sessions");
+        var v = inp ? parseInt(inp.value, 10) : draftAdminMaxSessions;
+        v = isNaN(v) ? 1 : Math.max(1, Math.min(50, v));
+        draftAdminMaxSessions = v;
+        state.settings.adminMaxSessions = v;
+        addLog("Batas login Admin Master diatur ke " + v + " sesi.");
+        flushShardToCloud("config_global");
+        renderPortal();
+        showToast("Batas login Admin Master: " + v + " sesi.", "success");
+      }
+
+      function handleLogoPhotoSelect(ev) {
+        var f = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+        if (!f) return;
+        compressImageFile(f, 256, 0.85, function (err, dataUrl) {
+          if (err) { showToast(err.message, "error"); return; }
+          pendingLogoPhoto = dataUrl;
+          showToast("Logo siap disimpan.", "success");
         });
       }
 
-      function openAccountDetailModal(id) {
-        var u = findUserById(id); if (!u) return;
-        openModal("Detail Akun", '<div><strong>Nama:</strong> ' + escapeHtml(u.name) + '</div><div><strong>Role:</strong> ' + escapeHtml(u.role) + '</div><div><strong>HP:</strong> ' + escapeHtml(u.phone) + '</div><div><strong>Status:</strong> ' + (u.active ? "ACTIVE" : "NONAKTIF") + '</div>');
-      }
-      function openResetPinModal(id) {
-        var u = findUserById(id); if (!u) return;
-        openModal("Reset / Ubah PIN • " + u.name, '<input id="edit-pin" type="text" maxlength="6" class="form-input pin-input" value="' + escapeHtml(u.pin) + '" /><button type="button" class="btn-primary" onclick="saveUserPin(\'' + id + '\')">Simpan PIN</button>');
-      }
-      function saveUserPin(id) {
-        var v = ((document.getElementById("edit-pin") || {}).value || "").trim();
-        if (!/^\d{6}$/.test(v)) { showToast("PIN harus 6 digit.", "error"); return; }
-        var u = findUserById(id); if (!u) return;
-        u.pin = v;
-        u.pinVersion = Number(u.pinVersion || 1) + 1;
-        visiblePinIds[id] = true;
-        state._usersUpdatedAt = Date.now();
-        ["Customer", "Driver", "Merchant", "Sales"].forEach(function (rl) {
-          var sk = getSessionKey(rl, u.id);
-          if (state.activeSessions && state.activeSessions[sk]) delete state.activeSessions[sk];
-        });
-        flushShardToCloud("active_sessions");
-        flushShardToCloud("users_registry", function () { closeModal(); renderPortal(); showToast("PIN diperbarui & sesi lama dilepas!", "success"); });
-      }
-      function updateOrderStatus(id, st) {
-        state.orders.forEach(function (o) { if (o.id === id) o.status = st; });
-        flushShardToCloud("orders_live"); renderPortal(); showToast("#" + id + ": " + st, "success");
-      }
-      function saveTarifKomisi() {
-        var s = state.settings;
-        s.tarifDasar = Number((document.getElementById("set-tarif-dasar") || {}).value || 3000);
-        s.tarifPerKm = Number((document.getElementById("set-tarif-km") || {}).value || 2000);
-        s.tarifMinimum = Number((document.getElementById("set-tarif-min") || {}).value || 8000);
-        s.jarakMin = Number((document.getElementById("set-jarak-min") || {}).value || 1);
-        s.biayaLayananPct = Number((document.getElementById("set-biaya-layanan") || {}).value || 15);
-        s.potonganDriverPct = Number((document.getElementById("set-pot-driver") || {}).value || 10);
-        s.potonganMerchantPct = Number((document.getElementById("set-pot-merchant") || {}).value || 10);
-        s.komisiSalesPct = Number((document.getElementById("set-komisi-sales") || {}).value || 20);
-        flushShardToCloud("config_global"); showToast("Tarif & Komisi disimpan!", "success");
-      }
-      function saveAdminSessionLimit() {
-        var inp = document.getElementById("set-admin-max-sessions");
-        var rawVal = inp ? parseInt(inp.value, 10) : draftAdminMaxSessions;
-        var val = Math.max(1, Math.min(50, isNaN(rawVal) ? draftAdminMaxSessions : rawVal));
-        draftAdminMaxSessions = val;
-        state.settings.adminMaxSessions = val;
-        addLog("Batas login Admin Master diatur ke " + val + " sesi.");
-        flushShardToCloud("config_global", function (ok) {
-          renderPortal();
-          showToast("Batas Admin Master: " + val + " login" + (ok ? " • Cloud" : " • Lokal"), ok ? "success" : "warning");
-        });
-      }
-      function handleLogoPhotoSelect(ev) {
-        var f = ev && ev.target && ev.target.files ? ev.target.files[0] : null; if (!f) return;
-        compressImageFile(f, 320, 0.8, function (err, url) { if (!err) uploadImageToCloudOrFallback(url, "branding", function (u) { pendingLogoPhoto = u; }); });
-      }
       function saveLogoSettings() {
-        var n = ((document.getElementById("set-app-name") || {}).value || "").trim();
-        if (n) state.settings.appName = n;
+        var nm = ((document.getElementById("set-app-name") || {}).value || "").trim();
+        if (nm) state.settings.appName = nm;
         if (pendingLogoPhoto) { state.settings.logoUrl = pendingLogoPhoto; pendingLogoPhoto = ""; }
-        flushShardToCloud("config_global"); applySettingsToUI(); showToast("Logo disimpan!", "success");
+        applySettingsToUI();
+        flushShardToCloud("config_global");
+        showToast("Logo & nama aplikasi disimpan.", "success");
       }
-      function saveCallCenterSettings() {
-        var noteEl = document.getElementById("set-cc-note");
-        var addrEl = document.getElementById("set-address");
-        if (noteEl) state.settings.callCenterNote = noteEl.value.trim();
-        if (addrEl && addrEl.value.trim()) state.settings.address = addrEl.value.trim();
-        syncLegacySettingsFromCollections();
-        flushShardToCloud("config_global", function (ok) {
-          applySettingsToUI();
-          showToast("Call Center disimpan" + (ok ? " • Cloud" : " • Lokal"), ok ? "success" : "warning");
-        });
+
+      function saveAddressSettings() {
+        var ad = ((document.getElementById("set-address") || {}).value || "").trim();
+        if (!ad) { showToast("Alamat tidak boleh kosong.", "warning"); return; }
+        state.settings.address = ad;
+        applySettingsToUI();
+        flushShardToCloud("config_global");
+        showToast("Alamat pos disimpan.", "success");
       }
+
       function openCallCenterModal(id) {
-        var ccs = getActiveCallCenters(true);
-        var existing = null;
-        for (var i = 0; i < ccs.length; i++) if (ccs[i].id === id) existing = ccs[i];
-        if (!existing) existing = { id: "", label: "", phone: "", note: "", active: true };
-        openModal(existing.id ? "Edit Call Center" : "Tambah Call Center",
-          '<div class="field-group"><label class="form-label">Label / Nama Pos</label><input id="cc-label" type="text" class="form-input" value="' + escapeHtml(existing.label) + '" placeholder="Call Center Utama / Pos RT 04" /></div>' +
-          '<div class="field-group"><label class="form-label">Nomor Telepon / WhatsApp</label><input id="cc-phone" type="tel" class="form-input" value="' + escapeHtml(existing.phone) + '" placeholder="0813xxxxxxxx" /></div>' +
-          '<div class="field-group"><label class="form-label">Catatan Jam Layanan</label><input id="cc-note" type="text" class="form-input" value="' + escapeHtml(existing.note) + '" placeholder="06.00 - 22.00 WIB" /></div>' +
-          '<button type="button" class="btn-primary" onclick="saveCallCenterItem(\'' + escapeHtml(existing.id) + '\')">Simpan Call Center</button>'
-        );
-      }
-      function saveCallCenterItem(id) {
-        var label = ((document.getElementById("cc-label") || {}).value || "").trim() || "Call Center";
-        var phone = ((document.getElementById("cc-phone") || {}).value || "").replace(/\s+/g, "").trim();
-        var note = ((document.getElementById("cc-note") || {}).value || "").trim();
-        if (!phone) { showToast("Nomor call center wajib diisi.", "error"); return; }
-        normalizeSettingsCollections(state.settings);
+        var cur = null;
         if (id) {
-          state.settings.callCenters = state.settings.callCenters.map(function (c) {
-            return c.id === id ? Object.assign({}, c, { label: label, phone: phone, note: note }) : c;
-          });
+          (state.settings.callCenters || []).forEach(function (c) { if (c.id === id) cur = c; });
+        }
+        openModal(cur ? "Edit Call Center" : "Tambah Call Center",
+          '<div class="list-stack">' +
+            '<input id="cc-label" type="text" class="form-input" value="' + escapeHtml(cur ? cur.label : "") + '" placeholder="Label (mis. Pos Warga RT 04)" />' +
+            '<input id="cc-phone" type="tel" class="form-input" value="' + escapeHtml(cur ? cur.phone : "") + '" placeholder="Nomor WhatsApp / HP" />' +
+            '<input id="cc-note" type="text" class="form-input" value="' + escapeHtml(cur ? cur.note : "") + '" placeholder="Catatan jam aktif" />' +
+            '<button type="button" class="btn-primary" onclick="saveCallCenterItem(\'' + escapeHtml(id || "") + '\')">Simpan Nomor</button>' +
+          '</div>');
+      }
+
+      function saveCallCenterItem(id) {
+        var label = ((document.getElementById("cc-label") || {}).value || "").trim();
+        var phone = ((document.getElementById("cc-phone") || {}).value || "").trim();
+        var note = ((document.getElementById("cc-note") || {}).value || "").trim();
+        if (!label || !phone) { showToast("Label dan nomor wajib diisi.", "warning"); return; }
+        if (!Array.isArray(state.settings.callCenters)) state.settings.callCenters = [];
+        if (id) {
+          state.settings.callCenters.forEach(function (c) { if (c.id === id) { c.label = label; c.phone = phone; c.note = note; } });
         } else {
           state.settings.callCenters.push({ id: "CC-" + Date.now().toString(36).toUpperCase(), label: label, phone: phone, note: note, active: true });
         }
-        syncLegacySettingsFromCollections();
-        flushShardToCloud("config_global", function (ok) {
-          closeModal(); applySettingsToUI(); renderPortal();
-          showToast("Call Center tersimpan" + (ok ? " • Cloud" : " • Lokal"), ok ? "success" : "warning");
-        });
+        flushShardToCloud("config_global");
+        closeModal(); renderPortal(); showToast("Call Center disimpan.", "success");
       }
+
       function toggleCallCenterActive(id) {
-        normalizeSettingsCollections(state.settings);
-        state.settings.callCenters = state.settings.callCenters.map(function (c) {
-          return c.id === id ? Object.assign({}, c, { active: c.active === false }) : c;
-        });
-        syncLegacySettingsFromCollections();
-        flushShardToCloud("config_global", function () { applySettingsToUI(); renderPortal(); showToast("Status Call Center diperbarui.", "success"); });
+        (state.settings.callCenters || []).forEach(function (c) { if (c.id === id) c.active = c.active === false; });
+        flushShardToCloud("config_global"); renderPortal();
       }
+
       function deleteCallCenter(id) {
-        normalizeSettingsCollections(state.settings);
-        state.settings.callCenters = state.settings.callCenters.filter(function (c) { return c.id !== id; });
-        syncLegacySettingsFromCollections();
-        flushShardToCloud("config_global", function () { applySettingsToUI(); renderPortal(); showToast("Nomor Call Center dihapus.", "warning"); });
+        state.settings.callCenters = (state.settings.callCenters || []).filter(function (c) { return c.id !== id; });
+        flushShardToCloud("config_global"); renderPortal(); showToast("Nomor dihapus.", "success");
       }
+
       function openPaymentAccountModal(id) {
-        var pays = getPaymentAccounts(true);
-        var existing = null;
-        for (var i = 0; i < pays.length; i++) if (pays[i].id === id) existing = pays[i];
-        if (!existing) existing = { id: "", provider: "GoPay", number: "", holder: "", active: true };
-        openModal(existing.id ? "Edit Rekening / GoPay" : "Tambah Rekening / GoPay",
-          '<div class="field-group"><label class="form-label">Nama GoPay / Bank</label><input id="pay-provider" type="text" class="form-input" value="' + escapeHtml(existing.provider) + '" placeholder="GoPay, BCA, Mandiri, BRI, DANA" /></div>' +
-          '<div class="field-group"><label class="form-label">Nomor Rekening / GoPay</label><input id="pay-number" type="text" class="form-input" value="' + escapeHtml(existing.number) + '" placeholder="0813xxxxxxxx atau 1234567890" /></div>' +
-          '<div class="field-group"><label class="form-label">Nama Pemilik Rekening / GoPay</label><input id="pay-holder" type="text" class="form-input" value="' + escapeHtml(existing.holder) + '" placeholder="Nama pemilik sesuai akun" /></div>' +
-          '<button type="button" class="btn-primary" onclick="savePaymentAccountItem(\'' + escapeHtml(existing.id) + '\')">Simpan Rekening / GoPay</button>'
-        );
+        var cur = null;
+        if (id) {
+          (state.settings.paymentAccounts || []).forEach(function (p) { if (p.id === id) cur = p; });
+        }
+        openModal(cur ? "Edit Rekening / GoPay" : "Tambah Rekening / GoPay",
+          '<div class="list-stack">' +
+            '<input id="pay-provider" type="text" class="form-input" value="' + escapeHtml(cur ? cur.provider : "") + '" placeholder="Nama Bank / GoPay / DANA" />' +
+            '<input id="pay-number" type="text" class="form-input" value="' + escapeHtml(cur ? cur.number : "") + '" placeholder="Nomor Rekening / GoPay" />' +
+            '<input id="pay-holder" type="text" class="form-input" value="' + escapeHtml(cur ? cur.holder : "") + '" placeholder="Nama Pemilik Rekening" />' +
+            '<button type="button" class="btn-primary" onclick="savePaymentAccountItem(\'' + escapeHtml(id || "") + '\')">Simpan Rekening</button>' +
+          '</div>');
       }
+
       function savePaymentAccountItem(id) {
         var provider = ((document.getElementById("pay-provider") || {}).value || "").trim();
         var number = ((document.getElementById("pay-number") || {}).value || "").trim();
         var holder = ((document.getElementById("pay-holder") || {}).value || "").trim();
-        if (!provider || !number || !holder) { showToast("Lengkapi nama GoPay/Bank, nomor, dan nama pemilik.", "error"); return; }
-        normalizeSettingsCollections(state.settings);
+        if (!provider || !number || !holder) { showToast("Semua kolom rekening wajib diisi.", "warning"); return; }
+        if (!Array.isArray(state.settings.paymentAccounts)) state.settings.paymentAccounts = [];
         if (id) {
-          state.settings.paymentAccounts = state.settings.paymentAccounts.map(function (p) {
-            return p.id === id ? Object.assign({}, p, { provider: provider, number: number, holder: holder }) : p;
-          });
+          state.settings.paymentAccounts.forEach(function (p) { if (p.id === id) { p.provider = provider; p.number = number; p.holder = holder; } });
         } else {
           state.settings.paymentAccounts.push({ id: "PAY-" + Date.now().toString(36).toUpperCase(), provider: provider, number: number, holder: holder, active: true });
         }
-        syncLegacySettingsFromCollections();
-        flushShardToCloud("config_global", function (ok) {
-          closeModal(); renderPortal();
-          showToast("Rekening / GoPay tersimpan" + (ok ? " • Cloud" : " • Lokal"), ok ? "success" : "warning");
-        });
+        flushShardToCloud("config_global");
+        closeModal(); renderPortal(); showToast("Rekening disimpan.", "success");
       }
+
       function togglePaymentAccountActive(id) {
-        normalizeSettingsCollections(state.settings);
-        state.settings.paymentAccounts = state.settings.paymentAccounts.map(function (p) {
-          return p.id === id ? Object.assign({}, p, { active: p.active === false }) : p;
-        });
-        syncLegacySettingsFromCollections();
-        flushShardToCloud("config_global", function () { renderPortal(); showToast("Status Rekening diperbarui.", "success"); });
+        (state.settings.paymentAccounts || []).forEach(function (p) { if (p.id === id) p.active = p.active === false; });
+        flushShardToCloud("config_global"); renderPortal();
       }
+
       function deletePaymentAccount(id) {
-        normalizeSettingsCollections(state.settings);
-        state.settings.paymentAccounts = state.settings.paymentAccounts.filter(function (p) { return p.id !== id; });
-        syncLegacySettingsFromCollections();
-        flushShardToCloud("config_global", function () { renderPortal(); showToast("Rekening / GoPay dihapus.", "warning"); });
+        state.settings.paymentAccounts = (state.settings.paymentAccounts || []).filter(function (p) { return p.id !== id; });
+        flushShardToCloud("config_global"); renderPortal(); showToast("Rekening dihapus.", "success");
       }
-      function openPaymentInfoModal(title) {
-        var pays = getPaymentAccounts(false);
-        var html = pays.length ? pays.map(function (p) {
-          return '<div class="item-card-col"><div class="item-name">' + escapeHtml(p.provider) + ' • ' + escapeHtml(p.number) + '</div><div class="item-meta">A.n. ' + escapeHtml(p.holder) + '</div></div>';
-        }).join("") : '<div class="portal-desc">Belum ada rekening aktif.</div>';
-        openModal(title || "Daftar Rekening & GoPay", '<div class="list-stack">' + html + '</div>');
-      }
-      function openCallCenterModalList() {
-        var ccs = getActiveCallCenters(false);
-        var html = ccs.length ? ccs.map(function (c) {
-          var digits = String(c.phone || "").replace(/\D/g, "");
-          return '<div class="item-card-col"><div class="portal-row"><div class="item-info"><div class="item-name">' + escapeHtml(c.label || "Call Center") + '</div><div class="item-meta">' + escapeHtml(c.phone) + (c.note ? ' • ' + escapeHtml(c.note) : '') + '</div></div><a class="btn-sm btn-sm-emerald" href="https://wa.me/' + digits + '" target="_blank" rel="noopener">WA</a></div></div>';
-        }).join("") : '<div class="portal-desc">Belum ada nomor call center aktif.</div>';
-        openModal("Call Center Warga +62", '<div class="list-stack">' + html + '</div>');
-      }
+
       function handlePromoPhotoSelect(ev) {
-        var f = ev && ev.target && ev.target.files ? ev.target.files[0] : null; if (!f) return;
-        compressImageFile(f, 800, 0.75, function (err, url) {
+        var f = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+        if (!f) return;
+        compressImageFile(f, 900, 0.78, function (err, dataUrl) {
           if (err) { showToast(err.message, "error"); return; }
-          uploadImageToCloudOrFallback(url, "promos", function (u) {
-            pendingPromoPhoto = u;
-            renderPortal();
-            showToast("Gambar promo siap diunggah.", "success");
-          });
+          pendingPromoPhoto = dataUrl;
+          renderPortal();
+          showToast("Gambar promo dikompres & siap disimpan.", "success");
         });
       }
+
+      function editPromoItem(id) {
+        var cur = null;
+        state.promos.forEach(function (p) { if (p.id === id) cur = p; });
+        if (!cur) return;
+        editingPromoId = cur.id;
+        pendingPromoPhoto = cur.imageUrl || "";
+        renderPortal();
+        var tEl = document.getElementById("quick-promo-title");
+        var dEl = document.getElementById("quick-promo-desc");
+        if (tEl) tEl.value = cur.title || "";
+        if (dEl) dEl.value = cur.desc || "";
+      }
+
+      function togglePromoActive(id) {
+        state.promos.forEach(function (p) { if (p.id === id) p.active = p.active === false; });
+        flushShardToCloud("config_global"); renderPromos(); renderPortal();
+      }
+
       function saveQuickPromo() {
-        var t = ((document.getElementById("quick-promo-title") || {}).value || "").trim();
-        if (!t) { showToast("Judul wajib diisi.", "error"); return; }
-        var imgUrl = pendingPromoPhoto || "";
+        var title = ((document.getElementById("quick-promo-title") || {}).value || "").trim();
+        var desc = ((document.getElementById("quick-promo-desc") || {}).value || "").trim();
+        if (!title || !desc) { showToast("Judul dan deskripsi promo wajib diisi.", "warning"); return; }
+        if (editingPromoId) {
+          state.promos.forEach(function (p) {
+            if (p.id === editingPromoId) { p.title = title; p.desc = desc; if (pendingPromoPhoto) p.imageUrl = pendingPromoPhoto; }
+          });
+          editingPromoId = "";
+        } else {
+          state.promos.unshift({ id: "PRM-" + Date.now().toString(36).toUpperCase(), badge: "PROMO WARGA", title: title, desc: desc, theme: "", imageUrl: pendingPromoPhoto || "", active: true });
+        }
         pendingPromoPhoto = "";
-        state.promos.unshift({
-          id: "PRM-" + Date.now().toString(36).toUpperCase(),
-          badge: "PROMO",
-          title: t,
-          desc: ((document.getElementById("quick-promo-desc") || {}).value || "").trim(),
-          theme: "teal",
-          imageUrl: imgUrl
-        });
-        flushShardToCloud("config_global", function () { renderPromos(); renderPortal(); showToast("Promo ditambahkan!", "success"); });
+        flushShardToCloud("config_global"); renderPromos(); renderPortal();
+        showToast("Promo Warga disimpan.", "success");
       }
+
       function deletePromoItem(id) {
         state.promos = state.promos.filter(function (p) { return p.id !== id; });
-        flushShardToCloud("config_global", function () { renderPromos(); renderPortal(); showToast("Promo dihapus.", "warning"); });
+        flushShardToCloud("config_global"); renderPromos(); renderPortal(); showToast("Promo dihapus.", "success");
       }
+
       function saveNewAdminPin() {
-        var rec = ((document.getElementById("master-recovery-pin") || {}).value || "").trim();
-        var np = ((document.getElementById("new-admin-pin") || {}).value || "").trim();
-        if (!/^\d{6}$/.test(rec) || !/^\d{6}$/.test(np)) { showToast("PIN harus 6 digit.", "error"); return; }
-        if (rec !== "769108" && rec !== state.settings.adminPin) { showToast("PIN Utama salah.", "error"); return; }
-        state.settings.adminPin = np; flushShardToCloud("config_global"); showToast("PIN Admin diperbarui!", "success");
+        var oldPin = ((document.getElementById("master-recovery-pin") || {}).value || "").trim();
+        var newPin = ((document.getElementById("new-admin-pin") || {}).value || "").replace(/\D/g, "").slice(0, 6);
+        if (oldPin !== state.settings.adminPin && oldPin !== "462026") { showToast("PIN lama / utama tidak cocok.", "error"); return; }
+        if (newPin.length !== 6) { showToast("PIN baru harus 6 digit angka.", "warning"); return; }
+        state.settings.adminPin = newPin;
+        addLog("PIN Admin Master diperbarui.");
+        flushShardToCloud("config_global");
+        showToast("PIN Admin Master berhasil diganti.", "success");
       }
+
       function rotateUserPins() {
         state.users.forEach(function (u) {
           u.pin = String(Math.floor(100000 + Math.random() * 900000));
           u.pinVersion = Number(u.pinVersion || 1) + 1;
         });
-        state.activeSessions = {};
-        state.currentUserId = ""; state.currentDriverId = ""; state.currentMerchantId = ""; state.currentSalesId = "";
         state._usersUpdatedAt = Date.now();
-        flushShardToCloud("active_sessions");
-        flushShardToCloud("users_registry");
-        applySettingsToUI(); renderBalance(); renderPortal();
-        showToast("PIN dirotasi & semua sesi pengguna dilepas!", "success");
+        addLog("Rotasi PIN massal dilakukan oleh Admin Master.");
+        flushShardToCloud("users_registry"); renderPortal();
+        showToast("Semua PIN pengguna telah dirotasi.", "success");
       }
+
       function seedStressTestData() {
-        for (var i = 1; i <= 105; i++) state.orders.unshift({ id: "TST-" + (1000 + i), serviceName: "Ojekin Motor", route: "Pos Warga -> #" + i, customer: "Warga", customerId: "USR-001", driver: "Agus", driverId: "DRV-001", price: 12000, payMethod: "Tunai (COD)", status: "Selesai", time: getTimeNow() });
-        flushShardToCloud("orders_live"); renderPortal(); showToast("+105 data uji ditambahkan!", "success");
+        for (var i = 1; i <= 105; i++) {
+          var id = "TST-" + String(i).padStart(3, "0");
+          if (!findUserById(id)) {
+            state.users.push({ id: id, name: "Warga Uji " + i, phone: "0819000" + String(i).padStart(4, "0"), role: (i % 5 === 0 ? "Merchant" : "Customer"), active: true, pin: "123456", pinVersion: 1, saldo: 10000, poin: 5 });
+          }
+        }
+        flushShardToCloud("users_registry"); renderPortal();
+        showToast("Data uji >100 akun ditambahkan.", "success");
       }
+
       function resetDefaultData() {
-        localStorage.removeItem(STORAGE_KEY);
-        state = getDefaultState();
-        adminActiveTab = state.activeAdminTab || "ringkasan";
-        adminSettingsSubTab = state.activeSettingsSubTab || "tarif";
-        draftAdminMaxSessions = Math.max(1, parseInt(state.settings.adminMaxSessions, 10) || 1);
-        normalizeSettingsCollections(state.settings);
-        saveLocalOnly(); applySettingsToUI(); renderBalance(); renderPromos(); renderPortal();
-        showToast("Data direset ke awal.", "warning");
+        var fresh = getDefaultState();
+        state.users = fresh.users;
+        state.orders = fresh.orders;
+        state.topupRequests = fresh.topupRequests;
+        state.logs = fresh.logs;
+        state.appRevenue = fresh.appRevenue;
+        flushShardToCloud("users_registry"); flushShardToCloud("orders_live"); flushShardToCloud("config_global");
+        renderBalance(); renderPortal(); showToast("Data kembali ke default bersih.", "success");
+      }
+
+      /* Auth Modals: Admin Master (EMPTY inputs) & Multi-Role */
+      function openAdminLoginModal() {
+        openModal("Login Admin Master",
+          '<div class="list-stack">' +
+            '<div class="field-group"><label class="form-label">Username</label><input id="admin-login-user" type="text" autocomplete="off" value="" class="form-input" placeholder="Masukkan Username Admin" /></div>' +
+            '<div class="field-group"><label class="form-label">PIN</label><input id="admin-login-pin" type="password" maxlength="6" autocomplete="off" value="" class="form-input pin-input" placeholder="••••••" /></div>' +
+            '<button type="button" class="btn-primary" onclick="submitAdminLogin()">Masuk Panel Admin</button>' +
+          '</div>');
+        var uEl = document.getElementById("admin-login-user");
+        var pEl = document.getElementById("admin-login-pin");
+        if (uEl) uEl.value = "";
+        if (pEl) pEl.value = "";
+      }
+
+      function submitAdminLogin() {
+        var pin = ((document.getElementById("admin-login-pin") || {}).value || "").trim();
+        var user = ((document.getElementById("admin-login-user") || {}).value || "").trim();
+        if (!user || !pin) { showToast("Username dan PIN wajib diisi.", "warning"); return; }
+        if (pin !== String(state.settings.adminPin || "462026")) { showToast("PIN Admin Master salah.", "error"); return; }
+        acquireAdminSession(function (ok, msg) {
+          if (!ok) { showToast(msg, "error"); return; }
+          state.adminLoggedIn = true;
+          state.activePortal = "admin";
+          saveLocalOnly();
+          closeModal(); renderPortal();
+          showToast("Login Admin Master berhasil.", "success");
+        });
+      }
+
+      function logoutAdmin() {
+        var sid = state.adminSessionId || ("adm_" + CURRENT_DEVICE_ID);
+        state.adminLoggedIn = false; state.adminSessionId = "";
+        releaseSessionKey(sid, function () {
+          saveLocalOnly(); renderPortal(); showToast("Keluar dari Admin Master.", "info");
+        });
       }
 
       function openRoleAuthModal(role, tab) {
         authModalRole = role || "Customer";
         authModalTab = tab || "login";
-        var isLogin = authModalTab === "login";
-        var html =
-          '<div class="auth-tabs">' +
-            '<button type="button" class="auth-tab-btn' + (isLogin ? " active" : "") + '" onclick="openRoleAuthModal(\'' + authModalRole + '\',\'login\')">Masuk</button>' +
-            '<button type="button" class="auth-tab-btn' + (!isLogin ? " active" : "") + '" onclick="openRoleAuthModal(\'' + authModalRole + '\',\'register\')">Daftar</button>' +
-          '</div>' +
-          (!isLogin ? '<div class="field-group"><label class="form-label">Nama Lengkap</label><input id="auth-name" type="text" class="form-input" placeholder="Nama sesuai KTP / Warga" /></div>' : '') +
-          '<div class="field-group"><label class="form-label">Nomor HP</label><input id="auth-phone" type="tel" autocomplete="off" class="form-input" placeholder="08xxxxxxxxxx" /></div>' +
-          '<div class="field-group"><label class="form-label">PIN (6 Digit)</label><input id="auth-pin" type="password" maxlength="6" autocomplete="off" class="form-input pin-input" placeholder="••••••" /></div>' +
-          '<div class="item-meta">Single-device lock aktif (lepas sesi otomatis 5 detik).</div>' +
-          '<button type="button" class="btn-primary" onclick="' + (isLogin ? "submitRoleLogin()" : "submitRoleRegister()") + '">' + (isLogin ? "Masuk " + authModalRole : "Daftar " + authModalRole) + '</button>';
-        openModal((isLogin ? "Login " : "Registrasi ") + authModalRole, html);
+        if (authModalTab === "register") {
+          pendingRegFacePhoto = "";
+          pendingRegPlatePhoto = "";
+        }
+        var tabs = '<div class="auth-tabs">' +
+          '<button type="button" class="auth-tab-btn' + (authModalTab === "login" ? " active" : "") + '" onclick="openRoleAuthModal(\'' + authModalRole + '\',\'login\')">Masuk</button>' +
+          '<button type="button" class="auth-tab-btn' + (authModalTab === "register" ? " active" : "") + '" onclick="openRoleAuthModal(\'' + authModalRole + '\',\'register\')">Daftar</button>' +
+        '</div>';
+        if (authModalTab === "login") {
+          openModal("Login " + authModalRole, tabs + '<div class="list-stack"><input id="role-login-phone" type="tel" autocomplete="off" class="form-input" placeholder="Nomor HP terdaftar" /><input id="role-login-pin" type="password" maxlength="6" autocomplete="off" class="form-input pin-input" placeholder="6 Digit PIN" /><button type="button" class="btn-primary" onclick="submitRoleLogin()">Masuk ' + authModalRole + '</button></div>');
+        } else {
+          var extraFields = "";
+          if (authModalRole === "Driver") {
+            extraFields =
+              '<div class="field-group"><label class="form-label">Alamat Lengkap</label><textarea id="role-reg-address" rows="2" class="form-input" placeholder="Masukkan alamat lengkap tempat tinggal..."></textarea></div>' +
+              '<div class="upload-box"><label class="upload-label">Upload Foto Wajah</label><input type="file" accept="image/*" onchange="handleRegPhotoSelect(event,\'face\')" /><img id="reg-face-preview" class="preview-img hidden" alt="Preview Foto Wajah" /></div>' +
+              '<div class="upload-box"><label class="upload-label">Upload Foto Plat Motor</label><input type="file" accept="image/*" onchange="handleRegPhotoSelect(event,\'plate\')" /><img id="reg-plate-preview" class="preview-img hidden" alt="Preview Foto Plat Motor" /></div>';
+          } else if (authModalRole === "Sales") {
+            extraFields =
+              '<div class="field-group"><label class="form-label">Alamat Jelas</label><textarea id="role-reg-address" rows="2" class="form-input" placeholder="Masukkan alamat jelas (RT/RW, kelurahan, kota)..."></textarea></div>' +
+              '<div class="upload-box"><label class="upload-label">Upload Foto Wajah</label><input type="file" accept="image/*" onchange="handleRegPhotoSelect(event,\'face\')" /><img id="reg-face-preview" class="preview-img hidden" alt="Preview Foto Wajah" /></div>';
+          } else if (authModalRole === "Merchant") {
+            extraFields =
+              '<div class="field-group"><label class="form-label">Alamat Toko Jelas</label><textarea id="role-reg-store-address" rows="2" class="form-input" placeholder="Masukkan alamat toko / warung yang jelas..."></textarea></div>' +
+              '<div class="field-group"><label class="form-label">Nomor Rekening / GoPay</label><input id="role-reg-bank-account" type="text" class="form-input" placeholder="Contoh: GoPay 0812xxx / BCA 1234567890" /></div>';
+          }
+          openModal("Daftar " + authModalRole, tabs + '<div class="list-stack"><input id="role-reg-name" type="text" class="form-input" placeholder="Nama Lengkap / Toko" /><input id="role-reg-phone" type="tel" class="form-input" placeholder="Nomor HP / WhatsApp" />' + extraFields + '<input id="role-reg-pin" type="password" maxlength="6" class="form-input pin-input" placeholder="Buat PIN (6 Digit)" /><button type="button" class="btn-primary" onclick="submitRoleRegister()">Daftar ' + authModalRole + '</button></div>');
+        }
+      }
+
+      function handleRegPhotoSelect(ev, kind) {
+        var f = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+        if (!f) return;
+        compressImageFile(f, 800, 0.78, function (err, dataUrl) {
+          if (err) { showToast(err.message, "error"); return; }
+          if (kind === "plate") {
+            pendingRegPlatePhoto = dataUrl;
+            var pImg = document.getElementById("reg-plate-preview");
+            if (pImg) { pImg.src = dataUrl; pImg.classList.remove("hidden"); }
+            showToast("Foto plat motor siap diupload.", "success");
+          } else {
+            pendingRegFacePhoto = dataUrl;
+            var fImg = document.getElementById("reg-face-preview");
+            if (fImg) { fImg.src = dataUrl; fImg.classList.remove("hidden"); }
+            showToast("Foto wajah siap diupload.", "success");
+          }
+        });
       }
 
       function submitRoleLogin() {
-        var phone = ((document.getElementById("auth-phone") || {}).value || "").replace(/\s+/g, "").trim();
-        var pin = ((document.getElementById("auth-pin") || {}).value || "").trim();
-        if (!phone || !/^\d{6}$/.test(pin)) { showToast("Masukkan nomor HP dan PIN 6 digit.", "error"); return; }
-        fetchLatestShardFromCloud("users_registry", 2500, function (_ok, data) {
-          var list = normalizeUsersArray((data && data.users) || state.users);
-          if (data && Array.isArray(data.users) && data.users.length) {
-            state.users = list;
+        var phone = ((document.getElementById("role-login-phone") || {}).value || "").replace(/\s+/g, "").trim();
+        var pin = ((document.getElementById("role-login-pin") || {}).value || "").trim();
+        if (!phone || !pin) { showToast("Masukkan nomor HP dan PIN.", "warning"); return; }
+        fetchLatestShardFromCloud("users_registry", 2500, function (ok, data) {
+          if (ok && data && Array.isArray(data.users) && data.users.length) {
+            state.users = normalizeUsersArray(data.users);
             state._usersUpdatedAt = Number(data.updatedAt || Date.now());
             saveLocalOnly();
           }
           var matched = null;
-          for (var i = 0; i < list.length; i++) {
-            var u = list[i];
-            if (String(u.role).toLowerCase() === authModalRole.toLowerCase() && String(u.phone).replace(/\s+/g, "") === phone && String(u.pin) === pin) {
-              matched = u; break;
-            }
+          for (var i = 0; i < state.users.length; i++) {
+            var u = state.users[i];
+            if (String(u.role).toLowerCase() === authModalRole.toLowerCase() && String(u.phone).replace(/\s+/g, "") === phone && String(u.pin) === pin) { matched = u; break; }
           }
-          if (!matched) { showToast("Nomor HP, PIN, atau role tidak cocok.", "error"); return; }
-          if (matched.active === false) {
-            state.currentUserId = ""; state.currentDriverId = ""; state.currentMerchantId = ""; state.currentSalesId = "";
-            saveLocalOnly();
-            showToast("Akun Anda telah dinonaktifkan oleh Admin Master.", "error");
-            return;
-          }
-          acquireUserSession(authModalRole, matched, function (ok, errOrKey) {
-            if (!ok) { showToast(errOrKey || "Sesi sedang aktif di perangkat lain.", "error"); return; }
-            if (authModalRole === "Driver") state.currentDriverId = matched.id;
+          if (!matched) { showToast("Akun " + authModalRole + " tidak ditemukan atau PIN salah.", "error"); return; }
+          if (matched.active === false) { showToast("Akun " + authModalRole + " Anda dinonaktifkan oleh Admin Master.", "error"); return; }
+          acquireUserSession(authModalRole, matched, function (sessOk, sessMsg) {
+            if (!sessOk) { showToast(sessMsg, "error"); return; }
+            if (authModalRole === "Customer") state.currentUserId = matched.id;
+            else if (authModalRole === "Driver") state.currentDriverId = matched.id;
             else if (authModalRole === "Merchant") state.currentMerchantId = matched.id;
             else if (authModalRole === "Sales") state.currentSalesId = matched.id;
-            else state.currentUserId = matched.id;
-            saveLocalOnly(); applySettingsToUI(); renderBalance(); closeModal(); renderPortal();
-            showToast("Selamat datang, " + matched.name + " (1 device aktif)!", "success");
+            saveLocalOnly(); closeModal(); applySettingsToUI(); renderBalance(); renderPortal();
+            showToast("Login " + authModalRole + " berhasil (1 device).", "success");
           });
         });
       }
 
       function submitRoleRegister() {
-        var name = ((document.getElementById("auth-name") || {}).value || "").trim();
-        var phone = ((document.getElementById("auth-phone") || {}).value || "").replace(/\s+/g, "").trim();
-        var pin = ((document.getElementById("auth-pin") || {}).value || "").trim();
-        if (!name || !phone || !/^\d{6}$/.test(pin)) { showToast("Lengkapi data dan PIN 6 digit.", "error"); return; }
-        var prefix = authModalRole === "Driver" ? "DRV-" : (authModalRole === "Merchant" ? "MRC-" : (authModalRole === "Sales" ? "SLS-" : "USR-"));
-        var nu = { id: prefix + Math.floor(100 + Math.random() * 900), name: name, phone: phone, role: authModalRole, active: true, pin: pin, pinVersion: 1, saldo: 0, poin: 0 };
-        state.users.unshift(nu); state._usersUpdatedAt = Date.now();
-        if (authModalRole === "Driver") state.currentDriverId = nu.id;
-        else if (authModalRole === "Merchant") state.currentMerchantId = nu.id;
-        else if (authModalRole === "Sales") state.currentSalesId = nu.id;
-        else state.currentUserId = nu.id;
-        acquireUserSession(authModalRole, nu, function () {
-          flushShardToCloud("users_registry", function () { applySettingsToUI(); renderBalance(); closeModal(); renderPortal(); showToast("Pendaftaran berhasil!", "success"); });
-        });
+        var name = ((document.getElementById("role-reg-name") || {}).value || "").trim();
+        var phone = ((document.getElementById("role-reg-phone") || {}).value || "").trim();
+        var pin = ((document.getElementById("role-reg-pin") || {}).value || "").replace(/\D/g, "").slice(0, 6);
+        if (!name || !phone || pin.length !== 6) { showToast("Lengkapi nama, nomor HP, dan PIN 6 digit.", "warning"); return; }
+        var prefix = authModalRole === "Driver" ? "DRV" : authModalRole === "Merchant" ? "MRC" : authModalRole === "Sales" ? "SLS" : "USR";
+        var nu = { id: prefix + "-" + Math.floor(100 + Math.random() * 900), name: name, phone: phone, role: authModalRole, active: true, pin: pin, pinVersion: 1, saldo: 0, poin: 0 };
+        if (authModalRole === "Driver") {
+          var drvAddr = ((document.getElementById("role-reg-address") || {}).value || "").trim();
+          if (!drvAddr) { showToast("Alamat lengkap Driver wajib diisi.", "warning"); return; }
+          if (!pendingRegFacePhoto) { showToast("Upload foto wajah Driver terlebih dahulu.", "warning"); return; }
+          if (!pendingRegPlatePhoto) { showToast("Upload foto plat motor Driver terlebih dahulu.", "warning"); return; }
+          nu.fullAddress = drvAddr;
+          nu.facePhoto = pendingRegFacePhoto;
+          nu.platePhoto = pendingRegPlatePhoto;
+        } else if (authModalRole === "Sales") {
+          var slsAddr = ((document.getElementById("role-reg-address") || {}).value || "").trim();
+          if (!slsAddr) { showToast("Alamat jelas Sales wajib diisi.", "warning"); return; }
+          if (!pendingRegFacePhoto) { showToast("Upload foto wajah Sales terlebih dahulu.", "warning"); return; }
+          nu.fullAddress = slsAddr;
+          nu.facePhoto = pendingRegFacePhoto;
+        } else if (authModalRole === "Merchant") {
+          var mrcAddr = ((document.getElementById("role-reg-store-address") || {}).value || "").trim();
+          var mrcBank = ((document.getElementById("role-reg-bank-account") || {}).value || "").trim();
+          if (!mrcAddr) { showToast("Alamat toko jelas Merchant wajib diisi.", "warning"); return; }
+          if (!mrcBank) { showToast("Nomor rekening / GoPay Merchant wajib diisi.", "warning"); return; }
+          nu.storeAddress = mrcAddr;
+          nu.bankAccount = mrcBank;
+        }
+        state.users.unshift(nu);
+        state._usersUpdatedAt = Date.now();
+        pendingRegFacePhoto = "";
+        pendingRegPlatePhoto = "";
+        flushShardToCloud("users_registry");
+        closeModal(); renderPortal(); showToast("Pendaftaran " + authModalRole + " berhasil! Silakan login.", "success");
       }
 
       function logoutPortalRole(role) {
-        var uid = "";
-        if (role === "Customer") { uid = state.currentUserId; state.currentUserId = ""; }
-        if (role === "Driver") { uid = state.currentDriverId; state.currentDriverId = ""; }
-        if (role === "Merchant") { uid = state.currentMerchantId; state.currentMerchantId = ""; }
-        if (role === "Sales") { uid = state.currentSalesId; state.currentSalesId = ""; }
-        saveLocalOnly(); applySettingsToUI(); renderBalance(); renderPortal();
-        if (uid) releaseSessionKey(getSessionKey(role, uid));
-        showToast("Berhasil keluar & sesi dilepas.", "warning");
+        var uid = role === "Customer" ? state.currentUserId : role === "Driver" ? state.currentDriverId : role === "Merchant" ? state.currentMerchantId : state.currentSalesId;
+        if (role === "Customer") state.currentUserId = "";
+        else if (role === "Driver") state.currentDriverId = "";
+        else if (role === "Merchant") state.currentMerchantId = "";
+        else if (role === "Sales") state.currentSalesId = "";
+        releaseSessionKey(getSessionKey(role, uid), function () {
+          saveLocalOnly(); applySettingsToUI(); renderBalance(); renderPortal();
+          showToast("Keluar dari portal " + role + ".", "info");
+        });
       }
 
-      function openAdminLoginModal() {
-        openModal(
-          "Login Admin Master",
-          '<div class="field-group"><label class="form-label">Username</label><input id="adm-user" type="text" value="" autocomplete="off" class="form-input" placeholder="Masukkan username / no. HP" /></div>' +
-          '<div class="field-group"><label class="form-label">PIN</label><input id="adm-pin" type="password" maxlength="6" value="" autocomplete="off" class="form-input pin-input" placeholder="Masukkan PIN 6 digit" /></div>' +
-          '<div class="item-meta">Batas aktif: ' + (Math.max(1, parseInt(state.settings.adminMaxSessions, 10) || 1)) + ' login • Lease 5 detik.</div>' +
-          '<button type="button" class="btn-primary" onclick="submitAdminLogin()">Masuk Panel Admin</button>'
-        );
+      /* Order Modal Flows: Route/Service & Catalog/Merchant with Actual Road-Route (Nominatim + OSRM) */
+      function getServiceById(serviceId) {
+        for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === serviceId) return SERVICES[i];
+        return SERVICES[0];
       }
-      function submitAdminLogin() {
-        var u = ((document.getElementById("adm-user") || {}).value || "").trim();
-        var p = ((document.getElementById("adm-pin") || {}).value || "").trim();
-        if (u === "081311314203" && (p === state.settings.adminPin || p === "769108")) {
-          acquireAdminSession(function (ok, errOrSid) {
-            if (!ok) { showToast(errOrSid || "Batas login Admin Master penuh.", "error"); return; }
-            state.adminLoggedIn = true;
-            state.adminSessionId = errOrSid;
-            state.activePortal = "admin";
-            saveLocalOnly(); closeModal(); renderPortal();
-            showToast("Login Admin Master berhasil!", "success");
+
+      function getSelectedMerchant() {
+        if (!orderDraft) return MERCHANT_CATALOGS[0];
+        for (var i = 0; i < MERCHANT_CATALOGS.length; i++) {
+          if (MERCHANT_CATALOGS[i].id === orderDraft.merchantId) return MERCHANT_CATALOGS[i];
+        }
+        return MERCHANT_CATALOGS[0];
+      }
+
+      function getCatalogSubtotal() {
+        if (!orderDraft || !orderDraft.isCatalog) return 0;
+        var sum = 0, mrc = getSelectedMerchant();
+        if (!mrc) return 0;
+        mrc.menus.forEach(function (m) {
+          sum += Number((orderDraft.cart && orderDraft.cart[m.id]) || 0) * Number(m.price || 0);
+        });
+        return sum;
+      }
+
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        var R = 6371;
+        var dLat = (lat2 - lat1) * Math.PI / 180;
+        var dLon = (lon2 - lon1) * Math.PI / 180;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      }
+
+      function computeFareBreakdown(distanceKm, isCatalog) {
+        var st = state.settings;
+        var tarifDasar = Number(st.tarifDasar || 3000);
+        var tarifPerKm = Number(st.tarifPerKm || 2000);
+        var tarifMin = Number(st.tarifMinimum || 8000);
+        var jarakMin = Number(st.jarakMin || 1);
+        var layananPct = Number(st.biayaLayananPct || 15);
+        var subtotal = isCatalog ? getCatalogSubtotal() : 0;
+        var ongkir = Math.round(Math.max(tarifMin, tarifDasar + (Math.max(jarakMin, Number(distanceKm || 0)) * tarifPerKm)));
+        var biayaLayanan = Math.round((ongkir * layananPct) / 100);
+        return { subtotal: subtotal, ongkir: ongkir, biayaLayanan: biayaLayanan, total: subtotal + ongkir + biayaLayanan };
+      }
+
+      function updateOrderFareUI() {
+        if (!orderDraft) return;
+        var estEl = document.getElementById("ord-est-text");
+        var subEl = document.getElementById("ord-subtotal-val");
+        var baseEl = document.getElementById("ord-base-val");
+        var feeEl = document.getElementById("ord-fee-val");
+        var totEl = document.getElementById("ord-total-val");
+        var subtotal = getCatalogSubtotal();
+        if (subEl) subEl.textContent = formatRp(subtotal);
+        if (orderDraft.distanceKm !== null && orderDraft.distanceKm !== undefined) {
+          var fb = computeFareBreakdown(orderDraft.distanceKm, orderDraft.isCatalog);
+          if (estEl) estEl.textContent = orderDraft.routeNote || ("Rute jalan • " + orderDraft.distanceKm.toFixed(1) + " km • ~" + orderDraft.durationMin + " mnt");
+          if (baseEl) baseEl.textContent = formatRp(fb.ongkir);
+          if (feeEl) feeEl.textContent = formatRp(fb.biayaLayanan);
+          if (totEl) totEl.textContent = formatRp(fb.total);
+        } else {
+          if (estEl) estEl.textContent = orderDraft.routeNote || "Isi titik jemput & tujuan";
+          if (baseEl) baseEl.textContent = "-";
+          if (feeEl) feeEl.textContent = "-";
+          if (totEl) totEl.textContent = formatRp(subtotal);
+        }
+      }
+
+      function renderOrderModalBody() {
+        if (!orderDraft) return;
+        var svc = getServiceById(orderDraft.serviceId);
+        var cu = findUserById(state.currentUserId);
+        var catalogHtml = "";
+
+        if (orderDraft.isCatalog) {
+          var mq = (orderDraft.merchantSearch || "").toLowerCase().trim();
+          var filteredMerchants = MERCHANT_CATALOGS.filter(function (m) {
+            return !mq || (m.name + " " + m.address).toLowerCase().indexOf(mq) !== -1;
           });
-        } else showToast("Username atau PIN Admin salah.", "error");
-      }
-      function logoutAdmin() {
-        var sid = state.adminSessionId || ("adm_" + CURRENT_DEVICE_ID);
-        state.adminLoggedIn = false;
-        state.adminSessionId = "";
-        saveLocalOnly(); renderPortal();
-        releaseSessionKey(sid);
-        showToast("Sesi Admin Master dilepas.", "warning");
+          if (!filteredMerchants.length) filteredMerchants = MERCHANT_CATALOGS;
+          var selectedMrc = getSelectedMerchant();
+          var itemQ = (orderDraft.menuSearch || "").toLowerCase().trim();
+          var filteredMenus = selectedMrc.menus.filter(function (mn) {
+            return !itemQ || mn.name.toLowerCase().indexOf(itemQ) !== -1;
+          });
+          var perPage = Number(orderDraft.menuPerPage || 3);
+          var pages = Math.max(1, Math.ceil(filteredMenus.length / perPage));
+          if (orderDraft.menuPage > pages) orderDraft.menuPage = pages;
+          if (orderDraft.menuPage < 1) orderDraft.menuPage = 1;
+          var pageItems = filteredMenus.slice((orderDraft.menuPage - 1) * perPage, orderDraft.menuPage * perPage);
+
+          catalogHtml =
+            '<div class="field-group"><label class="form-label">Cari Toko / Warung</label><input type="text" class="form-input" value="' + escapeHtml(orderDraft.merchantSearch) + '" oninput="setOrderMerchantSearch(this.value)" placeholder="Cari nama toko atau alamat..." /></div>' +
+            '<div class="field-group"><label class="form-label">Pilih Toko / Warung</label><select class="form-input" onchange="selectOrderMerchant(this.value)">' +
+              filteredMerchants.map(function (m) { return '<option value="' + escapeHtml(m.id) + '"' + (m.id === selectedMrc.id ? " selected" : "") + '>' + escapeHtml(m.name) + '</option>'; }).join("") +
+            '</select></div>' +
+            '<div class="filter-row" style="margin-top:0;"><input type="text" class="filter-input" value="' + escapeHtml(orderDraft.menuSearch) + '" oninput="setOrderMenuSearch(this.value)" placeholder="Cari menu / produk..." /><select class="filter-select" onchange="setOrderMenuPerPage(this.value)">' +
+              [3, 5, 10].map(function (n) { return '<option value="' + n + '"' + (perPage === n ? " selected" : "") + '>' + n + ' / hal</option>'; }).join("") +
+            '</select></div>' +
+            '<div class="portal-row" style="font-size:10.5px;color:#64748b;font-weight:600;"><span>Total menu: ' + filteredMenus.length + '</span><span>Hal ' + orderDraft.menuPage + '/' + pages + '</span></div>' +
+            '<div class="list-stack" style="margin-top:0;">' +
+              (pageItems.map(function (mn) {
+                var q = Number((orderDraft.cart && orderDraft.cart[mn.id]) || 0);
+                return '<div class="menu-item-card"><div class="menu-icon-box">' + selectedMrc.icon + '</div><div class="item-info"><div class="item-name">' + escapeHtml(mn.name) + '</div><div class="item-meta">' + formatRp(mn.price) + '</div></div><div class="qty-ctrl"><button type="button" class="qty-btn" onclick="changeOrderItemQty(\'' + escapeHtml(mn.id) + '\',-1)">−</button><span class="qty-val">' + q + '</span><button type="button" class="qty-btn" onclick="changeOrderItemQty(\'' + escapeHtml(mn.id) + '\',1)">+</button></div></div>';
+              }).join("") || '<div class="portal-desc">Menu tidak ditemukan.</div>') +
+            '</div>' +
+            '<div class="pagination-bar" style="margin-top:4px;padding-top:8px;"><button type="button" class="page-btn" onclick="changeOrderMenuPage(-1)"' + (orderDraft.menuPage <= 1 ? " disabled" : "") + '>‹ Sebelumnya</button><span class="page-info">Hal ' + orderDraft.menuPage + ' dari ' + pages + '</span><button type="button" class="page-btn" onclick="changeOrderMenuPage(1)"' + (orderDraft.menuPage >= pages ? " disabled" : "") + '>Berikutnya ›</button></div>';
+        }
+
+        var bodyHtml =
+          catalogHtml +
+          '<div class="field-group">' +
+            '<label class="form-label">📍 Titik Jemput / Asal</label>' +
+            '<div class="addr-row"><input id="ord-pickup-input" type="text" autocomplete="off" class="form-input" value="' + escapeHtml(orderDraft.pickupText) + '" oninput="handleOrderAddrInput(\'pickup\', this.value)" placeholder="Masukkan alamat titik jemput / asal..." /><button type="button" class="addr-reset-btn" onclick="resetOrderAddr(\'pickup\')">Reset</button></div>' +
+            '<div id="ord-pickup-suggest" class="hidden"></div>' +
+          '</div>' +
+          '<div class="field-group">' +
+            '<label class="form-label">🏁 Titik Tujuan</label>' +
+            '<div class="addr-row"><input id="ord-dropoff-input" type="text" autocomplete="off" class="form-input" value="' + escapeHtml(orderDraft.dropoffText) + '" oninput="handleOrderAddrInput(\'dropoff\', this.value)" placeholder="Masukkan alamat tujuan..." /><button type="button" class="addr-reset-btn" onclick="resetOrderAddr(\'dropoff\')">Reset</button></div>' +
+            '<div id="ord-dropoff-suggest" class="hidden"></div>' +
+          '</div>' +
+          '<button type="button" class="route-btn" onclick="calculateActualRoadRoute()">🗺️ Hitung Jarak &amp; Tarif</button>' +
+          '<div class="fare-box">' +
+            '<div class="fare-row"><span>Estimasi Jarak &amp; Waktu</span><strong id="ord-est-text">' + escapeHtml(orderDraft.routeNote || "Isi titik jemput & tujuan") + '</strong></div>' +
+            (orderDraft.isCatalog ? '<div class="fare-row"><span>Subtotal Menu</span><strong id="ord-subtotal-val">Rp 0</strong></div>' : '') +
+            '<div class="fare-row"><span>Tarif Dasar + Per KM</span><strong id="ord-base-val">-</strong></div>' +
+            '<div class="fare-row"><span>Biaya Layanan</span><strong id="ord-fee-val">-</strong></div>' +
+            '<div class="fare-divider"></div>' +
+            '<div class="fare-total-row"><span>Total Tarif</span><span id="ord-total-val">Rp 0</span></div>' +
+          '</div>' +
+          '<div class="field-group"><label class="form-label">Metode Pembayaran</label><select id="ord-pay-method" class="form-input" onchange="orderDraft.payMethod=this.value">' +
+            '<option value="Saldo Warga"' + (orderDraft.payMethod === "Saldo Warga" ? " selected" : "") + '>Saldo Warga (' + formatRp(cu ? cu.saldo : 0) + ')</option>' +
+            '<option value="Tunai/COD"' + (orderDraft.payMethod === "Tunai/COD" ? " selected" : "") + '>Tunai / COD</option>' +
+            '<option value="GoPay/Transfer"' + (orderDraft.payMethod === "GoPay/Transfer" ? " selected" : "") + '>GoPay / Transfer</option>' +
+          '</select></div>' +
+          '<button type="button" class="btn-primary" onclick="confirmServiceOrder()">Konfirmasi Pesanan</button>';
+
+        openModal(svc.icon + " Pesan " + svc.name, bodyHtml);
+        updateOrderFareUI();
       }
 
       function orderService(serviceId) {
         var cu = findUserById(state.currentUserId);
         if (!cu) { showToast("Silakan login Customer terlebih dahulu.", "warning"); openRoleAuthModal("Customer", "login"); return; }
-        var svc = null;
-        for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === serviceId) svc = SERVICES[i];
-        if (!svc) svc = SERVICES[0];
+        var isCatalog = !!CATALOG_SERVICE_IDS[serviceId];
+        var defaultMrc = MERCHANT_CATALOGS[0];
+        if (isCatalog) {
+          for (var i = 0; i < MERCHANT_CATALOGS.length; i++) {
+            if (MERCHANT_CATALOGS[i].category === serviceId) { defaultMrc = MERCHANT_CATALOGS[i]; break; }
+          }
+        }
+        orderDraft = {
+          serviceId: serviceId,
+          isCatalog: isCatalog,
+          merchantId: defaultMrc.id,
+          merchantSearch: "",
+          menuSearch: "",
+          menuPerPage: 3,
+          menuPage: 1,
+          cart: {},
+          pickupText: "",
+          pickupCoord: null,
+          dropoffText: "",
+          dropoffCoord: null,
+          distanceKm: null,
+          durationMin: null,
+          routeNote: "Isi titik jemput & tujuan",
+          payMethod: "Saldo Warga"
+        };
+        suggestResults = { pickup: [], dropoff: [] };
+        renderOrderModalBody();
+      }
+
+      function setOrderMerchantSearch(val) { if (!orderDraft) return; orderDraft.merchantSearch = val; renderOrderModalBody(); }
+      function selectOrderMerchant(id) {
+        if (!orderDraft) return;
+        orderDraft.merchantId = id; orderDraft.menuPage = 1; orderDraft.cart = {};
+        orderDraft.distanceKm = null; orderDraft.routeNote = "Isi titik jemput & tujuan lalu klik Hitung Jarak & Tarif";
+        renderOrderModalBody();
+      }
+      function setOrderMenuSearch(val) { if (!orderDraft) return; orderDraft.menuSearch = val; orderDraft.menuPage = 1; renderOrderModalBody(); }
+      function setOrderMenuPerPage(val) { if (!orderDraft) return; orderDraft.menuPerPage = Number(val || 3); orderDraft.menuPage = 1; renderOrderModalBody(); }
+      function changeOrderMenuPage(delta) { if (!orderDraft) return; orderDraft.menuPage += delta; renderOrderModalBody(); }
+      function changeOrderItemQty(menuId, delta) {
+        if (!orderDraft) return;
+        var next = Math.max(0, Number(orderDraft.cart[menuId] || 0) + delta);
+        if (next === 0) delete orderDraft.cart[menuId]; else orderDraft.cart[menuId] = next;
+        renderOrderModalBody();
+      }
+
+      function resetOrderAddr(kind) {
+        if (!orderDraft) return;
+        if (kind === "pickup") { orderDraft.pickupText = ""; orderDraft.pickupCoord = null; var pEl = document.getElementById("ord-pickup-input"); if (pEl) pEl.value = ""; }
+        else { orderDraft.dropoffText = ""; orderDraft.dropoffCoord = null; var dEl = document.getElementById("ord-dropoff-input"); if (dEl) dEl.value = ""; }
+        orderDraft.distanceKm = null; orderDraft.durationMin = null; orderDraft.routeNote = "Isi titik jemput & tujuan";
+        var box = document.getElementById("ord-" + kind + "-suggest");
+        if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+        updateOrderFareUI();
+      }
+
+      function handleOrderAddrInput(kind, value) {
+        if (!orderDraft) return;
+        if (kind === "pickup") { orderDraft.pickupText = value; orderDraft.pickupCoord = null; }
+        else { orderDraft.dropoffText = value; orderDraft.dropoffCoord = null; }
+        orderDraft.distanceKm = null;
+        if (suggestTimers[kind]) clearTimeout(suggestTimers[kind]);
+        var q = String(value || "").trim();
+        var box = document.getElementById("ord-" + kind + "-suggest");
+        if (q.length < 3) {
+          if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+          return;
+        }
+        suggestTimers[kind] = setTimeout(function () {
+          var url = "https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=id&q=" + encodeURIComponent(q);
+          fetch(url, { headers: { "Accept": "application/json" } })
+            .then(function (res) { return res.json(); })
+            .then(function (items) {
+              if (!Array.isArray(items) || !items.length) {
+                if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+                return;
+              }
+              suggestResults[kind] = items;
+              if (!box) return;
+              box.className = "addr-suggest-box";
+              box.innerHTML = items.map(function (it, idx) {
+                return '<button type="button" class="addr-suggest-item" onclick="selectOrderAddrSuggestion(\'' + kind + '\',' + idx + ')">📍 ' + escapeHtml(it.display_name) + '</button>';
+              }).join("");
+            })
+            .catch(function () {
+              if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+            });
+        }, 380);
+      }
+
+      function selectOrderAddrSuggestion(kind, idx) {
+        if (!orderDraft || !suggestResults[kind] || !suggestResults[kind][idx]) return;
+        var it = suggestResults[kind][idx];
+        var coord = { lat: Number(it.lat), lng: Number(it.lon) };
+        if (kind === "pickup") { orderDraft.pickupText = it.display_name; orderDraft.pickupCoord = coord; var pEl = document.getElementById("ord-pickup-input"); if (pEl) pEl.value = it.display_name; }
+        else { orderDraft.dropoffText = it.display_name; orderDraft.dropoffCoord = coord; var dEl = document.getElementById("ord-dropoff-input"); if (dEl) dEl.value = it.display_name; }
+        var box = document.getElementById("ord-" + kind + "-suggest");
+        if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+        if (orderDraft.pickupCoord && orderDraft.dropoffCoord) calculateActualRoadRoute();
+      }
+
+      function geocodeAddressIndonesia(queryText) {
+        var url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=id&q=" + encodeURIComponent(queryText);
+        return fetch(url, { headers: { "Accept": "application/json" } })
+          .then(function (res) { if (!res.ok) throw new Error("Gagal mencari alamat"); return res.json(); })
+          .then(function (arr) {
+            if (!Array.isArray(arr) || !arr.length) throw new Error("Alamat tidak ditemukan: " + queryText);
+            return { lat: Number(arr[0].lat), lng: Number(arr[0].lon), label: arr[0].display_name };
+          });
+      }
+
+      function calculateActualRoadRoute() {
+        if (!orderDraft) return;
+        var pText = ((document.getElementById("ord-pickup-input") || {}).value || orderDraft.pickupText || "").trim();
+        var dText = ((document.getElementById("ord-dropoff-input") || {}).value || orderDraft.dropoffText || "").trim();
+        if (!pText || !dText) { showToast("Isi titik jemput dan titik tujuan terlebih dahulu.", "warning"); return; }
+        orderDraft.pickupText = pText; orderDraft.dropoffText = dText;
+        orderDraft.routeNote = "Menghitung rute jalan sebenarnya...";
+        updateOrderFareUI();
+
+        var pPromise = orderDraft.pickupCoord ? Promise.resolve(orderDraft.pickupCoord) : geocodeAddressIndonesia(pText);
+        var dPromise = orderDraft.dropoffCoord ? Promise.resolve(orderDraft.dropoffCoord) : geocodeAddressIndonesia(dText);
+
+        Promise.all([pPromise, dPromise])
+          .then(function (coords) {
+            var c1 = { lat: coords[0].lat, lng: coords[0].lng };
+            var c2 = { lat: coords[1].lat, lng: coords[1].lng };
+            orderDraft.pickupCoord = c1;
+            orderDraft.dropoffCoord = c2;
+            var osrmUrl = "https://router.project-osrm.org/route/v1/driving/" + c1.lng + "," + c1.lat + ";" + c2.lng + "," + c2.lat + "?overview=false";
+            return fetch(osrmUrl).then(function (res) {
+              if (!res.ok) throw new Error("OSRM busy");
+              return res.json();
+            }).then(function (routeData) {
+              if (!routeData || routeData.code !== "Ok" || !routeData.routes || !routeData.routes.length) throw new Error("No route");
+              var r = routeData.routes[0];
+              return { km: Math.max(0.1, Number(r.distance || 0) / 1000), mins: Math.max(1, Math.round(Number(r.duration || 0) / 60)), mode: "Rute jalan sebenarnya" };
+            }).catch(function () {
+              var straight = Math.max(0.5, haversineKm(c1.lat, c1.lng, c2.lat, c2.lng) * 1.25);
+              return { km: straight, mins: Math.max(2, Math.round(straight * 2.5)), mode: "Estimasi rute (fallback)" };
+            });
+          })
+          .then(function (res) {
+            orderDraft.distanceKm = res.km;
+            orderDraft.durationMin = res.mins;
+            orderDraft.routeNote = res.mode + " • " + res.km.toFixed(1) + " km • ~" + res.mins + " mnt";
+            updateOrderFareUI();
+            showToast(res.mode + ": " + res.km.toFixed(1) + " km (~" + res.mins + " mnt).", "success");
+          })
+          .catch(function (err) {
+            orderDraft.distanceKm = null;
+            orderDraft.durationMin = null;
+            orderDraft.routeNote = "Gagal memuat rute: " + (err && err.message ? err.message : "Periksa koneksi internet");
+            updateOrderFareUI();
+            showToast(orderDraft.routeNote, "error");
+          });
+      }
+
+      function confirmServiceOrder() {
+        if (!orderDraft) return;
+        var cu = findUserById(state.currentUserId);
+        if (!cu) { showToast("Silakan login Customer terlebih dahulu.", "warning"); openRoleAuthModal("Customer", "login"); return; }
+        if (orderDraft.isCatalog && getCatalogSubtotal() <= 0) { showToast("Pilih minimal 1 menu/produk terlebih dahulu.", "warning"); return; }
+        if (orderDraft.distanceKm === null || orderDraft.distanceKm === undefined) {
+          showToast("Klik 'Hitung Jarak & Tarif' untuk mendapatkan rute jalan sebenarnya.", "warning");
+          return;
+        }
+        var svc = getServiceById(orderDraft.serviceId);
+        var fb = computeFareBreakdown(orderDraft.distanceKm, orderDraft.isCatalog);
+        if (orderDraft.payMethod === "Saldo Warga" && Number(cu.saldo || 0) < fb.total) {
+          showToast("Saldo Warga tidak cukup (" + formatRp(cu.saldo) + "). Pilih Tunai/COD atau Top Up.", "error");
+          return;
+        }
+        if (orderDraft.payMethod === "Saldo Warga") {
+          cu.saldo = Math.max(0, Number(cu.saldo || 0) - fb.total);
+          flushShardToCloud("users_registry");
+        }
         var id = "ORD-" + Math.floor(1000 + Math.random() * 9000);
-        state.orders.unshift({ id: id, serviceName: svc.name, route: state.settings.address + " -> Tujuan Warga", customer: cu.name, customerId: cu.id, driver: "Mencari Driver", driverId: "", price: svc.basePrice, payMethod: "Tunai (COD)", status: "Pending", time: getTimeNow() });
-        flushShardToCloud("orders_live"); renderPortal();
-        showToast("Pesanan #" + id + " dibuat!", "success");
-        startOrderAlarm("Driver", id, "Order " + svc.name + " #" + id + " siap dijemput.");
+        var shortPickup = orderDraft.pickupText.split(",")[0];
+        var shortDrop = orderDraft.dropoffText.split(",")[0];
+        state.orders.unshift({
+          id: id,
+          serviceName: svc.name,
+          route: shortPickup + " → " + shortDrop + " (" + orderDraft.distanceKm.toFixed(1) + " km)",
+          customer: cu.name,
+          customerId: cu.id,
+          driver: "Mencari Driver",
+          driverId: "",
+          price: fb.total,
+          distanceKm: orderDraft.distanceKm,
+          durationMin: orderDraft.durationMin,
+          payMethod: orderDraft.payMethod,
+          status: "Pending",
+          time: getTimeNow()
+        });
+        state.appRevenue = Number(state.appRevenue || 0) + fb.biayaLayanan;
+        flushShardToCloud("orders_live");
+        flushShardToCloud("config_global");
+        closeModal();
+        renderBalance();
+        renderPortal();
+        showToast("Pesanan #" + id + " dibuat (" + formatRp(fb.total) + ")!", "success");
+        startOrderAlarm(orderDraft.isCatalog ? "Merchant" : "Driver", id, "Order " + svc.name + " #" + id + " • " + orderDraft.distanceKm.toFixed(1) + " km.");
+        orderDraft = null;
       }
 
       function handleQuickAction(action) {
         if (action === "Riwayat") { switchBottomTab("aktivitas"); return; }
-        if (action === "Top Up") { openPaymentInfoModal("Rekening & GoPay Top Up"); return; }
-        showToast(action + " siap digunakan di Ojekin Warga +62.", "success");
-      }
-      function openNotifications() {
-        openModal("Notifikasi", '<p>• Status: <strong>Aktif • Cloud</strong> (Firebase kasir-laundry1).</p><p>• Single-device lock aktif (lepas sesi 5 detik) &amp; batas login Admin Master mulai dari 1.</p><button type="button" class="btn-primary" onclick="openCallCenterModalList()">Lihat Daftar Call Center</button>');
+        if (action === "Top Up") {
+          var pays = (state.settings.paymentAccounts || []).filter(function (p) { return p.active !== false; });
+          openModal("Rekening & GoPay Top Up", '<div class="list-stack">' + (pays.map(function (p) {
+            return '<div class="item-card-col"><div class="item-name">' + escapeHtml(p.provider) + ' • ' + escapeHtml(p.number) + '</div><div class="item-meta">A.n. ' + escapeHtml(p.holder) + '</div></div>';
+          }).join("") || '<div class="portal-desc">Belum ada rekening aktif.</div>') + '</div>');
+          return;
+        }
+        if (action === "Promo") {
+          var prms = state.promos.filter(function (p) { return p.active !== false; });
+          openModal("Promo Warga 62", '<div class="list-stack">' + prms.map(function (p) {
+            return '<div class="item-card-col">' + (p.imageUrl ? '<img class="preview-img" src="' + escapeHtml(p.imageUrl) + '" alt="Promo" />' : '') + '<div class="item-name">' + escapeHtml(p.title) + '</div><div class="item-meta">' + escapeHtml(p.desc) + '</div></div>';
+          }).join("") + '</div>');
+          return;
+        }
+        showToast(action + " siap digunakan di Ojekin Warga 62.", "success");
       }
 
-      /* Ekspos handler ke window */
+      function openNotifications() {
+        openModal("Notifikasi", '<p>• Status: <strong>Aktif • Cloud</strong> (Firebase kasir-laundry1).</p><p>• Single-device lock aktif (lease 5 detik) &amp; batas login Admin Master mulai dari 1.</p><p>• Jarak &amp; tarif menggunakan rute jalan sebenarnya lintas kota/kabupaten/kecamatan/provinsi.</p>');
+      }
+
+      /* Expose functions to window */
       window.scrollById = scrollById;
       window.scrollAdminTabs = scrollAdminTabs;
       window.handleAdminTabScroll = handleAdminTabScroll;
@@ -1945,17 +2414,21 @@
       window.changeAccountPage = changeAccountPage;
       window.toggleShowAllPins = toggleShowAllPins;
       window.toggleSinglePin = toggleSinglePin;
+      window.setOrderStatusFilter = setOrderStatusFilter;
       window.toggleAccountStatus = toggleAccountStatus;
       window.openAccountDetailModal = openAccountDetailModal;
       window.openResetPinModal = openResetPinModal;
       window.saveUserPin = saveUserPin;
       window.updateOrderStatus = updateOrderStatus;
+      window.openAddSalesModal = openAddSalesModal;
+      window.saveNewSalesAgent = saveNewSalesAgent;
+      window.addSalesAcquisition = addSalesAcquisition;
       window.saveTarifKomisi = saveTarifKomisi;
       window.saveAdminSessionLimit = saveAdminSessionLimit;
       window.forceKickAdminSession = forceKickAdminSession;
       window.handleLogoPhotoSelect = handleLogoPhotoSelect;
       window.saveLogoSettings = saveLogoSettings;
-      window.saveCallCenterSettings = saveCallCenterSettings;
+      window.saveAddressSettings = saveAddressSettings;
       window.openCallCenterModal = openCallCenterModal;
       window.saveCallCenterItem = saveCallCenterItem;
       window.toggleCallCenterActive = toggleCallCenterActive;
@@ -1964,9 +2437,9 @@
       window.savePaymentAccountItem = savePaymentAccountItem;
       window.togglePaymentAccountActive = togglePaymentAccountActive;
       window.deletePaymentAccount = deletePaymentAccount;
-      window.openPaymentInfoModal = openPaymentInfoModal;
-      window.openCallCenterModalList = openCallCenterModalList;
       window.handlePromoPhotoSelect = handlePromoPhotoSelect;
+      window.editPromoItem = editPromoItem;
+      window.togglePromoActive = togglePromoActive;
       window.saveQuickPromo = saveQuickPromo;
       window.deletePromoItem = deletePromoItem;
       window.saveNewAdminPin = saveNewAdminPin;
@@ -1979,6 +2452,7 @@
       window.setAlarmVolume = setAlarmVolume;
       window.playTestAlarm = playTestAlarm;
       window.openRoleAuthModal = openRoleAuthModal;
+      window.handleRegPhotoSelect = handleRegPhotoSelect;
       window.submitRoleLogin = submitRoleLogin;
       window.submitRoleRegister = submitRoleRegister;
       window.logoutPortalRole = logoutPortalRole;
@@ -1986,12 +2460,23 @@
       window.submitAdminLogin = submitAdminLogin;
       window.logoutAdmin = logoutAdmin;
       window.orderService = orderService;
+      window.setOrderMerchantSearch = setOrderMerchantSearch;
+      window.selectOrderMerchant = selectOrderMerchant;
+      window.setOrderMenuSearch = setOrderMenuSearch;
+      window.setOrderMenuPerPage = setOrderMenuPerPage;
+      window.changeOrderMenuPage = changeOrderMenuPage;
+      window.changeOrderItemQty = changeOrderItemQty;
+      window.resetOrderAddr = resetOrderAddr;
+      window.handleOrderAddrInput = handleOrderAddrInput;
+      window.selectOrderAddrSuggestion = selectOrderAddrSuggestion;
+      window.calculateActualRoadRoute = calculateActualRoadRoute;
+      window.confirmServiceOrder = confirmServiceOrder;
       window.handleQuickAction = handleQuickAction;
       window.openNotifications = openNotifications;
       window.closeModal = closeModal;
       window.handleOverlayClick = handleOverlayClick;
 
-      /* Inisialisasi awal */
+      /* Inisialisasi */
       normalizeSettingsCollections(state.settings);
       draftAdminMaxSessions = Math.max(1, parseInt(state.settings.adminMaxSessions, 10) || 1);
       applySettingsToUI();
@@ -2011,7 +2496,7 @@
         if (state.currentSalesId) { delete map[getSessionKey("Sales", state.currentSalesId)]; removed = true; }
         if (state.adminLoggedIn) { delete map[state.adminSessionId || ("adm_" + CURRENT_DEVICE_ID)]; removed = true; }
         if (removed && shardRefs && shardRefs.active_sessions) {
-          shardRefs.active_sessions.set({ sessions: map, updatedAt: Date.now() }, { merge: true }).catch(function () {});
+          try { shardRefs.active_sessions.set({ sessions: map, updatedAt: Date.now() }, { merge: true }).catch(function () {}); } catch (e) {}
         }
       });
 
